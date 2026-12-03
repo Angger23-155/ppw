@@ -124,7 +124,7 @@ paper_res, cocit_res = compute_graphs(df_corpus, df_refs)
 with st.sidebar:
     st.header("Pengaturan Tampilan & Filter")
 
-    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2019
+    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2021
     year_max = int(df_corpus["year"].dropna().max()) if not df_corpus["year"].dropna().empty else 2026
     year_range = st.slider(
         "Filter Rentang Tahun Artikel:",
