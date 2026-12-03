@@ -13,6 +13,7 @@ chapters:
 - file: graf
 - file: crawling_pagerank
 - file: crawling_slr
+- file: analisis_kositasi_slr
 #   sections:
 #     - file: crawl
 #     - file: preProcessing

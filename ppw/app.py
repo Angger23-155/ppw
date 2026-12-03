@@ -1,43 +1,44 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import time
 import json
 import os
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import streamlit as st
 import streamlit.components.v1 as components
 
-from crawler import WebCrawler, normalize_url, is_valid_http_url
-from pagerank import analyze_and_compare, HAS_NETWORKX
-from visualizer import generate_visjs_html
-
-# Konfigurasi Halaman Streamlit
-st.set_page_config(
-    page_title="Web Crawling & Analisis PageRank",
-    page_icon="🕸️",
-    layout="wide",
-    initial_sidebar_state="expanded"
+from slr_analyzer import (
+    build_journal_visjs,
+    build_paper_relationship_graph,
+    build_paper_visjs,
+    compute_cocitation_from_refs,
+    extract_references_from_pdf_stream,
 )
 
-# Custom Styling CSS
+APP_DIR = Path(__file__).resolve().parent
+HASIL_DIR = APP_DIR / "hasil_slr"
+PDF_DIR = APP_DIR / "pdf_downloads"
+
+st.set_page_config(
+    page_title="SLR Crawling, Graf Paper & Analisis Ko-Sitasi Jurnal",
+    page_icon="📚",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# Custom Styling CSS (selaras dengan app_pagerank.py)
 st.markdown("""
 <style>
     .main-title {
-        font-size: 2.2rem;
+        font-size: 2.15rem;
         font-weight: 800;
         color: #1E3A8A;
         margin-bottom: 0.2rem;
     }
     .sub-title {
-        font-size: 1.05rem;
+        font-size: 1.03rem;
         color: #4B5563;
-        margin-bottom: 1.5rem;
-    }
-    .metric-card {
-        background-color: #F8FAFC;
-        border-radius: 10px;
-        padding: 15px 20px;
-        border-left: 5px solid #3B82F6;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        margin-bottom: 1.4rem;
     }
     .author-badge {
         display: inline-block;
@@ -48,466 +49,449 @@ st.markdown("""
         font-size: 0.9rem;
         font-weight: 600;
         border: 1px solid #BFDBFE;
-        margin-bottom: 15px;
+        margin-bottom: 12px;
     }
-    .highlight-rank-1 {
-        background-color: #FEF3C7;
-        color: #B45309;
-        font-weight: bold;
-        padding: 4px 8px;
-        border-radius: 6px;
+    .highlight-box {
+        background-color: #F0FDF4;
+        border-left: 5px solid #16A34A;
+        padding: 14px 18px;
+        border-radius: 8px;
+        margin-bottom: 14px;
     }
 </style>
 """, unsafe_allow_html=True)
 
-# Inisialisasi Session State agar data tidak hilang saat re-render
-if "crawl_data" not in st.session_state:
-    st.session_state["crawl_data"] = None
-if "analysis_results" not in st.session_state:
-    st.session_state["analysis_results"] = None
-
 # Header Aplikasi
-st.markdown('<div class="main-title">Web Crawling & Analisis Algoritma PageRank</div>', unsafe_allow_html=True)
-st.markdown('<div class="author-badge">Angger Maulana Effendi (NIM: 230411100155) • Teknik Informatika • Web Structure Mining</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-title">Sistem penambangan struktur web terintegrasi: Ekstraksi relasi hyperlink secara rekursif, pemodelan topologi graf, dan perankingan website terpenting menggunakan PageRank.</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="main-title">Crawling Jurnal Ilmiah, Graf Paper & Analisis Ko-Sitasi</div>',
+    unsafe_allow_html=True,
+)
+st.markdown(
+    '<div class="author-badge">Angger Maulana Effendi (NIM: 230411100155) • Teknik Informatika • Pencarian & Penambangan Web</div>',
+    unsafe_allow_html=True,
+)
+st.markdown(
+    '<div class="sub-title">Topik: <b>Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola</b> — Integrasi Crawling (Scopus & Web of Science), Ekstraksi Referensi PDF/OpenAlex, Graf Relasi Paper, dan Perankingan Ko-Sitasi Jurnal.</div>',
+    unsafe_allow_html=True,
+)
+
+
+@st.cache_data(show_spinner="Memuat data hasil crawling & analisis ko-sitasi...")
+def load_project_data():
+    data = {}
+    files = {
+        "corpus": HASIL_DIR / "hasil_gabungan.csv",
+        "log": HASIL_DIR / "log_pencarian.csv",
+        "refs": HASIL_DIR / "ekstraksi_referensi.csv",
+        "pdf_refs": HASIL_DIR / "referensi_dari_pdf.csv",
+        "berhasil_pdf": PDF_DIR / "berhasil_download.csv",
+        "gagal_pdf": PDF_DIR / "gagal_download.csv",
+    }
+    for key, path in files.items():
+        data[key] = pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+    if not data["corpus"].empty and "no" not in data["corpus"].columns:
+        data["corpus"].insert(0, "no", range(1, len(data["corpus"]) + 1))
+
+    kueri_json = HASIL_DIR / "kueri_dipakai.json"
+    data["kueri"] = json.loads(kueri_json.read_text(encoding="utf-8")) if kueri_json.exists() else {}
+    return data
+
+
+data = load_project_data()
+df_corpus = data["corpus"]
+df_log = data["log"]
+df_refs = data["refs"]
+df_pdf_refs = data["pdf_refs"]
+df_berhasil = data["berhasil_pdf"]
+df_gagal = data["gagal_pdf"]
+
+if df_corpus.empty:
+    st.error("File `hasil_slr/hasil_gabungan.csv` belum ditemukan. Jalankan `crawling_slr.ipynb` terlebih dahulu.")
+    st.stop()
+
+
+@st.cache_data(show_spinner="Membangun graf hubungan paper dan matriks ko-sitasi...")
+def compute_graphs(_df_corpus, _df_refs):
+    paper_res = build_paper_relationship_graph(_df_corpus, _df_refs)
+    cocit_res = compute_cocitation_from_refs(_df_refs) if not _df_refs.empty else {}
+    return paper_res, cocit_res
+
+
+paper_res, cocit_res = compute_graphs(df_corpus, df_refs)
 
 # ================= SIDEBAR KONFIGURASI =================
 with st.sidebar:
-    st.header("Konfigurasi Crawling")
-    
-    # Preset Pilihan Cepat URL
-    preset = st.selectbox(
-        "Pilih Contoh Seed URL:",
-        [
-            "Custom URL",
-            "Universitas Trunojoyo Madura (https://www.trunojoyo.ac.id)",
-            "Wikipedia Web Mining (https://id.wikipedia.org/wiki/Penambangan_web)",
-            "Detik News (https://news.detik.com)",
-            "Kompas.com (https://www.kompas.com)"
-        ]
+    st.header("Pengaturan Tampilan & Filter")
+
+    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2019
+    year_max = int(df_corpus["year"].dropna().max()) if not df_corpus["year"].dropna().empty else 2026
+    year_range = st.slider(
+        "Filter Rentang Tahun Artikel:",
+        min_value=year_min,
+        max_value=year_max,
+        value=(year_min, year_max),
     )
-    
-    default_url = "https://www.trunojoyo.ac.id"
-    if "Wikipedia" in preset:
-        default_url = "https://id.wikipedia.org/wiki/Penambangan_web"
-    elif "Detik" in preset:
-        default_url = "https://news.detik.com"
-    elif "Kompas" in preset:
-        default_url = "https://www.kompas.com"
-        
-    seed_url_input = st.text_input(
-        "Seed URL (Alamat Awal):",
-        value=default_url,
-        help="Alamat URL website yang menjadi titik awal penelusuran tautan."
+
+    st.markdown("---")
+    st.header("Parameter Graf Paper-Paper")
+    min_shared_refs = st.slider(
+        "Min. Referensi Bersama (Edge Weight):",
+        min_value=1,
+        max_value=8,
+        value=2,
+        help="Menampilkan hubungan antar-paper yang minimal memiliki jumlah referensi bersama sebesar nilai ini.",
     )
-    
-    crawl_mode = st.radio(
-        "Cakupan Crawling (Scope):",
-        options=["same_domain", "all"],
-        format_func=lambda x: "Halaman Internal (Same Domain)" if x == "same_domain" else "Semua Tautan (Internal & Eksternal)",
-        help="'Same Domain' membatasi perayapan hanya pada website/subdomain yang sama. 'Semua Tautan' mencakup tautan keluar ke situs lain."
+    physics_paper = st.checkbox("Aktifkan Physics Graf Paper", value=True)
+
+    st.markdown("---")
+    st.header("Parameter Graf Ko-Sitasi Jurnal")
+    top_n_journals = st.slider(
+        "Jumlah Top Jurnal/Venue di Graf:",
+        min_value=10,
+        max_value=45,
+        value=25,
+        step=5,
     )
-    
-    col_d1, col_d2 = st.columns(2)
+    min_cocit_edge = st.slider(
+        "Min. Frekuensi Ko-Sitasi Bersama:",
+        min_value=1,
+        max_value=15,
+        value=2,
+    )
+    journal_type_filter = st.selectbox(
+        "Filter Tipe Sumber Publikasi:",
+        ["Semua Tipe", "Jurnal Ilmiah Murni (journal)", "Konferensi (conference)", "Repository / Preprint (repository)"],
+    )
+    physics_journal = st.checkbox("Aktifkan Physics Graf Jurnal", value=True)
+
+    st.markdown("---")
+    st.caption("Kueri aktif dari `kueri_baru.py`: Extractive Text Summarization + Sentence-BERT + Football/News.")
+
+# Filter korpus berdasarkan tahun
+df_corpus_filt = df_corpus[
+    (df_corpus["year"].fillna(0).astype(int) >= year_range[0])
+    & (df_corpus["year"].fillna(0).astype(int) <= year_range[1])
+].copy()
+
+# ================= METRIK RINGKASAN =================
+df_jrank = cocit_res.get("df_journal_rank", pd.DataFrame())
+df_pure_j = df_jrank[df_jrank["Tipe_Sumber"] == "journal"].reset_index(drop=True) if not df_jrank.empty else pd.DataFrame()
+
+top_venue_name = df_jrank.iloc[0]["Nama_Jurnal_Venue"] if not df_jrank.empty else "-"
+top_venue_score = int(df_jrank.iloc[0]["Total_Bobot_Kositasi"]) if not df_jrank.empty else 0
+top_pure_name = df_pure_j.iloc[0]["Nama_Jurnal_Venue"] if not df_pure_j.empty else "-"
+top_pure_score = int(df_pure_j.iloc[0]["Total_Bobot_Kositasi"]) if not df_pure_j.empty else 0
+
+c1, c2, c3, c4, c5 = st.columns(5)
+with c1:
+    st.metric("Total Artikel Unik", f"{len(df_corpus):,}", delta=f"{len(df_corpus_filt)} pada filter tahun")
+with c2:
+    st.metric("Relasi Sitasi Terekstrak", f"{len(df_refs):,}", delta=f"{df_refs['ref_id'].nunique() if not df_refs.empty else 0} ref. unik")
+with c3:
+    st.metric("PDF Terunduh / Gagal", f"{len(df_berhasil)} / {len(df_gagal)}", delta=f"{len(df_pdf_refs)} ref. dari PDF")
+with c4:
+    st.metric("Ko-Sitasi #1 (Semua Tipe)", f"Bobot {top_venue_score}", delta="EMNLP" if "Empirical Methods" in top_venue_name else top_venue_name[:22])
+with c5:
+    st.metric("Jurnal Murni Ko-Sitasi #1", f"Bobot {top_pure_score}", delta=top_pure_name[:28])
+
+st.markdown("---")
+
+# ================= TAB NAVIGASI =================
+tab_crawl, tab_refs, tab_paper_graph, tab_cocit, tab_export = st.tabs([
+    "1. Hasil Crawling & PDF",
+    "2. Ekstraksi Referensi (PDF & API)",
+    "3. Graf Hubungan Paper-Paper",
+    "4. Analisis Ko-Sitasi Jurnal",
+    "5. Ekspor Data & Kueri",
+])
+
+# TAB 1: HASIL CRAWLING & PDF
+with tab_crawl:
+    st.subheader("Ringkasan Pencarian Database Akademik (Scopus & Web of Science)")
+    if not df_log.empty:
+        st.dataframe(df_log, use_container_width=True, hide_index=True)
+
+    col_c1, col_c2 = st.columns([1.1, 1.4])
+    with col_c1:
+        st.markdown("#### Distribusi Publikasi per Tahun")
+        yr_counts = df_corpus_filt["year"].dropna().astype(int).value_counts().sort_index()
+        fig, ax = plt.subplots(figsize=(6, 3.8))
+        yr_counts.plot(kind="bar", ax=ax, color="#2563EB", edgecolor="#1E293B")
+        ax.set_xlabel("Tahun")
+        ax.set_ylabel("Jumlah Artikel")
+        ax.grid(axis="y", linestyle="--", alpha=0.5)
+        plt.tight_layout()
+        st.pyplot(fig)
+
+    with col_c2:
+        st.markdown("#### Sumber Database Artikel")
+        src_counts = df_corpus_filt["source"].value_counts()
+        fig2, ax2 = plt.subplots(figsize=(6, 3.8))
+        src_counts.plot(kind="barh", ax=ax2, color="#0D9488", edgecolor="#1E293B")
+        ax2.set_xlabel("Jumlah Artikel")
+        ax2.grid(axis="x", linestyle="--", alpha=0.5)
+        plt.tight_layout()
+        st.pyplot(fig2)
+
+    st.markdown("#### Daftar Seluruh Artikel Hasil Crawling")
+    search_art = st.text_input("Cari artikel berdasarkan judul, jurnal, atau penulis:", "")
+    df_art_view = df_corpus_filt.copy()
+    if search_art:
+        mask = (
+            df_art_view["title"].fillna("").str.contains(search_art, case=False)
+            | df_art_view["journal"].fillna("").str.contains(search_art, case=False)
+            | df_art_view["authors"].fillna("").str.contains(search_art, case=False)
+        )
+        df_art_view = df_art_view[mask]
+
+    df_art_view["doi_link"] = df_art_view["doi"].apply(
+        lambda d: f"https://doi.org/{d}" if pd.notna(d) and str(d).strip() else None
+    )
+    st.dataframe(
+        df_art_view[["no", "title", "year", "journal", "source", "doi_link"]],
+        column_config={
+            "no": st.column_config.NumberColumn("No", width="small"),
+            "title": st.column_config.TextColumn("Judul Artikel", width="large"),
+            "year": st.column_config.NumberColumn("Tahun", format="%d", width="small"),
+            "journal": st.column_config.TextColumn("Jurnal / Prosiding", width="medium"),
+            "source": st.column_config.TextColumn("Sumber", width="small"),
+            "doi_link": st.column_config.LinkColumn("Link DOI", width="medium"),
+        },
+        use_container_width=True,
+        height=380,
+        hide_index=True,
+    )
+
+    col_pdf1, col_pdf2 = st.columns(2)
+    with col_pdf1:
+        st.markdown(f"#### PDF Berhasil Diunduh Otomatis ({len(df_berhasil)})")
+        if not df_berhasil.empty:
+            st.dataframe(df_berhasil, use_container_width=True, height=260, hide_index=True)
+    with col_pdf2:
+        st.markdown(f"#### Referensi Tidak Dapat Diunduh Otomatis ({len(df_gagal)})")
+        if not df_gagal.empty:
+            st.dataframe(
+                df_gagal[["no", "title", "year", "alasan", "link"]],
+                column_config={"link": st.column_config.LinkColumn("DOI Link")},
+                use_container_width=True,
+                height=260,
+                hide_index=True,
+            )
+
+# TAB 2: EKSTRAKSI REFERENSI
+with tab_refs:
+    st.subheader("Ekstraksi Referensi dari PDF & Metadata OpenAlex")
+
+    sub1, sub2 = st.columns([1.2, 1])
+    with sub1:
+        st.markdown(f"#### Referensi Terekstrak dari File PDF Lokal ({len(df_pdf_refs)} butir)")
+        if not df_pdf_refs.empty:
+            pdf_counts = df_pdf_refs.groupby("pdf_file").size().reset_index(name="Jumlah_Referensi")
+            st.dataframe(pdf_counts, use_container_width=True, height=220, hide_index=True)
+            st.dataframe(df_pdf_refs.head(50), use_container_width=True, height=250, hide_index=True)
+        else:
+            st.info("Belum ada data `referensi_dari_pdf.csv`.")
+
+    with sub2:
+        st.markdown("#### Uji Ekstraksi Referensi PDF Baru (Live)")
+        uploaded_pdf = st.file_uploader("Unggah file PDF artikel ilmiah untuk diekstrak daftar referensinya:", type=["pdf"])
+        if uploaded_pdf is not None:
+            with st.spinner("Mengekstrak teks dan daftar referensi dari PDF..."):
+                n_pages, extracted = extract_references_from_pdf_stream(uploaded_pdf, uploaded_pdf.name)
+            st.success(f"Terbaca **{n_pages} halaman**, ditemukan **{len(extracted)} butir referensi**.")
+            if extracted:
+                st.dataframe(pd.DataFrame(extracted), use_container_width=True, height=340, hide_index=True)
+
+    st.markdown("---")
+    st.markdown(f"#### Dataset Relasi Sitasi Terstruktur Seluruh Korpus ({len(df_refs)} relasi)")
+    if not df_refs.empty:
+        selected_paper_no = st.selectbox(
+            "Filter berdasarkan Paper Penulis (Citing Paper):",
+            options=["Semua Paper"] + [
+                f"#{int(r['no'])} ({r['year']}) - {str(r['title'])[:75]}"
+                for _, r in df_corpus.iterrows()
+            ],
+        )
+        df_refs_view = df_refs.copy()
+        if selected_paper_no != "Semua Paper":
+            chosen_no = int(selected_paper_no.split(" ")[0].replace("#", ""))
+            df_refs_view = df_refs_view[df_refs_view["citing_no"] == chosen_no]
+        st.dataframe(
+            df_refs_view[["citing_no", "citing_year", "ref_title", "ref_journal", "ref_source_type", "ref_year", "ref_doi"]],
+            use_container_width=True,
+            height=360,
+            hide_index=True,
+        )
+
+# TAB 3: GRAF HUBUNGAN PAPER-PAPER
+with tab_paper_graph:
+    st.subheader("Graf Hubungan Paper dengan Paper")
+    st.markdown(
+        "Graf di bawah memodelkan hubungan antar-artikel di korpus berdasarkan **kesamaan referensi (*Bibliographic Coupling*)**. "
+        "Ukuran node proporsional terhadap nilai **PageRank**, sedangkan warna membedakan tahun publikasi."
+    )
+
+    G_p = paper_res["graph"]
+    direct_edges = paper_res["direct_edges"]
+    df_pstats = paper_res["df_stats"]
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Node Paper Aktif", G_p.number_of_nodes())
+    m2.metric("Edge Kesamaan Referensi", G_p.number_of_edges())
+    m3.metric("Edge Sitasi Langsung Internal", len(direct_edges))
+    m4.metric("Kepadatan Graf", f"{(2 * G_p.number_of_edges() / (G_p.number_of_nodes() * max(G_p.number_of_nodes() - 1, 1))) if G_p.number_of_nodes() > 1 else 0:.4f}")
+
+    if direct_edges:
+        with st.expander(f"Lihat {len(direct_edges)} Hubungan Sitasi Langsung Internal (Paper Korpus Mengutip Paper Korpus)"):
+            info_map = paper_res["paper_info"]
+            for u, v in direct_edges:
+                st.write(f"- **Paper #{u} ({info_map[u]['year']})** *{info_map[u]['title']}* ➡️ mengutip ➡️ **Paper #{v} ({info_map[v]['year']})** *{info_map[v]['title']}*")
+
+    paper_html = build_paper_visjs(paper_res, min_shared=min_shared_refs, physics=physics_paper)
+    components.html(paper_html, height=620, scrolling=False)
+    st.caption("Arahkan kursor ke node untuk melihat judul paper, jurnal, jumlah paper terhubung, dan skor PageRank.")
+
+    st.markdown("#### Peringkat Sentralitas Paper dalam Jaringan (PageRank)")
+    st.dataframe(df_pstats, use_container_width=True, height=340, hide_index=True)
+
+# TAB 4: ANALISIS KO-SITASI JURNAL
+with tab_cocit:
+    st.subheader("Analisis Ko-Sitasi Jurnal & Penentuan Jurnal dengan Ko-Sitasi Tertinggi")
+
+    if not df_jrank.empty:
+        st.markdown(f"""
+        <div class="highlight-box">
+            <b>🏆 Hasil Utama Ko-Sitasi:</b><br>
+            • <b>Sumber Publikasi (Semua Tipe) Tertinggi:</b> <b>{top_venue_name}</b> (Total Bobot Ko-Sitasi = <b>{top_venue_score}</b>, Total Sitasi = <b>{int(df_jrank.iloc[0]['Total_Sitasi'])}</b>)<br>
+            • <b>Jurnal Ilmiah Murni (Peer-Reviewed Journal) Tertinggi:</b> <b>{top_pure_name}</b> (Total Bobot Ko-Sitasi = <b>{top_pure_score}</b>, Total Sitasi = <b>{int(df_pure_j.iloc[0]['Total_Sitasi'])}</b>)
+        </div>
+        """, unsafe_allow_html=True)
+
+        # Terapkan filter tipe sumber
+        df_rank_filt = df_jrank.copy()
+        if "journal" in journal_type_filter:
+            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "journal"]
+        elif "conference" in journal_type_filter:
+            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "conference"]
+        elif "repository" in journal_type_filter:
+            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "repository"]
+
+        st.markdown("#### Visualisasi Graf Interaktif Ko-Sitasi Jurnal / Venue")
+        st.caption("Warna Node: **Hijau** = Jurnal Ilmiah (`journal`), **Oranye** = Konferensi (`conference`), **Biru** = Repository (`arXiv`).")
+        journal_html = build_journal_visjs(
+            cocit_res,
+            top_n=top_n_journals,
+            min_edge_weight=min_cocit_edge,
+            physics=physics_journal,
+        )
+        components.html(journal_html, height=620, scrolling=False)
+
+        col_b1, col_b2 = st.columns(2)
+        with col_b1:
+            st.markdown("#### Top 12 Sumber Publikasi (Semua Tipe)")
+            top12 = df_jrank.head(12).iloc[::-1]
+            fig_j1, ax_j1 = plt.subplots(figsize=(7, 5))
+            labels1 = [s if len(s) <= 38 else s[:35] + "..." for s in top12["Nama_Jurnal_Venue"]]
+            ax_j1.barh(labels1, top12["Total_Bobot_Kositasi"], color="#2563EB", edgecolor="#1E293B")
+            ax_j1.set_xlabel("Total Bobot Ko-Sitasi")
+            ax_j1.grid(axis="x", linestyle="--", alpha=0.5)
+            plt.tight_layout()
+            st.pyplot(fig_j1)
+
+        with col_b2:
+            st.markdown("#### Top 12 Jurnal Ilmiah Murni (Tipe = Journal)")
+            top12_p = df_pure_j.head(12).iloc[::-1]
+            fig_j2, ax_j2 = plt.subplots(figsize=(7, 5))
+            labels2 = [s if len(s) <= 38 else s[:35] + "..." for s in top12_p["Nama_Jurnal_Venue"]]
+            ax_j2.barh(labels2, top12_p["Total_Bobot_Kositasi"], color="#16A34A", edgecolor="#1E293B")
+            ax_j2.set_xlabel("Total Bobot Ko-Sitasi")
+            ax_j2.grid(axis="x", linestyle="--", alpha=0.5)
+            plt.tight_layout()
+            st.pyplot(fig_j2)
+
+        st.markdown("#### Tabel Peringkat Ko-Sitasi Jurnal")
+        search_j = st.text_input("Cari nama jurnal / venue:", "")
+        if search_j:
+            df_rank_filt = df_rank_filt[df_rank_filt["Nama_Jurnal_Venue"].str.contains(search_j, case=False, na=False)]
+
+        max_w = int(df_jrank["Total_Bobot_Kositasi"].max()) if not df_jrank.empty else 1
+        st.dataframe(
+            df_rank_filt,
+            column_config={
+                "Total_Bobot_Kositasi": st.column_config.ProgressColumn(
+                    "Total Bobot Ko-Sitasi", format="%d", min_value=0, max_value=max_w
+                ),
+                "PageRank": st.column_config.NumberColumn("PageRank", format="%.5f"),
+            },
+            use_container_width=True,
+            height=380,
+            hide_index=True,
+        )
+
+        col_p1, col_p2 = st.columns(2)
+        with col_p1:
+            st.markdown("#### Top 20 Pasangan Jurnal yang Sering Berko-Sitasi")
+            st.dataframe(cocit_res["df_pairs"].head(20), use_container_width=True, height=340, hide_index=True)
+        with col_p2:
+            st.markdown("#### Top 20 Paper Referensi yang Paling Sering Diko-Sitasi")
+            st.dataframe(cocit_res["df_top_refs"].head(20), use_container_width=True, height=340, hide_index=True)
+
+# TAB 5: EKSPOR DATA & KUERI
+with tab_export:
+    st.subheader("Unduh Dataset Hasil Crawling & Analisis Ko-Sitasi")
+    st.markdown("Kueri yang digunakan pada eksperimen ini:")
+    if data["kueri"]:
+        st.json(data["kueri"])
+
+    col_d1, col_d2, col_d3 = st.columns(3)
     with col_d1:
-        max_depth = st.slider("Max Depth:", min_value=1, max_value=3, value=2, help="Kedalaman level penelusuran tautan rekursif.")
+        st.download_button(
+            "Unduh hasil_gabungan.csv",
+            data=df_corpus.to_csv(index=False).encode("utf-8-sig"),
+            file_name="hasil_gabungan.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+        if not df_gagal.empty:
+            st.download_button(
+                "Unduh gagal_download.csv",
+                data=df_gagal.to_csv(index=False).encode("utf-8-sig"),
+                file_name="gagal_download.csv",
+                mime="text/csv",
+                use_container_width=True,
+            )
     with col_d2:
-        max_pages = st.slider("Max Pages:", min_value=10, max_value=60, value=30, step=5, help="Jumlah maksimal halaman yang dikunjungi.")
-        
-    st.markdown("---")
-    st.header("Parameter PageRank")
-    
-    damping_factor = st.slider(
-        "Damping Factor (d):",
-        min_value=0.50,
-        max_value=0.99,
-        value=0.85,
-        step=0.01,
-        help="Probabilitas seorang peselancar web acak terus mengikuti link (standar Google PageRank = 0.85)."
-    )
-    
-    col_p1, col_p2 = st.columns(2)
-    with col_p1:
-        max_iterations = st.number_input("Max Iterasi:", min_value=20, max_value=300, value=100, step=10)
-    with col_p2:
-        tolerance = st.selectbox("Toleransi (ε):", [1e-4, 1e-5, 1e-6, 1e-7], index=2)
-        
-    request_delay = st.slider("Request Delay (detik):", min_value=0.0, max_value=1.0, value=0.2, step=0.1, help="Jeda antar request untuk politeness.")
-    
-    start_button = st.button("Mulai Crawling & Hitung PageRank", use_container_width=True, type="primary")
-
-# ================= EKSEKUSI CRAWLING =================
-if start_button:
-    normalized_seed = normalize_url(seed_url_input)
-    if not is_valid_http_url(normalized_seed):
-        st.error("Mohon masukkan format URL HTTP/HTTPS yang valid!")
-    else:
-        st.info(f"Memulai proses crawling pada **{normalized_seed}** (Mode: {crawl_mode}, Max Depth: {max_depth}, Max Pages: {max_pages})...")
-        
-        progress_bar = st.progress(0.0)
-        status_text = st.empty()
-        
-        crawler = WebCrawler(
-            seed_url=normalized_seed,
-            mode=crawl_mode,
-            max_depth=max_depth,
-            max_pages=max_pages,
-            delay=request_delay,
-            timeout=7
-        )
-        
-        def update_progress(current_url, depth, total_visited, queue_size):
-            frac = min(total_visited / max(max_pages, 1), 1.0)
-            progress_bar.progress(frac)
-            status_text.markdown(f"**Mengunjungi:** `{current_url[:65]}...` (Depth: {depth} | Dikunjungi: {total_visited} | Antrean: {queue_size})")
-            
-        with st.spinner("Sedang melakukan Web Crawling & Ekstraksi Hyperlink..."):
-            crawl_data = crawler.crawl(progress_callback=update_progress)
-            
-        progress_bar.progress(1.0)
-        status_text.success(f"Selesai! Berhasil mengekstrak {crawl_data['total_nodes']} halaman web dan {crawl_data['total_edges']} relasi hyperlink.")
-        
-        with st.spinner("Menghitung Algoritma PageRank & Validasi Matriks..."):
-            analysis = analyze_and_compare(
-                nodes_info=crawl_data["nodes"],
-                edges=crawl_data["edges"],
-                d=damping_factor,
-                max_iter=int(max_iterations),
-                tol=float(tolerance)
-            )
-            
-        st.session_state["crawl_data"] = crawl_data
-        st.session_state["analysis_results"] = analysis
-        st.rerun()
-
-# ================= TAMPILAN DASHBOARD =================
-if st.session_state["analysis_results"] is not None:
-    crawl_data = st.session_state["crawl_data"]
-    analysis = st.session_state["analysis_results"]
-    df = analysis["dataframe"]
-    
-    # Ringkasan Metrik
-    total_nodes = len(crawl_data["nodes"])
-    total_edges = len(crawl_data["edges"])
-    
-    # Kepadatan Graf: E / (V * (V - 1))
-    density = (total_edges / (total_nodes * (total_nodes - 1))) if total_nodes > 1 else 0.0
-    
-    top_site = df.iloc[0] if not df.empty else None
-    
-    st.markdown("### Ringkasan Hasil Analisis Topologi Web")
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        st.metric(label="Total Website / Node (V)", value=f"{total_nodes:,}")
-    with c2:
-        st.metric(label="Total Hyperlink / Edge (E)", value=f"{total_edges:,}")
-    with c3:
-        st.metric(label="Kepadatan Graf (Density)", value=f"{density:.4f}")
-    with c4:
-        if top_site is not None:
-            st.metric(
-                label="Website Paling Berpengaruh (#1)",
-                value=f"{top_site['pagerank_custom']:.5f}",
-                delta=f"Rank #1: {top_site['domain']}"
-            )
-            
-    st.markdown("---")
-    
-    # Tab Navigasi Hasil
-    tab_graph, tab_table, tab_theory, tab_logs, tab_export = st.tabs([
-        "Visualisasi Graf Interaktif",
-        "Tabel Peringkat PageRank",
-        "Validasi Matematis & Konvergensi",
-        "Log Crawling Data",
-        "Ekspor Data & Hasil"
-    ])
-    
-    # TAB 1: VISUALISASI GRAF
-    with tab_graph:
-        st.subheader("Visualisasi Struktur Jaringan Hyperlink (Web Structure Graph)")
-        st.markdown(
-            "Graf di bawah ini menunjukkan keterhubungan antarhalaman. "
-            "**Ukuran node merepresentasikan nilai PageRank** (semakin besar nilainya, semakin besar lingkaran). "
-            "Node berwarna **Merah/Oranye** adalah 3 website dengan pengaruh tertinggi. Panah menunjukkan arah hyperlink."
-        )
-        
-        col_g1, col_g2 = st.columns([3, 1])
-        with col_g2:
-            physics_on = st.checkbox("Aktifkan Animasi Fisika (Physics Simulation)", value=True)
-            min_pr_filter = st.slider(
-                "Filter Min PageRank:",
-                min_value=float(df["pagerank_custom"].min()),
-                max_value=float(df["pagerank_custom"].max()),
-                value=float(df["pagerank_custom"].min()),
-                step=0.001,
-                format="%.4f"
-            )
-            
-        # Saring node sesuai filter PageRank
-        filtered_nodes = {
-            url: info for url, info in crawl_data["nodes"].items()
-            if analysis["custom_pr"].get(url, 0.0) >= min_pr_filter
-        }
-        filtered_edges = [
-            e for e in crawl_data["edges"]
-            if e[0] in filtered_nodes and e[1] in filtered_nodes
-        ]
-        
-        graph_html = generate_visjs_html(
-            nodes_info=filtered_nodes,
-            edges=filtered_edges,
-            pagerank_scores=analysis["custom_pr"],
-            in_degrees=analysis["in_degrees"],
-            out_degrees=analysis["out_degrees"],
-            height="620px",
-            physics_enabled=physics_on
-        )
-        
-        components.html(graph_html, height=640, scrolling=False)
-        st.caption("Tips: Klik dan seret node untuk memindahkan posisi. Scroll mouse untuk memperbesar/memperkecil (Zoom).")
-
-    # TAB 2: TABEL PERINGKAT
-    with tab_table:
-        st.subheader("Tabel Peringkat Tingkat Kepentingan Website (PageRank Leaderboard)")
-        
-        col_s1, col_s2 = st.columns([2, 1])
-        with col_s1:
-            search_query = st.text_input("Cari berdasarkan URL atau Judul Halaman:", "")
-        with col_s2:
-            sort_by = st.selectbox("Urutkan Berdasarkan:", ["pagerank_custom", "in_degree", "out_degree", "diff_abs"])
-            
-        display_df = df.copy()
-        if search_query:
-            display_df = display_df[
-                display_df["url"].str.contains(search_query, case=False, na=False) |
-                display_df["title"].str.contains(search_query, case=False, na=False)
-            ]
-        display_df = display_df.sort_values(by=sort_by, ascending=False).reset_index(drop=True)
-        
-        # Format tampilan tabel
-        styled_df = display_df[[
-            "rank", "url", "title", "domain", "pagerank_custom", "in_degree", "out_degree"
-        ]].rename(columns={
-            "rank": "Rank",
-            "url": "Alamat URL",
-            "title": "Judul Halaman (Page Title)",
-            "domain": "Domain",
-            "pagerank_custom": "Skor PageRank",
-            "in_degree": "Backlinks (In-Degree)",
-            "out_degree": "Tautan Keluar (Out-Degree)"
-        })
-        
-        # Render tabel dengan Column Config bawaan Streamlit (aman dari dependensi eksternal)
-        try:
-            max_pr_val = float(df["pagerank_custom"].max()) if not df.empty and df["pagerank_custom"].max() > 0 else 1.0
-            st.dataframe(
-                styled_df,
-                column_config={
-                    "Rank": st.column_config.NumberColumn("Rank", format="%d", width="small"),
-                    "Alamat URL": st.column_config.LinkColumn("Alamat URL", width="medium"),
-                    "Judul Halaman (Page Title)": st.column_config.TextColumn("Judul Halaman", width="large"),
-                    "Domain": st.column_config.TextColumn("Domain", width="small"),
-                    "Skor PageRank": st.column_config.ProgressColumn(
-                        "Skor PageRank",
-                        help="Tingkat pengaruh/otoritas halaman (PageRank)",
-                        format="%.6f",
-                        min_value=0.0,
-                        max_value=max_pr_val
-                    ),
-                    "Backlinks (In-Degree)": st.column_config.NumberColumn("Backlinks (In)", format="%d"),
-                    "Tautan Keluar (Out-Degree)": st.column_config.NumberColumn("Out-Degree", format="%d")
-                },
-                use_container_width=True,
-                height=420,
-                hide_index=True
-            )
-        except Exception:
-            st.dataframe(
-                styled_df.style.format({
-                    "Skor PageRank": "{:.6f}",
-                    "Backlinks (In-Degree)": "{:d}",
-                    "Tautan Keluar (Out-Degree)": "{:d}"
-                }),
-                use_container_width=True,
-                height=400
-            )
-        
-        # Grafik Bar Top 10
-        st.markdown("#### 10 Website Paling Berpengaruh Berdasarkan PageRank")
-        top_10 = df.head(10).copy()
-        chart_data = top_10.set_index("title")[["pagerank_custom"]]
-        st.bar_chart(chart_data)
-
-    # TAB 3: VALIDASI MATEMATIS
-    with tab_theory:
-        st.subheader("Landasan Matematis & Validasi Algoritma PageRank")
-        
-        st.markdown(r"""
-        #### 1. Rumus Matematis PageRank (Random Surfer Model)
-        Algoritma PageRank memodelkan perilaku pengguna internet yang mengklik tautan secara acak. Formula umum yang digunakan adalah:
-        
-        $$PR(u) = \frac{1 - d}{N} + d \sum_{v \in B_u} \frac{PR(v)}{L(v)}$$
-        
-        **Keterangan Notasi:**
-        - $PR(u)$: Nilai PageRank dari halaman $u$.
-        - $d$: *Damping factor* (biasanya diatur sebesar **0.85**), yaitu probabilitas pengguna terus mengklik tautan.
-        - $1 - d$: Probabilitas teleportasi acak (*random jump*) ke halaman sembarang di seluruh web.
-        - $N$: Jumlah total halaman (node) dalam graf.
-        - $B_u$: Himpunan semua halaman $v$ yang memiliki hyperlink mengarah ke halaman $u$ (*backlinks / in-links*).
-        - $L(v)$: Jumlah tautan keluar (*out-degree*) dari halaman $v$.
-        
-        #### 2. Penanganan Dead-Ends (Dangling Nodes)
-        Jika sebuah halaman tidak memiliki tautan keluar sama sekali ($L(v) = 0$), maka halaman tersebut akan menyerap seluruh probabilitas (*rank sink*). 
-        Pada sistem ini, bobot dari *dangling nodes* didistribusikan kembali secara merata ke seluruh $N$ halaman:
-        $$\sum_{v \in \text{dangling}} \frac{PR(v)}{N}$$
-        """)
-        
-        st.markdown("---")
-        st.markdown("#### 3. Bukti Konvergensi Metode Power Iteration")
-        col_c1, col_c2 = st.columns([2, 1])
-        with col_c1:
-            st.write(rf"Sistem mencapai titik konvergen setelah **{analysis['iterations_taken']} iterasi** (toleransi $\epsilon = {tolerance}$).")
-            conv_df = pd.DataFrame({
-                "Iterasi ke-": range(1, len(analysis["convergence_history"]) + 1),
-                "Perubahan L1-Norm (Delta)": analysis["convergence_history"]
-            }).set_index("Iterasi ke-")
-            st.line_chart(conv_df)
-        with col_c2:
-            st.metric(label="Total Iterasi", value=analysis["iterations_taken"])
-            st.metric(label="Delta Akhir", value=f"{analysis['convergence_history'][-1]:.8f}")
-            if HAS_NETWORKX:
-                st.metric(
-                    label="MAE vs NetworkX",
-                    value=f"{analysis['mae_comparison']:.8f}",
-                    help="Mean Absolute Error antara implementasi Custom Power Iteration dan fungsi bawaan NetworkX."
-                )
-                st.success("Implementasi Custom dan NetworkX identik secara matematis (MAE < 1e-5).")
-            else:
-                st.info("Pustaka NetworkX opsional.")
-
-    # TAB 4: LOG CRAWLING
-    with tab_logs:
-        st.subheader("Riwayat Penelusuran (Crawling Logs)")
-        st.markdown(f"Total baris riwayat aktivitas crawler: **{len(crawl_data['logs'])} entri**.")
-        log_text = "\n".join(crawl_data["logs"])
-        st.text_area("Aktivitas HTTP & Parser:", value=log_text, height=350)
-
-    # TAB 5: EKSPOR DATA
-    with tab_export:
-        st.subheader("Unduh Data & Hasil Eksperimen")
-        st.markdown("Anda dapat mengunduh hasil crawling dan perankingan untuk keperluan dokumentasi laporan praktikum/UAS:")
-        
-        col_e1, col_e2, col_e3 = st.columns(3)
-        with col_e1:
-            csv_data = df.to_csv(index=False).encode('utf-8')
+        if not df_refs.empty:
             st.download_button(
-                label="Unduh Ranking CSV",
-                data=csv_data,
-                file_name="pagerank_ranking_results.csv",
+                "Unduh ekstraksi_referensi.csv",
+                data=df_refs.to_csv(index=False).encode("utf-8-sig"),
+                file_name="ekstraksi_referensi.csv",
                 mime="text/csv",
-                use_container_width=True
+                use_container_width=True,
             )
-        with col_e2:
-            edges_df = pd.DataFrame(crawl_data["edges"], columns=["source", "target", "anchor_text"])
-            edges_csv = edges_df.to_csv(index=False).encode('utf-8')
+        if not df_pdf_refs.empty:
             st.download_button(
-                label="Unduh Edge List CSV (Gephi)",
-                data=edges_csv,
-                file_name="hyperlink_edges.csv",
+                "Unduh referensi_dari_pdf.csv",
+                data=df_pdf_refs.to_csv(index=False).encode("utf-8-sig"),
+                file_name="referensi_dari_pdf.csv",
                 mime="text/csv",
-                use_container_width=True
+                use_container_width=True,
             )
-        with col_e3:
-            json_export = {
-                "metadata": {
-                    "seed_url": seed_url_input,
-                    "total_nodes": total_nodes,
-                    "total_edges": total_edges,
-                    "damping_factor": damping_factor,
-                    "iterations": analysis["iterations_taken"]
-                },
-                "nodes": [
-                    {"id": u, "pr": analysis["custom_pr"].get(u, 0.0), "in_deg": analysis["in_degrees"].get(u, 0)}
-                    for u in crawl_data["nodes"]
-                ],
-                "edges": [{"from": src, "to": dst} for src, dst, *_ in crawl_data["edges"]]
-            }
-            json_data = json.dumps(json_export, indent=2).encode('utf-8')
+    with col_d3:
+        if not df_jrank.empty:
             st.download_button(
-                label="Unduh Graf JSON",
-                data=json_data,
-                file_name="web_graph_pagerank.json",
-                mime="application/json",
-                use_container_width=True
+                "Unduh peringkat_kositasi_jurnal.csv",
+                data=df_jrank.to_csv(index=False).encode("utf-8-sig"),
+                file_name="peringkat_kositasi_jurnal.csv",
+                mime="text/csv",
+                use_container_width=True,
             )
-
-else:
-    # Tampilan Awal Sebelum Crawling Dijalankan
-    col_banner1, col_banner2 = st.columns([3, 1])
-    with col_banner1:
-        st.info("Masukkan **Link Website (Seed URL)** pada panel sebelah kiri, atur batasan kedalaman (*depth*), lalu klik **Mulai Crawling & Hitung PageRank**.")
-    with col_banner2:
-        csv_nodes_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nodes_pagerank.csv")
-        csv_edges_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "edges_pagerank.csv")
-        if os.path.exists(csv_nodes_path) and os.path.exists(csv_edges_path):
-            if st.button("Muat Data Crawl Tersimpan", use_container_width=True, help="Muat data crawling website yang sudah dieksekusi sebelumnya"):
-                df_n = pd.read_csv(csv_nodes_path)
-                df_e = pd.read_csv(csv_edges_path)
-                nodes_dict = {
-                    str(row["url"]): {
-                        "title": str(row.get("title", row["url"])),
-                        "domain": str(row.get("domain", "")),
-                        "depth": int(row.get("depth", 0)),
-                        "status": 200
-                    }
-                    for _, row in df_n.iterrows()
-                }
-                edges_list = [
-                    (str(row["source"]), str(row["target"]), str(row.get("anchor_text", "Link")))
-                    for _, row in df_e.iterrows()
-                ]
-                crawl_data = {
-                    "nodes": nodes_dict,
-                    "edges": edges_list,
-                    "total_nodes": len(nodes_dict),
-                    "total_edges": len(edges_list),
-                    "logs": ["[INFO] Data berhasil dimuat dari berkas lokal nodes_pagerank.csv dan edges_pagerank.csv."]
-                }
-                with st.spinner("Menghitung Algoritma PageRank..."):
-                    analysis = analyze_and_compare(
-                        nodes_info=crawl_data["nodes"],
-                        edges=crawl_data["edges"],
-                        d=damping_factor,
-                        max_iter=int(max_iterations),
-                        tol=float(tolerance)
-                    )
-                st.session_state["crawl_data"] = crawl_data
-                st.session_state["analysis_results"] = analysis
-                st.rerun()
-    
-    col_info1, col_info2 = st.columns(2)
-    with col_info1:
-        st.markdown("""
-        #### Apa yang Dilakukan oleh Aplikasi Ini?
-        1. **Crawling Rekursif:** Sistem mengunjungi halaman awal, mengurai dokumen HTML menggunakan `BeautifulSoup`, dan mengekstrak semua tautan `<a href="...">`.
-        2. **Normalisasi URL:** Menghapus fragment anchor (`#`), tracking query parameter, dan menyelesaikan URL relatif ke absolut.
-        3. **Pemodelan Graf Terarah:** Merepresentasikan setiap halaman unik sebagai *Node* dan setiap hyperlink sebagai *Directed Edge* ($A \rightarrow B$).
-        4. **Kalkulasi PageRank:** Menghitung probabilitas kedatangan peselancar acak menggunakan metode *Power Iteration* mandiri serta perbandingan dengan pustaka `NetworkX`.
-        5. **Visualisasi Interaktif:** Menampilkan graf jaringan dinamis yang dapat di-zoom, digeser, dan node-nya membesar sesuai nilai pengaruh PageRank.
-        """)
-    with col_info2:
-        st.markdown("""
-        #### Panduan Deployment di Server Warga Lab:
-        Aplikasi ini dibangun menggunakan **Streamlit**, sehingga dapat langsung dijalankan pada server laboratorium dengan port publik:
-        ```bash
-        # 1. Masuk ke direktori proyek
-        cd uas-pagerank-crawler
-
-        # 2. Install dependensi
-        pip install -r requirements.txt
-
-        # 3. Jalankan aplikasi pada server lab
-        streamlit run app.py --server.port 8501 --server.address 0.0.0.0
-        ```
-        Setelah itu, aplikasi dapat diakses oleh dosen dan rekan mahasiswa melalui IP server lab: `http://<IP-SERVER-LAB>:8501`.
-        """)
+        if not cocit_res.get("df_pairs", pd.DataFrame()).empty:
+            st.download_button(
+                "Unduh pasangan_kositasi_jurnal.csv",
+                data=cocit_res["df_pairs"].to_csv(index=False).encode("utf-8-sig"),
+                file_name="pasangan_kositasi_jurnal.csv",
+                mime="text/csv",
+                use_container_width=True,
+            )

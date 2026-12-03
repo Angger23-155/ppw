@@ -14,7 +14,7 @@ SCOPUS_API_KEY = ""          # key Elsevier (dipakai Scopus dan ScienceDirect)
 WOS_API_KEY = ""             # key Web of Science Starter API (kosongkan jika belum punya)
 EMAIL = ""                   # email Anda, untuk OpenAlex (dianjurkan)
 
-DATABASE = ["scopus", "sciencedirect"]   # wos dilewati jika belum ada key   # hapus yang tidak dipakai
+DATABASE = ["scopus", "sciencedirect", "wos"]   # hapus yang tidak dipakai
 FILE_KUERI = "kueri_baru.py"      # file kueri
 FOLDER_HASIL = "hasil_slr"   # folder output
 LENGKAPI_ABSTRAK = True      # False = tidak mencari abstrak di OpenAlex/Semantic Scholar

@@ -1,3 +1,13 @@
 ﻿no,title,doi,file
-3,"Using time series vector features for annual cultivated land mapping: A trial in northern Henan, China",10.1371/journal.pone.0272300,0003_2022_Using_time_series_vector_features_for_annual_cultivated_land.pdf
-27,Deep Learning-Driven Wildfire Detection in Türkiye Using Sentinel-2 Imagery and Convolutional Neural Networks,10.5194/isprs-archives-xlviii-4-w18-2025-179-2026,0027_2026_Deep_Learning-Driven_Wildfire_Detection_in_Türkiye_Using_Sen.pdf
+6,Globalizing BERT-based transformer architectures for long document summarization,10.18653/v1/2021.eacl-main.154,0006_2021_Globalizing_BERT-based_transformer_architectures_for_long_do.pdf
+7,Investigating Text Shortening Strategy in BERT: Truncation vs Summarization,10.1109/icacsis53237.2021.9631364,0007_2021_Investigating_Text_Shortening_Strategy_in_BERT_Truncation_vs.pdf
+10,Argument Extraction for Key Point Generation Using MMR-Based Methods,10.1109/access.2021.3097976,0010_2021_Argument_Extraction_for_Key_Point_Generation_Using_MMR-Based.pdf
+23,Comparative Study on Automated Reference Summary Generation using BERT Models and ROUGE Score Assessment,10.59796/jcst.v14n2.2024.26,0023_2024_Comparative_Study_on_Automated_Reference_Summary_Generation_.pdf
+25,"Advanced News Archiving System with Machine Learning-Driven Web Scraping and AI-Powered Summarization Using T5, Pegasus, BERT and BART Architectures",10.52756/ijerr.2024.v46.017,0025_2024_Advanced_News_Archiving_System_with_Machine_Learning-Driven_.pdf
+35,"Hybrid Transformer-Based Resume Parsing and Job Matching Using TextRank, SBERT, and DeBERTa",10.14445/23488549/ijece-v12i9p105,0035_2025_Hybrid_Transformer-Based_Resume_Parsing_and_Job_Matching_Usi.pdf
+36,PyBibX – a Python library for bibliometric and scientometric analysis powered with artificial intelligence tools,10.1108/dta-08-2023-0461,0036_2025_PyBibX_–_a_Python_library_for_bibliometric_and_scientometric.pdf
+38,Perspective-Based Microblog Summarization †,10.3390/info16040285,0038_2025_Perspective-Based_Microblog_Summarization_†.pdf
+42,Ontology-based prompt tuning for news article summarization,10.3389/frai.2025.1520144,0042_2025_Ontology-based_prompt_tuning_for_news_article_summarization.pdf
+53,TSQA: Integrating Text Summarization and Question Answering to Improve Information Retrieval from Documents Using Retrieval-Augmented Generation,10.3390/info17040372,0053_2026_TSQA_Integrating_Text_Summarization_and_Question_Answering_t.pdf
+62,Controllable abstractive summarization with arbitrary textual context,10.1017/nlp.2025.10009,0062_2026_Controllable_abstractive_summarization_with_arbitrary_textua.pdf
+68,Evolving optimal text clusters: A novel GA-driven framework for dynamic ensemble fusion of multi-model contextual embeddings,10.1371/journal.pone.0353506,0068_2026_Evolving_optimal_text_clusters_A_novel_GA-driven_framework_f.pdf
