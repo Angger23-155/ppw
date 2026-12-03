@@ -4,7 +4,7 @@
 #        pada Artikel Berita Sepakbola
 # =============================================================================
 
-TAHUN_MULAI = 2019
+TAHUN_MULAI = 2021
 TAHUN_AKHIR = 2026
 
 # --- Scopus (LIMIT-TO tidak berlaku di API; pakai DOCTYPE() dan LANGUAGE()) ---
