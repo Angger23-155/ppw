@@ -1,0 +1,1342 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Crawling Paper Akademik &#8212; Pencarian dan Penambangan Web</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'crawling_slr';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Analisis Ko-Sitasi Jurnal" href="analisis_kositasi_slr.html" />
+    <link rel="prev" title="Proyek UAS" href="crawling_pagerank.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/profil.jpg" class="logo__image only-light" alt="Pencarian dan Penambangan Web - Home"/>
+    <img src="_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="Pencarian dan Penambangan Web - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pengantarwebmining.html"><strong>PENGANTAR WEB MINING</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="crawlingdata.html"><strong>CRAWLING DATA</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="preprocessing.html"><strong>PREPROCESSING</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="klasifikasi.html"><strong>KLASIFIKASI</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="graf.html"><strong>GRAF</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="crawling_pagerank.html"><strong>Proyek UAS</strong></a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>Crawling Paper Akademik</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="analisis_kositasi_slr.html"><strong>Analisis Ko-Sitasi Jurnal</strong></a></li>
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fcrawling_slr.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/crawling_slr.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Crawling Paper Akademik</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Crawling Paper Akademik</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf">Crawling Paper Akademik (Scopus, ScienceDirect, WoS) &amp; Download PDF</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deskripsi-tugas">📌 Deskripsi Tugas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persiapan-environment-import-modul">1. Persiapan Environment &amp; Import Modul</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konfigurasi-api-key-database">2. Konfigurasi API Key &amp; Database</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kata-kunci-baru-penyesuaian-kueri-pencarian">3. Kata Kunci Baru &amp; Penyesuaian Kueri Pencarian</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksekusi-crawling-metadata">4. Eksekusi Crawling Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-eksplorasi-data-hasil-crawling">5. Analisis &amp; Eksplorasi Data Hasil Crawling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-seluruh-file-pdf-pembagian-tugas-mahasiswa">6. Download Seluruh File PDF &amp; Pembagian Tugas Mahasiswa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rekapitulasi-artikel-yang-tidak-dapat-didownload">7. Rekapitulasi Artikel yang Tidak Dapat Didownload</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="crawling-paper-akademik">
+<h1><strong>Crawling Paper Akademik</strong><a class="headerlink" href="#crawling-paper-akademik" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf">
+<h1>Crawling Paper Akademik (Scopus, ScienceDirect, WoS) &amp; Download PDF<a class="headerlink" href="#crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf" title="Link to this heading">#</a></h1>
+<p><strong>Matakuliah:</strong> Pencarian dan Penambangan Web (PPW)<br />
+<strong>Topik:</strong> Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola (2019–2026)</p>
+<hr class="docutils" />
+<section id="deskripsi-tugas">
+<h2>📌 Deskripsi Tugas<a class="headerlink" href="#deskripsi-tugas" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Melakukan crawling metadata artikel ilmiah dari <strong>Scopus</strong>, <strong>ScienceDirect</strong>, dan <strong>Web of Science (WoS)</strong> menggunakan API resmi.</p></li>
+<li><p>Menggunakan kata kunci baru dari file <code class="docutils literal notranslate"><span class="pre">Kata</span> <span class="pre">Kunci</span> <span class="pre">baru.txt</span></code>.</p></li>
+<li><p>Menggabungkan data, melakukan deduplikasi, dan melengkapi abstrak (OpenAlex / Semantic Scholar).</p></li>
+<li><p>Melakukan download seluruh file PDF artikel open-access.</p></li>
+<li><p>Mencatat daftar referensi yang tidak dapat didownload (closed-access / berbayar).</p></li>
+</ol>
+</section>
+<section id="persiapan-environment-import-modul">
+<h2>1. Persiapan Environment &amp; Import Modul<a class="headerlink" href="#persiapan-environment-import-modul" title="Link to this heading">#</a></h2>
+<p>Memastikan pustaka yang dibutuhkan (<code class="docutils literal notranslate"><span class="pre">requests</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>) telah terpasang.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Pastikan direktori kerja berada di folder repo ppw</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Current Working Directory:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pandas Version:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Current Working Directory: d:\PPW\ppw
+Pandas Version: 2.2.2
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="konfigurasi-api-key-database">
+<h2>2. Konfigurasi API Key &amp; Database<a class="headerlink" href="#konfigurasi-api-key-database" title="Link to this heading">#</a></h2>
+<p>Masukkan API Key Elsevier yang sudah didapatkan. Key Elsevier dapat digunakan untuk <strong>Scopus</strong> dan <strong>ScienceDirect</strong> sekaligus.</p>
+<blockquote>
+<div><p><strong>Catatan:</strong> Sesuai arahan, jika API Key Web of Science (WoS) belum disetujui, variabel <code class="docutils literal notranslate"><span class="pre">WOS_API_KEY</span></code> dapat dikosongkan dan database WoS akan dilewati secara otomatis.</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Masukkan API Key Anda di sini</span>
+<span class="n">SCOPUS_API_KEY</span> <span class="o">=</span> <span class="s2">"5c93b7ad747a1f180a1e4661220a878d"</span>
+<span class="n">WOS_API_KEY</span> <span class="o">=</span> <span class="s2">"3c39779cef282012f485bbc6bd0f6f1b17900f27"</span>     <span class="c1"># Kosongkan jika belum memiliki API Key WoS</span>
+<span class="n">EMAIL_USER</span> <span class="o">=</span> <span class="s2">"anggerramdhan073@gmail.com"</span>     
+
+<span class="c1"># Set environment variables untuk modul crawling</span>
+<span class="k">if</span> <span class="n">SCOPUS_API_KEY</span><span class="p">:</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SCOPUS_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">SCOPUS_API_KEY</span>
+<span class="k">if</span> <span class="n">WOS_API_KEY</span><span class="p">:</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WOS_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">WOS_API_KEY</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Status Konfigurasi:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"- Elsevier Key :"</span><span class="p">,</span> <span class="s2">"Tersedia"</span> <span class="k">if</span> <span class="n">SCOPUS_API_KEY</span> <span class="k">else</span> <span class="s2">"Belum diisi"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"- WoS Key      :"</span><span class="p">,</span> <span class="s2">"Tersedia"</span> <span class="k">if</span> <span class="n">WOS_API_KEY</span> <span class="k">else</span> <span class="s2">"Dilewati / Kosong"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"- Email        :"</span><span class="p">,</span> <span class="n">EMAIL_USER</span> <span class="k">if</span> <span class="n">EMAIL_USER</span> <span class="k">else</span> <span class="s2">"Belum diisi"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Status Konfigurasi:
+- Elsevier Key : Tersedia
+- WoS Key      : Tersedia
+- Email        : anggerramdhan073@gmail.com
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="kata-kunci-baru-penyesuaian-kueri-pencarian">
+<h2>3. Kata Kunci Baru &amp; Penyesuaian Kueri Pencarian<a class="headerlink" href="#kata-kunci-baru-penyesuaian-kueri-pencarian" title="Link to this heading">#</a></h2>
+<p>Kata kunci baru yang digunakan berasal dari <code class="docutils literal notranslate"><span class="pre">Kata</span> <span class="pre">Kunci</span> <span class="pre">baru.txt</span></code> untuk topik <strong>Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola</strong>:</p>
+<ul class="simple">
+<li><p><strong>Metode Summarization</strong>: <code class="docutils literal notranslate"><span class="pre">extractive</span> <span class="pre">text</span> <span class="pre">summarization</span></code>, <code class="docutils literal notranslate"><span class="pre">extractive</span> <span class="pre">summarization</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span> <span class="pre">summarization</span></code>, <code class="docutils literal notranslate"><span class="pre">news</span> <span class="pre">summarization</span></code></p></li>
+<li><p><strong>Model / Embedding</strong>: <code class="docutils literal notranslate"><span class="pre">Sentence-BERT</span></code>, <code class="docutils literal notranslate"><span class="pre">SBERT</span></code>, <code class="docutils literal notranslate"><span class="pre">Sentence</span> <span class="pre">BERT</span></code>, <code class="docutils literal notranslate"><span class="pre">BERT</span></code></p></li>
+<li><p><strong>Domain / Objek</strong>: <code class="docutils literal notranslate"><span class="pre">football</span></code>, <code class="docutils literal notranslate"><span class="pre">soccer</span></code>, <code class="docutils literal notranslate"><span class="pre">sports</span></code>, <code class="docutils literal notranslate"><span class="pre">news</span> <span class="pre">article*</span></code></p></li>
+</ul>
+<p>File <code class="docutils literal notranslate"><span class="pre">kueri_baru.py</span></code> telah disusun untuk memformat kata kunci tersebut sesuai sintaks masing-masing database (Scopus query, WoS query, dan ScienceDirect payload).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">kueri_baru</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rentang Tahun:"</span><span class="p">,</span> <span class="n">kueri_baru</span><span class="o">.</span><span class="n">TAHUN_MULAI</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">kueri_baru</span><span class="o">.</span><span class="n">TAHUN_AKHIR</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- Kueri Scopus ---</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">kueri_baru</span><span class="o">.</span><span class="n">SCOPUS</span><span class="p">[:</span><span class="mi">300</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- Kueri ScienceDirect ---</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">kueri_baru</span><span class="o">.</span><span class="n">SCIENCEDIRECT</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Rentang Tahun: 2021 - 2026
+
+--- Kueri Scopus ---
+ TITLE-ABS-KEY((("extractive text summarization" OR "extractive summarization" OR "text summarization" OR "news summarization") AND ("Sentence-BERT" OR "SBERT" OR "Sentence BERT")) OR (("extractive text summarization" OR "extractive summarization" OR "news summarization") AND "BERT" AND ("football" O ...
+
+--- Kueri ScienceDirect ---
+ [
+  {
+    "title": "\"extractive summarization\" OR \"text summarization\" OR \"news summarization\" OR \"Sentence-BERT\" OR \"SBERT\"",
+    "qs": "(\"Sentence-BERT\" OR \"SBERT\" OR \"BERT\") AND (\"extractive\" OR \"football\" OR \"soccer\" OR \"news\")"
+  }
+]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="eksekusi-crawling-metadata">
+<h2>4. Eksekusi Crawling Metadata<a class="headerlink" href="#eksekusi-crawling-metadata" title="Link to this heading">#</a></h2>
+<p>Menjalankan fungsi crawling dari modul <code class="docutils literal notranslate"><span class="pre">slr_fetch.py</span></code>. Modul ini akan:</p>
+<ol class="arabic simple">
+<li><p>Mengambil metadata artikel dari Scopus &amp; ScienceDirect (dan WoS jika ada key).</p></li>
+<li><p>Menghapus duplikasi artikel berdasarkan DOI dan normalisasi judul.</p></li>
+<li><p>Melengkapi abstrak secara otomatis menggunakan API OpenAlex dan Semantic Scholar.</p></li>
+<li><p>Menyimpan data ke folder <code class="docutils literal notranslate"><span class="pre">hasil_slr/</span></code>.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Memilih database yang aktif</span>
+<span class="n">active_sources</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"scopus"</span><span class="p">,</span> <span class="s2">"sciencedirect"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">WOS_API_KEY</span><span class="p">:</span>
+    <span class="n">active_sources</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"wos"</span><span class="p">)</span>
+
+<span class="n">cmd_crawling</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"python slr_fetch.py --sources </span><span class="si">{</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">active_sources</span><span class="p">)</span><span class="si">}</span><span class="s2"> --config kueri_baru.py --out hasil_slr"</span>
+<span class="k">if</span> <span class="n">EMAIL_USER</span><span class="p">:</span>
+    <span class="n">cmd_crawling</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" --email </span><span class="si">{</span><span class="n">EMAIL_USER</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Perintah yang dijalankan:"</span><span class="p">,</span> <span class="n">cmd_crawling</span><span class="p">)</span>
+<span class="c1"># Eksekusi via shell</span>
+<span class="o">!{</span>cmd_crawling<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Perintah yang dijalankan: python slr_fetch.py --sources scopus sciencedirect wos --config kueri_baru.py --out hasil_slr --email anggerramdhan073@gmail.com
+[13:12:16] Kueri dibaca dari kueri_baru.py
+[13:12:16] Scopus 2021: 8 hasil
+[13:12:16] Scopus 2022: 5 hasil
+[13:12:16] Scopus 2023: 6 hasil
+[13:12:16] Scopus 2024: 10 hasil
+[13:12:16] Scopus 2025: 19 hasil
+[13:12:16] Scopus 2026: 18 hasil
+[13:12:16] WoS 2021: 4 hasil
+[13:12:16] WoS 2022: 2 hasil
+[13:12:16] WoS 2023: 1 hasil
+[13:12:16] WoS 2024: 4 hasil
+[13:12:16] WoS 2025: 7 hasil
+[13:12:16] WoS 2026: 5 hasil
+[13:12:17] ScienceDirect GAGAL: ScienceDirect 2021: akses ditolak (HTTP 401). Periksa API key / hak akses.
+Respons: {"service-error":{"status":{"statusCode":"AUTHORIZATION_ERROR","statusText":"The requestor is not authorized to access the requested view or fields of the resource"}}}
+[13:12:17] Gabungan: 80 rekaman -&gt; 66 unik (14 duplikat dihapus)
+[13:12:17] OpenAlex: mencari abstrak untuk 62 rekaman...
+[13:12:17] OpenAlex: 47 abstrak ditemukan
+[13:12:17] Semantic Scholar: mencari abstrak untuk 15 rekaman...
+[13:12:17] Semantic Scholar: 2 abstrak ditemukan
+[13:12:17] SELESAI
+[13:12:17]   Rekaman unik         : 66
+[13:12:17]   Dengan abstrak       : 49 (74%)
+[13:12:17]   Tanpa abstrak        : 17 -&gt; lihat abstrak_kosong.csv (buka link DOI)
+[13:12:17]   File untuk Rayyan    : hasil_slr\hasil_rayyan.ris
+[13:12:17]   Angka untuk PRISMA   : hasil_slr\log_pencarian.csv
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="analisis-eksplorasi-data-hasil-crawling">
+<h2>5. Analisis &amp; Eksplorasi Data Hasil Crawling<a class="headerlink" href="#analisis-eksplorasi-data-hasil-crawling" title="Link to this heading">#</a></h2>
+<p>Membaca file <code class="docutils literal notranslate"><span class="pre">hasil_gabungan.csv</span></code> dan <code class="docutils literal notranslate"><span class="pre">log_pencarian.csv</span></code> untuk melihat ringkasan hasil.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">csv_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"hasil_slr/hasil_gabungan.csv"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">csv_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total artikel unik yang berhasil dikumpulkan: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)[[</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"authors"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"journal"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"doi"</span><span class="p">]])</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"File hasil_gabungan.csv belum ada. Jalankan cell eksekusi crawling terlebih dahulu."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total artikel unik yang berhasil dikumpulkan: 66
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>title</th>
+      <th>authors</th>
+      <th>year</th>
+      <th>journal</th>
+      <th>source</th>
+      <th>doi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Evaluating Extractive Summarization Techniques...</td>
+      <td>Harinatha S.R.K.</td>
+      <td>2021</td>
+      <td>Proceedings 2021 International Seminar on Inte...</td>
+      <td>Scopus</td>
+      <td>10.1109/isitia52817.2021.9502230</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>CoVShorts: News Summarization Application Base...</td>
+      <td>Batra H.</td>
+      <td>2021</td>
+      <td>2021 9th International Conference on Reliabili...</td>
+      <td>Scopus</td>
+      <td>10.1109/icrito51393.2021.9596520</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>University of Regensburg at CheckThat! 2021: E...</td>
+      <td>Hartl P.</td>
+      <td>2021</td>
+      <td>Ceur Workshop Proceedings</td>
+      <td>Scopus</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Globalizing BERT-based transformer architectur...</td>
+      <td>Grail Q.</td>
+      <td>2021</td>
+      <td>Eacl 2021 16th Conference of the European Chap...</td>
+      <td>Scopus</td>
+      <td>10.18653/v1/2021.eacl-main.154</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Investigating Text Shortening Strategy in BERT...</td>
+      <td>Mutasodirin M.A.</td>
+      <td>2021</td>
+      <td>2021 International Conference on Advanced Comp...</td>
+      <td>Scopus</td>
+      <td>10.1109/icacsis53237.2021.9631364</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualisasi tren publikasi per tahun</span>
+<span class="k">if</span> <span class="n">csv_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df_year</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+    <span class="n">df_year</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"royalblue"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribusi Publikasi Berdasarkan Tahun (2019-2026)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Tahun"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Jumlah Artikel"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/99216ddf12fb9c59dd5832121f30cfbe70d3847a07f2fe0d52981cd90671a308.png" src="_images/99216ddf12fb9c59dd5832121f30cfbe70d3847a07f2fe0d52981cd90671a308.png" />
+</div>
+</div>
+</section>
+<section id="download-seluruh-file-pdf-pembagian-tugas-mahasiswa">
+<h2>6. Download Seluruh File PDF &amp; Pembagian Tugas Mahasiswa<a class="headerlink" href="#download-seluruh-file-pdf-pembagian-tugas-mahasiswa" title="Link to this heading">#</a></h2>
+<p>Proses download dilakukan menggunakan API <strong>Unpaywall</strong> dan <strong>Semantic Scholar</strong> untuk mengambil artikel open-access secara legal dan gratis.</p>
+<blockquote>
+<div><p><strong>Catatan:</strong> Sesuai instruksi dosen, proses download PDF dapat dibagi per mahasiswa berdasarkan rentang nomor indeks artikel (menggunakan opsi <code class="docutils literal notranslate"><span class="pre">--start</span></code> dan <code class="docutils literal notranslate"><span class="pre">--end</span></code>).</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tentukan rentang artikel untuk mahasiswa yang bertugas</span>
+<span class="n">START_INDEX</span> <span class="o">=</span> <span class="mi">1</span>   <span class="c1"># Nomor awal artikel</span>
+<span class="n">END_INDEX</span> <span class="o">=</span> <span class="mi">0</span>     <span class="c1"># Nomor akhir artikel (0 = download seluruhnya)</span>
+
+<span class="n">cmd_download</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"python download_pdf.py --input hasil_slr/hasil_gabungan.csv --start </span><span class="si">{</span><span class="n">START_INDEX</span><span class="si">}</span><span class="s2"> --end </span><span class="si">{</span><span class="n">END_INDEX</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">if</span> <span class="n">EMAIL_USER</span><span class="p">:</span>
+    <span class="n">cmd_download</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" --email </span><span class="si">{</span><span class="n">EMAIL_USER</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Perintah Download:"</span><span class="p">,</span> <span class="n">cmd_download</span><span class="p">)</span>
+<span class="o">!{</span>cmd_download<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Perintah Download: python download_pdf.py --input hasil_slr/hasil_gabungan.csv --start 1 --end 0 --email anggerramdhan073@gmail.com
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total rekaman: 66
+Memproses rekaman #1 s/d #66 (66 artikel)
+  [1/66] Mencari PDF: Evaluating Extractive Summarization Techniques on News Artic...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/isitia52817.2021.9502230
+  [2/66] Mencari PDF: CoVShorts: News Summarization Application Based on Deep NLP ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icrito51393.2021.9596520
+  [3/66] SKIP (tanpa DOI): University of Regensburg at CheckThat! 2021: Exploring text ...
+  [4/66] Mencari PDF: Globalizing BERT-based transformer architectures for long do...
+    ✓ BERHASIL (Unpaywall, 495 KB): 0004_2021_Globalizing_BERT-based_transformer_architectures_for_long_do.pdf
+  [5/66] Mencari PDF: Investigating Text Shortening Strategy in BERT: Truncation v...
+    ✓ BERHASIL (Unpaywall, 263 KB): 0005_2021_Investigating_Text_Shortening_Strategy_in_BERT_Truncation_vs.pdf
+  [6/66] Mencari PDF: Extractive Text Summarization for COVID-19 Medical Records...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/i-pact52855.2021.9697019
+  [7/66] Mencari PDF: Improving the Performance of the Extractive Text Summarizati...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icaicta53211.2021.9640295
+  [8/66] Mencari PDF: Argument Extraction for Key Point Generation Using MMR-Based...
+    ✓ BERHASIL (Unpaywall, 2430 KB): 0008_2021_Argument_Extraction_for_Key_Point_Generation_Using_MMR-Based.pdf
+  [9/66] Mencari PDF: Improvements in Multi-Document Abstractive Summarization usi...
+    ✗ TIDAK TERSEDIA (closed access): 10.1016/j.eswa.2021.116154
+  [10/66] Mencari PDF: Personalized Extractive Summarization with Discourse Structu...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-19-5538-9_4
+  [11/66] Mencari PDF: Extractive Text Summarization for Snippet Generation on Indo...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icodsa55874.2022.9862886
+  [12/66] SKIP (tanpa DOI): GUSUM: Graph-Based Unsupervised Summarization using Sentence...
+  [13/66] SKIP (tanpa DOI): Query-focused Extractive Summarisation for Biomedical and CO...
+  [14/66] Mencari PDF: A Siamese Neural Network for Learning Semantically-Informed ...
+    ✗ GAGAL download (file bukan PDF): 10.1016/j.eswa.2022.119103
+  [15/66] Mencari PDF: A Comparative Study on Transformer-based News Summarization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/dese58274.2023.10099798
+  [16/66] Mencari PDF: 'Big News' Morgans: A Chatbot for F1 News Summarization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icicis56802.2023.10430271
+  [17/66] Mencari PDF: A Sequential News Capture and Summarization Model (SNCSM)...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-99-6550-2_8
+  [18/66] Mencari PDF: Extractive Summarization of Financial Earnings Call Transcri...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-28238-6_1
+  [19/66] Mencari PDF: The Power of Pre-trained Transformers for Extractive Text Su...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/esdc56251.2023.10149858
+  [20/66] Mencari PDF: Assessing Abstractive and Extractive Methods for Automatic N...
+    ✗ GAGAL download (file bukan PDF): 10.1145/3685650.3685664
+  [21/66] Mencari PDF: Comparative Study on Automated Reference Summary Generation ...
+    ✓ BERHASIL (Unpaywall, 368 KB): 0021_2024_Comparative_Study_on_Automated_Reference_Summary_Generation_.pdf
+  [22/66] Mencari PDF: Small2BERT for extractive text summarization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1063/5.0205231
+  [23/66] Mencari PDF: Advanced News Archiving System with Machine Learning-Driven ...
+    ✓ BERHASIL (Unpaywall, 1010 KB): 0023_2024_Advanced_News_Archiving_System_with_Machine_Learning-Driven_.pdf
+  [24/66] Mencari PDF: Text Summarisation Using BERT...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-99-4071-4_19
+  [25/66] Mencari PDF: Research on Chinese Text Summarization Methods Based on Topi...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ainit61980.2024.10581657
+  [26/66] Mencari PDF: BioMDSum: An Effective Hybrid Biomedical Multi-Document Summ...
+    ✗ GAGAL download (file bukan PDF): 10.1109/access.2024.3514915
+  [27/66] Mencari PDF: Metric Development for Abstractive Text Summarization Evalua...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/isai-nlp64410.2024.10799455
+  [28/66] Mencari PDF: Conference summary generation method based on LDA and Transf...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icbase63199.2024.10762545
+  [29/66] Mencari PDF: Summarizing Students’ Text-Only Answer Sheet Using SBERT and...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-68617-7_23
+  [30/66] Mencari PDF: Ensemble learning-based automatic text summarization using h...
+    ✗ GAGAL download (file bukan PDF): 10.19101/ijatee.2024.111102227
+  [31/66] Mencari PDF: Leveraging LIME explainability and Gustafson-Kessel fuzzy cl...
+    ✗ GAGAL download (file bukan PDF): 10.1016/j.knosys.2025.114621
+  [32/66] Mencari PDF: Unsupervised Text Summarization for Abstract-Based Retrieval...
+    ✗ GAGAL download (file bukan PDF): 10.51983/ijiss-2025.ijiss.15.4.24
+  [33/66] Mencari PDF: Hybrid Transformer-Based Resume Parsing and Job Matching Usi...
+    ✓ BERHASIL (Unpaywall, 529 KB): 0033_2025_Hybrid_Transformer-Based_Resume_Parsing_and_Job_Matching_Usi.pdf
+  [34/66] Mencari PDF: PyBibX – a Python library for bibliometric and scientometric...
+    ✓ BERHASIL (Unpaywall, 1224 KB): 0034_2025_PyBibX_–_a_Python_library_for_bibliometric_and_scientometric.pdf
+  [35/66] Mencari PDF: Deep Learning-Based Scientific Document Summarization Consid...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/s42979-025-03821-9
+  [36/66] Mencari PDF: Perspective-Based Microblog Summarization †...
+    ✓ BERHASIL (Unpaywall, 3077 KB): 0036_2025_Perspective-Based_Microblog_Summarization_†.pdf
+  [37/66] Mencari PDF: AI Model Deficiency in Knowledge Insufficiency...
+    ✗ GAGAL download (file bukan PDF): 10.3233/faia241572
+  [38/66] Mencari PDF: Summarization of News Articles Using Deep Learning Technique...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icces67310.2025.11337024
+  [39/66] Mencari PDF: Comparative Evaluation of Extractive Summarization Algorithm...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ocit66168.2025.11400313
+  [40/66] Mencari PDF: Ontology-based prompt tuning for news article summarization...
+    ✓ BERHASIL (Unpaywall, 2153 KB): 0040_2025_Ontology-based_prompt_tuning_for_news_article_summarization.pdf
+  [41/66] Mencari PDF: Development of Summarization Tool for Novels...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icsadl65848.2025.10933171
+  [42/66] Mencari PDF: A Bidirectional Encoder Representations from Transformers (B...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iconat66879.2025.11362650
+  [43/66] Mencari PDF: A Fused Transformer-based Ensemble Approach using Pre-traine...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icict64420.2025.11004965
+  [44/66] Mencari PDF: Extractive Indonesian News Text Summarization using DistilBE...
+    ✗ GAGAL download (file bukan PDF): 10.1016/j.procs.2025.09.050
+  [45/66] Mencari PDF: Benchmarking Large Language Models for Biomedical Literature...
+    ✗ GAGAL download (file bukan PDF): 10.1109/access.2025.3604351
+  [46/66] Mencari PDF: Citation Based Scientific Document Summarization Using Deep ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-83793-7_20
+  [47/66] Mencari PDF: Text Summarization and Automatic Clustering of Scanned Docum...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icercs65898.2025.11580800
+  [48/66] Mencari PDF: Enhancing Research Paper Title Generation Using GPT-2 for Na...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iconat66879.2025.11362623
+  [49/66] Mencari PDF: Evaluating Large Language Models for Biomedical Text Summari...
+    ✗ TIDAK TERSEDIA (closed access): 10.35377/saucis…1780353
+  [50/66] Mencari PDF: MOCS-BERT: Multi-Objective Cuckoo Search with Sentence-BERT ...
+    ✗ GAGAL download (file bukan PDF): 10.35378/gujs.1827571
+  [51/66] Mencari PDF: TSQA: Integrating Text Summarization and Question Answering ...
+    ✓ BERHASIL (Unpaywall, 1651 KB): 0051_2026_TSQA_Integrating_Text_Summarization_and_Question_Answering_t.pdf
+  [52/66] Mencari PDF: Intelligent News Detection Through Multi Source Aggregation,...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iciss67859.2026.11454065
+  [53/66] Mencari PDF: CAViaR-Wave Search Algorithm Based HPCFH-Net and Graph-Based...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/s40745-026-00737-w
+  [54/66] Mencari PDF: BERT-BiLSTM based Extractive Text Summarization for Improved...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icssit69151.2026.11656485
+  [55/66] Mencari PDF: Enhancing LexRank for Extractive Summarization: A Comparativ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icsccc69031.2026.11600125
+  [56/66] Mencari PDF: A Hybrid NLP Framework for Resume Parsing and Job Descriptio...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-032-18349-1_22
+  [57/66] Mencari PDF: Deep Learning-Based Legal Contract Summarization and Risk De...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ciacon70148.2026.11689134
+  [58/66] Mencari PDF: HiLegalSum: Hybrid Extractive Summarization of Long Legal Te...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icctwc68241.2026.11583491
+  [59/66] Mencari PDF: Combining Summarization Models Using Semantic Similarity...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-032-00884-8_15
+  [60/66] Mencari PDF: Controllable abstractive summarization with arbitrary textua...
+    ✓ BERHASIL (Unpaywall, 679 KB): 0060_2026_Controllable_abstractive_summarization_with_arbitrary_textua.pdf
+  [61/66] Mencari PDF: NAVIGATING THE TURBULENCE: A BIBLIOMETRIC STUDY ON THE FRONT...
+    ✗ TIDAK TERSEDIA (closed access): 10.1142/s0217590825500638
+  [62/66] Mencari PDF: A Two-Stage Semi-Supervised Framework for Extractive Summari...
+    ✗ GAGAL download (file bukan PDF): 10.1109/access.2026.3695404
+  [63/66] Mencari PDF: Hybrid Semantic and Graph-Based Analysis for News Consistenc...
+    ✗ GAGAL download (file bukan PDF): 10.1109/it67293.2026.11435685
+  [64/66] SKIP (tanpa DOI): A Benchmark and Field Study on the Use of LLMs and RAG for H...
+  [65/66] Mencari PDF: Enhancing Abstractive Text Summarization with Hybrid GANs an...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/nqcomp68334.2026.11497762
+  [66/66] Mencari PDF: Evolving optimal text clusters: A novel GA-driven framework ...
+    ✓ BERHASIL (Unpaywall, 1628 KB): 0066_2026_Evolving_optimal_text_clusters_A_novel_GA-driven_framework_f.pdf
+
+============================================================
+RINGKASAN DOWNLOAD PDF
+============================================================
+  Total diproses    : 66
+  Berhasil download : 12
+  Gagal download    : 54
+  File PDF di       : D:\PPW\ppw\pdf_downloads
+  Daftar berhasil   : pdf_downloads\berhasil_download.csv
+  Daftar gagal      : pdf_downloads\gagal_download.csv
+============================================================
+Total rekaman: 66
+Memproses rekaman #1 s/d #66 (66 artikel)
+  [1/66] Mencari PDF: Evaluating Extractive Summarization Techniques on News Artic...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/isitia52817.2021.9502230
+  [2/66] Mencari PDF: CoVShorts: News Summarization Application Based on Deep NLP ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icrito51393.2021.9596520
+  [3/66] SKIP (tanpa DOI): University of Regensburg at CheckThat! 2021: Exploring text ...
+  [4/66] Mencari PDF: Globalizing BERT-based transformer architectures for long do...
+    ✓ BERHASIL (Unpaywall, 495 KB): 0004_2021_Globalizing_BERT-based_transformer_architectures_for_long_do.pdf
+  [5/66] Mencari PDF: Investigating Text Shortening Strategy in BERT: Truncation v...
+    ✓ BERHASIL (Unpaywall, 263 KB): 0005_2021_Investigating_Text_Shortening_Strategy_in_BERT_Truncation_vs.pdf
+  [6/66] Mencari PDF: Extractive Text Summarization for COVID-19 Medical Records...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/i-pact52855.2021.9697019
+  [7/66] Mencari PDF: Improving the Performance of the Extractive Text Summarizati...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icaicta53211.2021.9640295
+  [8/66] Mencari PDF: Argument Extraction for Key Point Generation Using MMR-Based...
+    ✓ BERHASIL (Unpaywall, 2430 KB): 0008_2021_Argument_Extraction_for_Key_Point_Generation_Using_MMR-Based.pdf
+  [9/66] Mencari PDF: Improvements in Multi-Document Abstractive Summarization usi...
+    ✗ TIDAK TERSEDIA (closed access): 10.1016/j.eswa.2021.116154
+  [10/66] Mencari PDF: Personalized Extractive Summarization with Discourse Structu...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-19-5538-9_4
+  [11/66] Mencari PDF: Extractive Text Summarization for Snippet Generation on Indo...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icodsa55874.2022.9862886
+  [12/66] SKIP (tanpa DOI): GUSUM: Graph-Based Unsupervised Summarization using Sentence...
+  [13/66] SKIP (tanpa DOI): Query-focused Extractive Summarisation for Biomedical and CO...
+  [14/66] Mencari PDF: A Siamese Neural Network for Learning Semantically-Informed ...
+    ✗ GAGAL download (file bukan PDF): 10.1016/j.eswa.2022.119103
+  [15/66] Mencari PDF: A Comparative Study on Transformer-based News Summarization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/dese58274.2023.10099798
+  [16/66] Mencari PDF: 'Big News' Morgans: A Chatbot for F1 News Summarization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icicis56802.2023.10430271
+  [17/66] Mencari PDF: A Sequential News Capture and Summarization Model (SNCSM)...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-99-6550-2_8
+  [18/66] Mencari PDF: Extractive Summarization of Financial Earnings Call Transcri...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-28238-6_1
+  [19/66] Mencari PDF: The Power of Pre-trained Transformers for Extractive Text Su...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/esdc56251.2023.10149858
+  [20/66] Mencari PDF: Assessing Abstractive and Extractive Methods for Automatic N...
+    ✗ GAGAL download (file bukan PDF): 10.1145/3685650.3685664
+  [21/66] Mencari PDF: Comparative Study on Automated Reference Summary Generation ...
+    ✓ BERHASIL (Unpaywall, 368 KB): 0021_2024_Comparative_Study_on_Automated_Reference_Summary_Generation_.pdf
+  [22/66] Mencari PDF: Small2BERT for extractive text summarization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1063/5.0205231
+  [23/66] Mencari PDF: Advanced News Archiving System with Machine Learning-Driven ...
+    ✓ BERHASIL (Unpaywall, 1010 KB): 0023_2024_Advanced_News_Archiving_System_with_Machine_Learning-Driven_.pdf
+  [24/66] Mencari PDF: Text Summarisation Using BERT...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-99-4071-4_19
+  [25/66] Mencari PDF: Research on Chinese Text Summarization Methods Based on Topi...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ainit61980.2024.10581657
+  [26/66] Mencari PDF: BioMDSum: An Effective Hybrid Biomedical Multi-Document Summ...
+    ✗ GAGAL download (file bukan PDF): 10.1109/access.2024.3514915
+  [27/66] Mencari PDF: Metric Development for Abstractive Text Summarization Evalua...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/isai-nlp64410.2024.10799455
+  [28/66] Mencari PDF: Conference summary generation method based on LDA and Transf...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icbase63199.2024.10762545
+  [29/66] Mencari PDF: Summarizing Students’ Text-Only Answer Sheet Using SBERT and...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-68617-7_23
+  [30/66] Mencari PDF: Ensemble learning-based automatic text summarization using h...
+    ✗ GAGAL download (file bukan PDF): 10.19101/ijatee.2024.111102227
+  [31/66] Mencari PDF: Leveraging LIME explainability and Gustafson-Kessel fuzzy cl...
+    ✗ GAGAL download (file bukan PDF): 10.1016/j.knosys.2025.114621
+  [32/66] Mencari PDF: Unsupervised Text Summarization for Abstract-Based Retrieval...
+    ✗ GAGAL download (file bukan PDF): 10.51983/ijiss-2025.ijiss.15.4.24
+  [33/66] Mencari PDF: Hybrid Transformer-Based Resume Parsing and Job Matching Usi...
+    ✓ BERHASIL (Unpaywall, 529 KB): 0033_2025_Hybrid_Transformer-Based_Resume_Parsing_and_Job_Matching_Usi.pdf
+  [34/66] Mencari PDF: PyBibX – a Python library for bibliometric and scientometric...
+    ✓ BERHASIL (Unpaywall, 1224 KB): 0034_2025_PyBibX_–_a_Python_library_for_bibliometric_and_scientometric.pdf
+  [35/66] Mencari PDF: Deep Learning-Based Scientific Document Summarization Consid...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/s42979-025-03821-9
+  [36/66] Mencari PDF: Perspective-Based Microblog Summarization †...
+    ✓ BERHASIL (Unpaywall, 3077 KB): 0036_2025_Perspective-Based_Microblog_Summarization_†.pdf
+  [37/66] Mencari PDF: AI Model Deficiency in Knowledge Insufficiency...
+    ✗ GAGAL download (file bukan PDF): 10.3233/faia241572
+  [38/66] Mencari PDF: Summarization of News Articles Using Deep Learning Technique...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icces67310.2025.11337024
+  [39/66] Mencari PDF: Comparative Evaluation of Extractive Summarization Algorithm...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ocit66168.2025.11400313
+  [40/66] Mencari PDF: Ontology-based prompt tuning for news article summarization...
+    ✓ BERHASIL (Unpaywall, 2153 KB): 0040_2025_Ontology-based_prompt_tuning_for_news_article_summarization.pdf
+  [41/66] Mencari PDF: Development of Summarization Tool for Novels...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icsadl65848.2025.10933171
+  [42/66] Mencari PDF: A Bidirectional Encoder Representations from Transformers (B...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iconat66879.2025.11362650
+  [43/66] Mencari PDF: A Fused Transformer-based Ensemble Approach using Pre-traine...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icict64420.2025.11004965
+  [44/66] Mencari PDF: Extractive Indonesian News Text Summarization using DistilBE...
+    ✗ GAGAL download (file bukan PDF): 10.1016/j.procs.2025.09.050
+  [45/66] Mencari PDF: Benchmarking Large Language Models for Biomedical Literature...
+    ✗ GAGAL download (file bukan PDF): 10.1109/access.2025.3604351
+  [46/66] Mencari PDF: Citation Based Scientific Document Summarization Using Deep ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-83793-7_20
+  [47/66] Mencari PDF: Text Summarization and Automatic Clustering of Scanned Docum...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icercs65898.2025.11580800
+  [48/66] Mencari PDF: Enhancing Research Paper Title Generation Using GPT-2 for Na...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iconat66879.2025.11362623
+  [49/66] Mencari PDF: Evaluating Large Language Models for Biomedical Text Summari...
+    ✗ TIDAK TERSEDIA (closed access): 10.35377/saucis…1780353
+  [50/66] Mencari PDF: MOCS-BERT: Multi-Objective Cuckoo Search with Sentence-BERT ...
+    ✗ GAGAL download (file bukan PDF): 10.35378/gujs.1827571
+  [51/66] SUDAH ADA: 0051_2026_TSQA_Integrating_Text_Summarization_and_Question_Answering_t.pdf
+  [52/66] Mencari PDF: Intelligent News Detection Through Multi Source Aggregation,...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iciss67859.2026.11454065
+  [53/66] Mencari PDF: CAViaR-Wave Search Algorithm Based HPCFH-Net and Graph-Based...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/s40745-026-00737-w
+  [54/66] Mencari PDF: BERT-BiLSTM based Extractive Text Summarization for Improved...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icssit69151.2026.11656485
+  [55/66] Mencari PDF: Enhancing LexRank for Extractive Summarization: A Comparativ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icsccc69031.2026.11600125
+  [56/66] Mencari PDF: A Hybrid NLP Framework for Resume Parsing and Job Descriptio...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-032-18349-1_22
+  [57/66] Mencari PDF: Deep Learning-Based Legal Contract Summarization and Risk De...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ciacon70148.2026.11689134
+  [58/66] Mencari PDF: HiLegalSum: Hybrid Extractive Summarization of Long Legal Te...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icctwc68241.2026.11583491
+  [59/66] Mencari PDF: Combining Summarization Models Using Semantic Similarity...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-032-00884-8_15
+  [60/66] SUDAH ADA: 0060_2026_Controllable_abstractive_summarization_with_arbitrary_textua.pdf
+  [61/66] Mencari PDF: NAVIGATING THE TURBULENCE: A BIBLIOMETRIC STUDY ON THE FRONT...
+    ✗ TIDAK TERSEDIA (closed access): 10.1142/s0217590825500638
+  [62/66] Mencari PDF: A Two-Stage Semi-Supervised Framework for Extractive Summari...
+    ✗ GAGAL download (file bukan PDF): 10.1109/access.2026.3695404
+  [63/66] Mencari PDF: Hybrid Semantic and Graph-Based Analysis for News Consistenc...
+    ✗ GAGAL download (file bukan PDF): 10.1109/it67293.2026.11435685
+  [64/66] SKIP (tanpa DOI): A Benchmark and Field Study on the Use of LLMs and RAG for H...
+  [65/66] Mencari PDF: Enhancing Abstractive Text Summarization with Hybrid GANs an...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/nqcomp68334.2026.11497762
+  [66/66] SUDAH ADA: 0066_2026_Evolving_optimal_text_clusters_A_novel_GA-driven_framework_f.pdf
+
+============================================================
+RINGKASAN DOWNLOAD PDF
+============================================================
+  Total diproses    : 66
+  Berhasil download : 12
+  Gagal download    : 54
+  File PDF di       : D:\PPW\ppw\pdf_downloads
+  Daftar berhasil   : pdf_downloads\berhasil_download.csv
+  Daftar gagal      : pdf_downloads\gagal_download.csv
+============================================================
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="rekapitulasi-artikel-yang-tidak-dapat-didownload">
+<h2>7. Rekapitulasi Artikel yang Tidak Dapat Didownload<a class="headerlink" href="#rekapitulasi-artikel-yang-tidak-dapat-didownload" title="Link to this heading">#</a></h2>
+<p>Artikel yang berbayar (closed access) atau tidak memiliki tautan PDF gratis akan dicatat ke dalam <code class="docutils literal notranslate"><span class="pre">gagal_download.csv</span></code> beserta tautan DOI-nya agar dapat diunduh manual melalui repositori kampus atau perpustakaan.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gagal_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pdf_downloads/gagal_download.csv"</span><span class="p">)</span>
+<span class="n">berhasil_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pdf_downloads/berhasil_download.csv"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">berhasil_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df_berhasil</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">berhasil_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Total PDF Berhasil Diunduh: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_berhasil</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">gagal_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df_gagal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">gagal_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ Total PDF Gagal Diunduh (Closed Access): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_gagal</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Daftar Referensi yang Tidak Dapat Didownload Otomatis:"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">df_gagal</span><span class="p">[[</span><span class="s2">"no"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"alasan"</span><span class="p">,</span> <span class="s2">"link"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Daftar gagal_download.csv belum tersedia. Jalankan proses download terlebih dahulu."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✓ Total PDF Berhasil Diunduh: 12
+✗ Total PDF Gagal Diunduh (Closed Access): 54
+
+Daftar Referensi yang Tidak Dapat Didownload Otomatis:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>no</th>
+      <th>title</th>
+      <th>year</th>
+      <th>source</th>
+      <th>alasan</th>
+      <th>link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>Evaluating Extractive Summarization Techniques...</td>
+      <td>2021</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/isitia52817.2021.9502230</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>CoVShorts: News Summarization Application Base...</td>
+      <td>2021</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/icrito51393.2021.9596520</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>University of Regensburg at CheckThat! 2021: E...</td>
+      <td>2021</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>6</td>
+      <td>Extractive Text Summarization for COVID-19 Med...</td>
+      <td>2021</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/i-pact52855.2021.9697019</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>7</td>
+      <td>Improving the Performance of the Extractive Te...</td>
+      <td>2021</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/icaicta53211.2021.9640295</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>9</td>
+      <td>Improvements in Multi-Document Abstractive Sum...</td>
+      <td>2022</td>
+      <td>Scopus; WoS</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1016/j.eswa.2021.116154</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>10</td>
+      <td>Personalized Extractive Summarization with Dis...</td>
+      <td>2022</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1007/978-981-19-5538-9_4</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>11</td>
+      <td>Extractive Text Summarization for Snippet Gene...</td>
+      <td>2022</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/icodsa55874.2022.9862886</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>12</td>
+      <td>GUSUM: Graph-Based Unsupervised Summarization ...</td>
+      <td>2022</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>13</td>
+      <td>Query-focused Extractive Summarisation for Bio...</td>
+      <td>2022</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="crawling_pagerank.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>Proyek UAS</strong></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="analisis_kositasi_slr.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>Analisis Ko-Sitasi Jurnal</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Crawling Paper Akademik</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf">Crawling Paper Akademik (Scopus, ScienceDirect, WoS) &amp; Download PDF</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deskripsi-tugas">📌 Deskripsi Tugas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persiapan-environment-import-modul">1. Persiapan Environment &amp; Import Modul</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konfigurasi-api-key-database">2. Konfigurasi API Key &amp; Database</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kata-kunci-baru-penyesuaian-kueri-pencarian">3. Kata Kunci Baru &amp; Penyesuaian Kueri Pencarian</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksekusi-crawling-metadata">4. Eksekusi Crawling Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-eksplorasi-data-hasil-crawling">5. Analisis &amp; Eksplorasi Data Hasil Crawling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-seluruh-file-pdf-pembagian-tugas-mahasiswa">6. Download Seluruh File PDF &amp; Pembagian Tugas Mahasiswa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rekapitulasi-artikel-yang-tidak-dapat-didownload">7. Rekapitulasi Artikel yang Tidak Dapat Didownload</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Angger Maulana Effendi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
