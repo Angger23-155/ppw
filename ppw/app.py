@@ -1,5 +1,4 @@
 import json
-import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -8,9 +7,13 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from slr_analyzer import (
+    build_coauthorship_graph,
     build_journal_visjs,
+    build_keyword_cooccurrence_graph,
     build_paper_relationship_graph,
     build_paper_visjs,
+    build_ref_cocit_visjs,
+    build_ref_cocitation_graph,
     compute_cocitation_from_refs,
     extract_references_from_pdf_stream,
 )
@@ -26,7 +29,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom Styling CSS (selaras dengan app_pagerank.py)
+# Custom Styling CSS
 st.markdown("""
 <style>
     .main-title {
@@ -58,12 +61,19 @@ st.markdown("""
         border-radius: 8px;
         margin-bottom: 14px;
     }
+    .bridge-box {
+        background-color: #EFF6FF;
+        border-left: 5px solid #2563EB;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 14px;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 # Header Aplikasi
 st.markdown(
-    '<div class="main-title">Crawling Jurnal Ilmiah, Graf Paper & Analisis Ko-Sitasi</div>',
+    '<div class="main-title">Analisis Bibliometrik Berbasis Graf & Ko-Sitasi Jurnal</div>',
     unsafe_allow_html=True,
 )
 st.markdown(
@@ -71,12 +81,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<div class="sub-title">Topik: <b>Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola</b> — Integrasi Crawling (Scopus & Web of Science), Ekstraksi Referensi PDF/OpenAlex, Graf Relasi Paper, dan Perankingan Ko-Sitasi Jurnal.</div>',
+    '<div class="sub-title">Topik: <b>Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola</b> — Mencakup 5 Relasi Bibliometrik (Sitasi Langsung, Ko-Sitasi, Kopling Bibliografis, Ko-Kata Kunci, Ko-Penulisan), Klasterisasi Louvain, Modularity, dan Betweenness Centrality.</div>',
     unsafe_allow_html=True,
 )
 
 
-@st.cache_data(show_spinner="Memuat data hasil crawling & analisis ko-sitasi...")
+@st.cache_data(show_spinner="Memuat data hasil crawling & analisis...")
 def load_project_data():
     data = {}
     files = {
@@ -111,64 +121,73 @@ if df_corpus.empty:
     st.stop()
 
 
-@st.cache_data(show_spinner="Membangun graf hubungan paper dan matriks ko-sitasi...")
-def compute_graphs(_df_corpus, _df_refs):
-    paper_res = build_paper_relationship_graph(_df_corpus, _df_refs)
-    cocit_res = compute_cocitation_from_refs(_df_refs) if not _df_refs.empty else {}
-    return paper_res, cocit_res
-
-
-paper_res, cocit_res = compute_graphs(df_corpus, df_refs)
-
-# ================= SIDEBAR KONFIGURASI =================
+# ================= SIDEBAR KONFIGURASI & AMBANG BATAS =================
 with st.sidebar:
-    st.header("Pengaturan Tampilan & Filter")
+    st.header("Filter & Pengaturan Ambang (Threshold)")
 
-    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2021
+    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2019
     year_max = int(df_corpus["year"].dropna().max()) if not df_corpus["year"].dropna().empty else 2026
     year_range = st.slider(
-        "Filter Rentang Tahun Artikel:",
+        "Rentang Tahun Artikel Korpus:",
         min_value=year_min,
         max_value=year_max,
         value=(year_min, year_max),
     )
 
     st.markdown("---")
-    st.header("Parameter Graf Paper-Paper")
+    st.subheader("Ambang Graf Sitasi & Klaster")
     min_shared_refs = st.slider(
-        "Min. Referensi Bersama (Edge Weight):",
+        "Min. Referensi Bersama (s) — Kopling:",
         min_value=1,
         max_value=8,
         value=2,
-        help="Menampilkan hubungan antar-paper yang minimal memiliki jumlah referensi bersama sebesar nilai ini.",
+        help="Ambang s untuk menghubungkan 2 paper yang berbagi referensi.",
     )
-    physics_paper = st.checkbox("Aktifkan Physics Graf Paper", value=True)
-
-    st.markdown("---")
-    st.header("Parameter Graf Ko-Sitasi Jurnal")
-    top_n_journals = st.slider(
-        "Jumlah Top Jurnal/Venue di Graf:",
-        min_value=10,
-        max_value=45,
-        value=25,
-        step=5,
+    min_cit_ref = st.slider(
+        "Min. Kutipan Referensi (k) — Ko-Sitasi:",
+        min_value=1,
+        max_value=8,
+        value=2,
+        help="Ambang k: referensi minimal dikutip oleh k studi di korpus.",
     )
     min_cocit_edge = st.slider(
-        "Min. Frekuensi Ko-Sitasi Bersama:",
+        "Min. Ko-Sitasi Bersama (w):",
         min_value=1,
-        max_value=15,
+        max_value=10,
         value=2,
+        help="Ambang w: dua referensi/jurnal minimal dikutip bersama w kali.",
     )
-    journal_type_filter = st.selectbox(
-        "Filter Tipe Sumber Publikasi:",
-        ["Semua Tipe", "Jurnal Ilmiah Murni (journal)", "Konferensi (conference)", "Repository / Preprint (repository)"],
-    )
-    physics_journal = st.checkbox("Aktifkan Physics Graf Jurnal", value=True)
 
     st.markdown("---")
-    st.caption("Kueri aktif dari `kueri_baru.py`: Extractive Text Summarization + Sentence-BERT + Football/News.")
+    st.subheader("Pengaturan Visualisasi")
+    top_n_journals = st.slider("Top Jurnal di Graf Ko-Sitasi:", min_value=10, max_value=45, value=25, step=5)
+    journal_color_mode = st.radio(
+        "Warna Node Graf Jurnal:",
+        options=["cluster", "type"],
+        format_func=lambda x: "Klaster Louvain" if x == "cluster" else "Tipe Sumber (Jurnal/Konferensi/arXiv)",
+    )
+    journal_type_filter = st.selectbox(
+        "Filter Tabel Tipe Sumber:",
+        ["Semua Tipe", "Jurnal Ilmiah Murni (journal)", "Konferensi (conference)", "Repository / Preprint (repository)"],
+    )
+    min_kw_freq = st.slider("Min. Kemunculan Kata Kunci:", min_value=2, max_value=10, value=3)
+    physics_on = st.checkbox("Aktifkan Animasi Fisika (Physics)", value=True)
 
-# Filter korpus berdasarkan tahun
+
+@st.cache_data(show_spinner="Menghitung graf, klaster Louvain, Modularity & Betweenness...")
+def compute_all_analyses(_df_corpus, _df_refs, s_thresh: int, k_thresh: int, w_thresh: int, kw_freq: int):
+    paper_res = build_paper_relationship_graph(_df_corpus, _df_refs, min_shared=s_thresh)
+    cocit_res = compute_cocitation_from_refs(_df_refs, min_cocit_w=w_thresh) if not _df_refs.empty else {}
+    ref_cocit_res = build_ref_cocitation_graph(_df_refs, min_cit_k=k_thresh, min_cocit_w=w_thresh) if not _df_refs.empty else {}
+    kw_res = build_keyword_cooccurrence_graph(_df_corpus, min_freq=kw_freq)
+    auth_res = build_coauthorship_graph(_df_corpus)
+    return paper_res, cocit_res, ref_cocit_res, kw_res, auth_res
+
+
+paper_res, cocit_res, ref_cocit_res, kw_res, auth_res = compute_all_analyses(
+    df_corpus, df_refs, min_shared_refs, min_cit_ref, min_cocit_edge, min_kw_freq
+)
+
 df_corpus_filt = df_corpus[
     (df_corpus["year"].fillna(0).astype(int) >= year_range[0])
     & (df_corpus["year"].fillna(0).astype(int) <= year_range[1])
@@ -198,36 +217,52 @@ with c5:
 st.markdown("---")
 
 # ================= TAB NAVIGASI =================
-tab_crawl, tab_refs, tab_paper_graph, tab_cocit, tab_export = st.tabs([
-    "1. Hasil Crawling & PDF",
-    "2. Ekstraksi Referensi (PDF & API)",
-    "3. Graf Hubungan Paper-Paper",
-    "4. Analisis Ko-Sitasi Jurnal",
-    "5. Ekspor Data & Kueri",
+tab_crawl, tab_refs, tab_paper_graph, tab_cocit, tab_kw_auth, tab_export = st.tabs([
+    "1. Deskriptif, Crawling & PDF",
+    "2. Ekstraksi Referensi",
+    "3. Kopling & Sitasi Langsung",
+    "4. Ko-Sitasi & Klaster Louvain",
+    "5. Ko-Kata Kunci & Ko-Penulisan",
+    "6. Ekspor Data & Kueri",
 ])
 
-# TAB 1: HASIL CRAWLING & PDF
+# TAB 1: DESKRIPTIF, CRAWLING & PDF
 with tab_crawl:
-    st.subheader("Ringkasan Pencarian Database Akademik (Scopus & Web of Science)")
+    st.subheader("Analisis Deskriptif Korpus & Log Pencarian")
     if not df_log.empty:
         st.dataframe(df_log, use_container_width=True, hide_index=True)
 
-    col_c1, col_c2 = st.columns([1.1, 1.4])
+    col_c1, col_c2, col_c3 = st.columns(3)
     with col_c1:
-        st.markdown("#### Distribusi Publikasi per Tahun")
+        st.markdown("#### Tren Publikasi Artikel Korpus")
         yr_counts = df_corpus_filt["year"].dropna().astype(int).value_counts().sort_index()
-        fig, ax = plt.subplots(figsize=(6, 3.8))
+        fig, ax = plt.subplots(figsize=(5.5, 3.8))
         yr_counts.plot(kind="bar", ax=ax, color="#2563EB", edgecolor="#1E293B")
-        ax.set_xlabel("Tahun")
+        ax.set_xlabel("Tahun Publikasi")
         ax.set_ylabel("Jumlah Artikel")
         ax.grid(axis="y", linestyle="--", alpha=0.5)
         plt.tight_layout()
         st.pyplot(fig)
 
     with col_c2:
+        st.markdown("#### Sebaran Tahun Referensi Dikutip")
+        if not df_refs.empty and "ref_year" in df_refs.columns:
+            ref_yrs = pd.to_numeric(df_refs["ref_year"], errors="coerce").dropna().astype(int)
+            ref_yrs = ref_yrs[ref_yrs >= 2000]
+            fig_ry, ax_ry = plt.subplots(figsize=(5.5, 3.8))
+            ref_yrs.value_counts().sort_index().plot(kind="bar", ax=ax_ry, color="#F59E0B", edgecolor="#1E293B")
+            ax_ry.set_xlabel("Tahun Terbit Referensi (>=2000)")
+            ax_ry.set_ylabel("Frekuensi Dikutip")
+            ax_ry.tick_params(axis="x", labelsize=7, rotation=45)
+            ax_ry.grid(axis="y", linestyle="--", alpha=0.5)
+            plt.tight_layout()
+            st.pyplot(fig_ry)
+            st.caption(f"Median tahun referensi: **{int(ref_yrs.median())}** (menunjukkan seberapa baru fondasi riset).")
+
+    with col_c3:
         st.markdown("#### Sumber Database Artikel")
         src_counts = df_corpus_filt["source"].value_counts()
-        fig2, ax2 = plt.subplots(figsize=(6, 3.8))
+        fig2, ax2 = plt.subplots(figsize=(5.5, 3.8))
         src_counts.plot(kind="barh", ax=ax2, color="#0D9488", edgecolor="#1E293B")
         ax2.set_xlabel("Jumlah Artikel")
         ax2.grid(axis="x", linestyle="--", alpha=0.5)
@@ -259,7 +294,7 @@ with tab_crawl:
             "doi_link": st.column_config.LinkColumn("Link DOI", width="medium"),
         },
         use_container_width=True,
-        height=380,
+        height=350,
         hide_index=True,
     )
 
@@ -267,7 +302,7 @@ with tab_crawl:
     with col_pdf1:
         st.markdown(f"#### PDF Berhasil Diunduh Otomatis ({len(df_berhasil)})")
         if not df_berhasil.empty:
-            st.dataframe(df_berhasil, use_container_width=True, height=260, hide_index=True)
+            st.dataframe(df_berhasil, use_container_width=True, height=240, hide_index=True)
     with col_pdf2:
         st.markdown(f"#### Referensi Tidak Dapat Diunduh Otomatis ({len(df_gagal)})")
         if not df_gagal.empty:
@@ -275,23 +310,21 @@ with tab_crawl:
                 df_gagal[["no", "title", "year", "alasan", "link"]],
                 column_config={"link": st.column_config.LinkColumn("DOI Link")},
                 use_container_width=True,
-                height=260,
+                height=240,
                 hide_index=True,
             )
 
 # TAB 2: EKSTRAKSI REFERENSI
 with tab_refs:
-    st.subheader("Ekstraksi Referensi dari PDF & Metadata OpenAlex")
+    st.subheader("Ekstraksi Referensi dari PDF Lokal & OpenAlex API")
 
     sub1, sub2 = st.columns([1.2, 1])
     with sub1:
         st.markdown(f"#### Referensi Terekstrak dari File PDF Lokal ({len(df_pdf_refs)} butir)")
         if not df_pdf_refs.empty:
             pdf_counts = df_pdf_refs.groupby("pdf_file").size().reset_index(name="Jumlah_Referensi")
-            st.dataframe(pdf_counts, use_container_width=True, height=220, hide_index=True)
-            st.dataframe(df_pdf_refs.head(50), use_container_width=True, height=250, hide_index=True)
-        else:
-            st.info("Belum ada data `referensi_dari_pdf.csv`.")
+            st.dataframe(pdf_counts, use_container_width=True, height=200, hide_index=True)
+            st.dataframe(df_pdf_refs.head(50), use_container_width=True, height=240, hide_index=True)
 
     with sub2:
         st.markdown("#### Uji Ekstraksi Referensi PDF Baru (Live)")
@@ -301,10 +334,10 @@ with tab_refs:
                 n_pages, extracted = extract_references_from_pdf_stream(uploaded_pdf, uploaded_pdf.name)
             st.success(f"Terbaca **{n_pages} halaman**, ditemukan **{len(extracted)} butir referensi**.")
             if extracted:
-                st.dataframe(pd.DataFrame(extracted), use_container_width=True, height=340, hide_index=True)
+                st.dataframe(pd.DataFrame(extracted), use_container_width=True, height=320, hide_index=True)
 
     st.markdown("---")
-    st.markdown(f"#### Dataset Relasi Sitasi Terstruktur Seluruh Korpus ({len(df_refs)} relasi)")
+    st.markdown(f"#### Tabel Relasi Studi–Referensi Terstruktur ({len(df_refs)} relasi)")
     if not df_refs.empty:
         selected_paper_no = st.selectbox(
             "Filter berdasarkan Paper Penulis (Citing Paper):",
@@ -320,27 +353,39 @@ with tab_refs:
         st.dataframe(
             df_refs_view[["citing_no", "citing_year", "ref_title", "ref_journal", "ref_source_type", "ref_year", "ref_doi"]],
             use_container_width=True,
-            height=360,
+            height=340,
             hide_index=True,
         )
 
-# TAB 3: GRAF HUBUNGAN PAPER-PAPER
+# TAB 3: KOPLING BIBLIOGRAFIS & SITASI LANGSUNG
 with tab_paper_graph:
-    st.subheader("Graf Hubungan Paper dengan Paper")
+    st.subheader("Relasi 1 & 3: Sitasi Langsung & Kopling Bibliografis (Paper–Paper)")
     st.markdown(
-        "Graf di bawah memodelkan hubungan antar-artikel di korpus berdasarkan **kesamaan referensi (*Bibliographic Coupling*)**. "
-        "Ukuran node proporsional terhadap nilai **PageRank**, sedangkan warna membedakan tahun publikasi."
+        f"Menampilkan jaringan keterhubungan antar-paper yang berbagi minimal **$s = {min_shared_refs}$ referensi bersama**. "
+        "Warna node menunjukkan **Klaster Louvain** (tema riset terkini), dan ukuran node proporsional terhadap **PageRank**."
     )
 
     G_p = paper_res["graph"]
     direct_edges = paper_res["direct_edges"]
     df_pstats = paper_res["df_stats"]
+    mod_p = paper_res["modularity"]
 
-    m1, m2, m3, m4 = st.columns(4)
+    m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Node Paper Aktif", G_p.number_of_nodes())
-    m2.metric("Edge Kesamaan Referensi", G_p.number_of_edges())
-    m3.metric("Edge Sitasi Langsung Internal", len(direct_edges))
-    m4.metric("Kepadatan Graf", f"{(2 * G_p.number_of_edges() / (G_p.number_of_nodes() * max(G_p.number_of_nodes() - 1, 1))) if G_p.number_of_nodes() > 1 else 0:.4f}")
+    m2.metric("Edge Kopling (s >= {})".format(min_shared_refs), G_p.number_of_edges())
+    m3.metric("Sitasi Langsung Internal", len(direct_edges))
+    m4.metric("Klaster Louvain", paper_res["num_clusters"])
+    m5.metric("Modularity", f"{mod_p:.4f}", delta="Jelas (>0.3)" if mod_p > 0.3 else "Moderat")
+
+    if not df_pstats.empty:
+        top_bridge_p = df_pstats.sort_values("Betweenness", ascending=False).iloc[0]
+        st.markdown(f"""
+        <div class="bridge-box">
+            <b>🌉 Paper "Jembatan" Antar-Klaster (Betweenness Centrality Tertinggi):</b><br>
+            <b>Paper #{int(top_bridge_p['No'])} ({top_bridge_p['Tahun']})</b> — {top_bridge_p['Judul']}
+            (Klaster {int(top_bridge_p['Klaster'])}, Betweenness = <b>{top_bridge_p['Betweenness']:.5f}</b>, PageRank = <b>{top_bridge_p['PageRank']:.5f}</b>)
+        </div>
+        """, unsafe_allow_html=True)
 
     if direct_edges:
         with st.expander(f"Lihat {len(direct_edges)} Hubungan Sitasi Langsung Internal (Paper Korpus Mengutip Paper Korpus)"):
@@ -348,44 +393,37 @@ with tab_paper_graph:
             for u, v in direct_edges:
                 st.write(f"- **Paper #{u} ({info_map[u]['year']})** *{info_map[u]['title']}* ➡️ mengutip ➡️ **Paper #{v} ({info_map[v]['year']})** *{info_map[v]['title']}*")
 
-    paper_html = build_paper_visjs(paper_res, min_shared=min_shared_refs, physics=physics_paper)
-    components.html(paper_html, height=620, scrolling=False)
-    st.caption("Arahkan kursor ke node untuk melihat judul paper, jurnal, jumlah paper terhubung, dan skor PageRank.")
+    paper_html = build_paper_visjs(paper_res, physics=physics_on)
+    components.html(paper_html, height=580, scrolling=False)
 
-    st.markdown("#### Peringkat Sentralitas Paper dalam Jaringan (PageRank)")
+    st.markdown("#### Peringkat Paper (Klaster Louvain, Betweenness & PageRank)")
     st.dataframe(df_pstats, use_container_width=True, height=340, hide_index=True)
 
-# TAB 4: ANALISIS KO-SITASI JURNAL
+# TAB 4: KO-SITASI & KLASTER LOUVAIN
 with tab_cocit:
-    st.subheader("Analisis Ko-Sitasi Jurnal & Penentuan Jurnal dengan Ko-Sitasi Tertinggi")
+    st.subheader("Relasi 2: Analisis Ko-Sitasi Jurnal & Paper Referensi (Klaster Louvain)")
 
     if not df_jrank.empty:
+        mod_j = cocit_res.get("modularity", 0.0)
+        top_bridge_j = df_jrank.sort_values("Betweenness", ascending=False).iloc[0]
+
         st.markdown(f"""
         <div class="highlight-box">
-            <b>🏆 Hasil Utama Ko-Sitasi:</b><br>
-            • <b>Sumber Publikasi (Semua Tipe) Tertinggi:</b> <b>{top_venue_name}</b> (Total Bobot Ko-Sitasi = <b>{top_venue_score}</b>, Total Sitasi = <b>{int(df_jrank.iloc[0]['Total_Sitasi'])}</b>)<br>
-            • <b>Jurnal Ilmiah Murni (Peer-Reviewed Journal) Tertinggi:</b> <b>{top_pure_name}</b> (Total Bobot Ko-Sitasi = <b>{top_pure_score}</b>, Total Sitasi = <b>{int(df_pure_j.iloc[0]['Total_Sitasi'])}</b>)
+            <b>🏆 Hasil Utama Ko-Sitasi Jurnal (Ambang w ≥ {min_cocit_edge}):</b><br>
+            • <b>Sumber Publikasi (Semua Tipe) Tertinggi:</b> <b>{top_venue_name}</b> (Bobot Ko-Sitasi = <b>{top_venue_score}</b>, Sitasi = <b>{int(df_jrank.iloc[0]['Total_Sitasi'])}</b>)<br>
+            • <b>Jurnal Ilmiah Murni (Peer-Reviewed Journal) Tertinggi:</b> <b>{top_pure_name}</b> (Bobot Ko-Sitasi = <b>{top_pure_score}</b>, Sitasi = <b>{int(df_pure_j.iloc[0]['Total_Sitasi']) if not df_pure_j.empty else 0}</b>)<br>
+            • <b>Jembatan Antar-Klaster (Betweenness Tertinggi):</b> <b>{top_bridge_j['Nama_Jurnal_Venue']}</b> (Betweenness = <b>{top_bridge_j['Betweenness']:.5f}</b>) | <b>Modularity Louvain:</b> <b>{mod_j:.4f}</b> ({cocit_res['num_clusters']} klaster)
         </div>
         """, unsafe_allow_html=True)
 
-        # Terapkan filter tipe sumber
-        df_rank_filt = df_jrank.copy()
-        if "journal" in journal_type_filter:
-            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "journal"]
-        elif "conference" in journal_type_filter:
-            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "conference"]
-        elif "repository" in journal_type_filter:
-            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "repository"]
-
-        st.markdown("#### Visualisasi Graf Interaktif Ko-Sitasi Jurnal / Venue")
-        st.caption("Warna Node: **Hijau** = Jurnal Ilmiah (`journal`), **Oranye** = Konferensi (`conference`), **Biru** = Repository (`arXiv`).")
+        st.markdown("#### 4A. Graf Ko-Sitasi Jurnal / Venue")
         journal_html = build_journal_visjs(
             cocit_res,
             top_n=top_n_journals,
-            min_edge_weight=min_cocit_edge,
-            physics=physics_journal,
+            color_by=journal_color_mode,
+            physics=physics_on,
         )
-        components.html(journal_html, height=620, scrolling=False)
+        components.html(journal_html, height=580, scrolling=False)
 
         col_b1, col_b2 = st.columns(2)
         with col_b1:
@@ -401,16 +439,24 @@ with tab_cocit:
 
         with col_b2:
             st.markdown("#### Top 12 Jurnal Ilmiah Murni (Tipe = Journal)")
-            top12_p = df_pure_j.head(12).iloc[::-1]
-            fig_j2, ax_j2 = plt.subplots(figsize=(7, 5))
-            labels2 = [s if len(s) <= 38 else s[:35] + "..." for s in top12_p["Nama_Jurnal_Venue"]]
-            ax_j2.barh(labels2, top12_p["Total_Bobot_Kositasi"], color="#16A34A", edgecolor="#1E293B")
-            ax_j2.set_xlabel("Total Bobot Ko-Sitasi")
-            ax_j2.grid(axis="x", linestyle="--", alpha=0.5)
-            plt.tight_layout()
-            st.pyplot(fig_j2)
+            if not df_pure_j.empty:
+                top12_p = df_pure_j.head(12).iloc[::-1]
+                fig_j2, ax_j2 = plt.subplots(figsize=(7, 5))
+                labels2 = [s if len(s) <= 38 else s[:35] + "..." for s in top12_p["Nama_Jurnal_Venue"]]
+                ax_j2.barh(labels2, top12_p["Total_Bobot_Kositasi"], color="#16A34A", edgecolor="#1E293B")
+                ax_j2.set_xlabel("Total Bobot Ko-Sitasi")
+                ax_j2.grid(axis="x", linestyle="--", alpha=0.5)
+                plt.tight_layout()
+                st.pyplot(fig_j2)
 
-        st.markdown("#### Tabel Peringkat Ko-Sitasi Jurnal")
+        df_rank_filt = df_jrank.copy()
+        if "journal" in journal_type_filter:
+            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "journal"]
+        elif "conference" in journal_type_filter:
+            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "conference"]
+        elif "repository" in journal_type_filter:
+            df_rank_filt = df_rank_filt[df_rank_filt["Tipe_Sumber"] == "repository"]
+
         search_j = st.text_input("Cari nama jurnal / venue:", "")
         if search_j:
             df_rank_filt = df_rank_filt[df_rank_filt["Nama_Jurnal_Venue"].str.contains(search_j, case=False, na=False)]
@@ -422,24 +468,83 @@ with tab_cocit:
                 "Total_Bobot_Kositasi": st.column_config.ProgressColumn(
                     "Total Bobot Ko-Sitasi", format="%d", min_value=0, max_value=max_w
                 ),
+                "Betweenness": st.column_config.NumberColumn("Betweenness", format="%.5f"),
                 "PageRank": st.column_config.NumberColumn("PageRank", format="%.5f"),
             },
             use_container_width=True,
-            height=380,
+            height=340,
             hide_index=True,
         )
 
-        col_p1, col_p2 = st.columns(2)
-        with col_p1:
-            st.markdown("#### Top 20 Pasangan Jurnal yang Sering Berko-Sitasi")
-            st.dataframe(cocit_res["df_pairs"].head(20), use_container_width=True, height=340, hide_index=True)
-        with col_p2:
-            st.markdown("#### Top 20 Paper Referensi yang Paling Sering Diko-Sitasi")
-            st.dataframe(cocit_res["df_top_refs"].head(20), use_container_width=True, height=340, hide_index=True)
+        st.markdown("---")
+        st.markdown(f"#### 4B. Graf Ko-Sitasi Paper Referensi & Penamaan Klaster (k ≥ {min_cit_ref}, w ≥ {min_cocit_edge})")
+        df_ref_nodes = ref_cocit_res.get("df_nodes", pd.DataFrame())
+        r1, r2, r3, r4 = st.columns(4)
+        r1.metric("Referensi Memenuhi Ambang", len(df_ref_nodes))
+        r2.metric("Edge Ko-Sitasi Referensi", ref_cocit_res["graph"].number_of_edges())
+        r3.metric("Klaster Louvain Referensi", ref_cocit_res["num_clusters"])
+        r4.metric("Modularity Referensi", f"{ref_cocit_res['modularity']:.4f}", delta="Jelas (>0.3)" if ref_cocit_res["modularity"] > 0.3 else "Moderat")
 
-# TAB 5: EKSPOR DATA & KUERI
+        if not df_ref_nodes.empty:
+            ref_html = build_ref_cocit_visjs(ref_cocit_res, max_nodes=35, physics=physics_on)
+            components.html(ref_html, height=580, scrolling=False)
+
+            col_rc1, col_rc2 = st.columns([1.2, 1])
+            with col_rc1:
+                st.markdown("##### Top Anggota per Klaster Louvain (untuk Penamaan Tema)")
+                cluster_summaries = []
+                for cid, grp in df_ref_nodes.groupby("Klaster"):
+                    top_members = grp.head(5)["Judul_Referensi"].tolist()
+                    cluster_summaries.append({
+                        "Klaster": int(cid),
+                        "Jumlah_Anggota": len(grp),
+                        "Top_5_Karya_Kunci": " | ".join(t[:50] for t in top_members),
+                    })
+                st.dataframe(pd.DataFrame(cluster_summaries), use_container_width=True, hide_index=True)
+
+            with col_rc2:
+                st.markdown("##### Top Pasangan Jurnal Berko-Sitasi")
+                st.dataframe(cocit_res["df_pairs"].head(15), use_container_width=True, height=260, hide_index=True)
+
+            st.markdown("##### Daftar Lengkap Referensi Ko-Sitasi (dengan Klaster & Betweenness)")
+            st.dataframe(df_ref_nodes.drop(columns=["ref_id"]), use_container_width=True, height=320, hide_index=True)
+
+# TAB 5: KO-KATA KUNCI & KO-PENULISAN (RELASI 4 & 5)
+with tab_kw_auth:
+    st.subheader("Relasi 4 & 5: Jaringan Ko-Kata Kunci dan Ko-Penulisan")
+
+    col_k1, col_k2 = st.columns(2)
+    with col_k1:
+        st.markdown(f"#### Relasi 4: Ko-Kata Kunci (Min. Kemunculan ≥ {min_kw_freq})")
+        df_kw = kw_res.get("df_kw", pd.DataFrame())
+        k_m1, k_m2, k_m3 = st.columns(3)
+        k_m1.metric("Kata Kunci", len(df_kw))
+        k_m2.metric("Klaster Louvain", kw_res["num_clusters"])
+        k_m3.metric("Modularity", f"{kw_res['modularity']:.4f}")
+        if not df_kw.empty:
+            kw_size = {r["Kata_Kunci"]: r["Kemunculan"] for _, r in df_kw.iterrows()}
+            kw_html = build_simple_visjs(kw_res, size_dict=kw_size, physics=physics_on)
+            components.html(kw_html, height=550, scrolling=False)
+            st.caption("Rata-rata tahun terbit membantu melihat topik yang sedang naik daun.")
+            st.dataframe(df_kw, use_container_width=True, height=300, hide_index=True)
+
+    with col_k2:
+        st.markdown("#### Relasi 5: Jaringan Ko-Penulisan (Kolaborasi Penulis)")
+        df_auth = auth_res.get("df_auth", pd.DataFrame())
+        a_m1, a_m2, a_m3 = st.columns(3)
+        a_m1.metric("Penulis Berkolaborasi", len(df_auth))
+        a_m2.metric("Klaster Kolaborasi", auth_res["num_clusters"])
+        a_m3.metric("Modularity", f"{auth_res['modularity']:.4f}")
+        if not df_auth.empty:
+            auth_size = {r["Penulis"]: r["Jumlah_Rekan_Kolaborasi"] for _, r in df_auth.iterrows()}
+            auth_html = build_simple_visjs(auth_res, size_dict=auth_size, physics=physics_on)
+            components.html(auth_html, height=550, scrolling=False)
+            st.caption("Menunjukkan kelompok riset yang berkolaborasi menulis paper bersama.")
+            st.dataframe(df_auth, use_container_width=True, height=300, hide_index=True)
+
+# TAB 6: EKSPOR DATA & KUERI
 with tab_export:
-    st.subheader("Unduh Dataset Hasil Crawling & Analisis Ko-Sitasi")
+    st.subheader("Unduh Dataset Hasil Crawling & Analisis Bibliometrik")
     st.markdown("Kueri yang digunakan pada eksperimen ini:")
     if data["kueri"]:
         st.json(data["kueri"])

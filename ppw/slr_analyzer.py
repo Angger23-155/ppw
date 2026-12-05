@@ -1,8 +1,7 @@
 import json
 import re
-from collections import Counter
-from pathlib import Path
-from typing import Dict, List, Tuple, Any
+from collections import Counter, defaultdict
+from typing import Any, Dict, List, Tuple
 
 import networkx as nx
 import pandas as pd
@@ -14,6 +13,13 @@ except ImportError:
         from PyPDF2 import PdfReader
     except ImportError:
         PdfReader = None
+
+
+CLUSTER_PALETTE = [
+    "#2563EB", "#16A34A", "#EA580C", "#9333EA", "#DC2626",
+    "#0891B2", "#CA8A04", "#DB2777", "#4F46E5", "#059669",
+    "#D97706", "#7C3AED",
+]
 
 
 def extract_references_from_pdf_stream(file_obj, filename: str) -> Tuple[int, List[Dict[str, Any]]]:
@@ -47,8 +53,55 @@ def extract_references_from_pdf_stream(file_obj, filename: str) -> Tuple[int, Li
     return len(reader.pages), cleaned
 
 
-def build_paper_relationship_graph(df_corpus: pd.DataFrame, df_refs: pd.DataFrame) -> Dict[str, Any]:
-    """Bangun graf hubungan paper-dengan-paper (Direct Citation & Bibliographic Coupling)."""
+def compute_louvain_and_metrics(G: nx.Graph, weight: str = "weight") -> Dict[str, Any]:
+    """Hitung klaster Louvain, Modularity, Betweenness Centrality, PageRank, dan Density."""
+    n_nodes = G.number_of_nodes()
+    n_edges = G.number_of_edges()
+    density = nx.density(G) if n_nodes > 1 else 0.0
+
+    if n_nodes == 0 or n_edges == 0:
+        return {
+            "clusters": {n: 1 for n in G.nodes()},
+            "num_clusters": 1 if n_nodes > 0 else 0,
+            "modularity": 0.0,
+            "betweenness": {n: 0.0 for n in G.nodes()},
+            "pagerank": {n: 0.0 for n in G.nodes()},
+            "degree": dict(G.degree()),
+            "wdegree": dict(G.degree(weight=weight)),
+            "density": density,
+        }
+
+    communities = nx.community.louvain_communities(G, weight=weight, seed=42)
+    communities_sorted = sorted(communities, key=len, reverse=True)
+    modularity = float(nx.community.modularity(G, communities_sorted, weight=weight))
+
+    clusters = {}
+    for cid, comm in enumerate(communities_sorted, start=1):
+        for node in comm:
+            clusters[node] = cid
+
+    # Topological shortest-path betweenness (menemukan node "jembatan" antar-klaster)
+    betweenness = nx.betweenness_centrality(G, weight=None, normalized=True)
+    pagerank = nx.pagerank(G, weight=weight)
+    degree = dict(G.degree())
+    wdegree = dict(G.degree(weight=weight))
+
+    return {
+        "clusters": clusters,
+        "num_clusters": len(communities_sorted),
+        "modularity": modularity,
+        "betweenness": betweenness,
+        "pagerank": pagerank,
+        "degree": degree,
+        "wdegree": wdegree,
+        "density": density,
+    }
+
+
+def build_paper_relationship_graph(
+    df_corpus: pd.DataFrame, df_refs: pd.DataFrame, min_shared: int = 1
+) -> Dict[str, Any]:
+    """Bangun graf hubungan paper-dengan-paper (Direct Citation & Bibliographic Coupling + Louvain)."""
     corpus = df_corpus.copy()
     if "no" not in corpus.columns:
         corpus["no"] = range(1, len(corpus) + 1)
@@ -96,40 +149,131 @@ def build_paper_relationship_graph(df_corpus: pd.DataFrame, df_refs: pd.DataFram
         for j in range(i + 1, len(nos)):
             u, v = nos[i], nos[j]
             shared = len(paper_refs_map[u] & paper_refs_map[v])
-            if shared > 0:
+            if shared >= min_shared:
                 G_paper.add_edge(u, v, weight=shared)
 
-    pr_paper = nx.pagerank(G_paper, weight="weight") if G_paper.number_of_edges() > 0 else {n: 0.0 for n in G_paper.nodes()}
-    deg_paper = dict(G_paper.degree())
-    wdeg_paper = dict(G_paper.degree(weight="weight"))
+    # Hapus node terisolasi jika min_shared > 1 agar metrik klaster fokus pada komponen terhubung
+    if min_shared > 1:
+        G_paper.remove_nodes_from(list(nx.isolates(G_paper)))
+
+    metrics = compute_louvain_and_metrics(G_paper, weight="weight")
 
     stats = []
     for no in G_paper.nodes():
         stats.append({
             "No": no,
+            "Klaster": metrics["clusters"].get(no, 1),
             "Tahun": paper_info[no]["year"],
             "Judul": paper_info[no]["title"],
             "Jurnal": paper_info[no]["journal"],
             "Jumlah_Ref": len(paper_refs_map[no]),
-            "Paper_Terhubung": deg_paper.get(no, 0),
-            "Total_Ref_Bersama": wdeg_paper.get(no, 0),
-            "PageRank": round(pr_paper.get(no, 0.0), 5),
+            "Paper_Terhubung": metrics["degree"].get(no, 0),
+            "Total_Ref_Bersama": metrics["wdegree"].get(no, 0),
+            "Betweenness": round(metrics["betweenness"].get(no, 0.0), 5),
+            "PageRank": round(metrics["pagerank"].get(no, 0.0), 5),
         })
 
-    df_stats = pd.DataFrame(stats).sort_values("PageRank", ascending=False).reset_index(drop=True)
+    df_stats = (
+        pd.DataFrame(stats).sort_values("PageRank", ascending=False).reset_index(drop=True)
+        if stats
+        else pd.DataFrame()
+    )
     return {
         "graph": G_paper,
         "direct_edges": direct_edges,
         "paper_info": paper_info,
-        "pagerank": pr_paper,
-        "degree": deg_paper,
-        "wdegree": wdeg_paper,
+        "clusters": metrics["clusters"],
+        "num_clusters": metrics["num_clusters"],
+        "modularity": metrics["modularity"],
+        "betweenness": metrics["betweenness"],
+        "pagerank": metrics["pagerank"],
+        "degree": metrics["degree"],
+        "wdegree": metrics["wdegree"],
+        "density": metrics["density"],
         "df_stats": df_stats,
     }
 
 
-def compute_cocitation_from_refs(df_refs: pd.DataFrame) -> Dict[str, Any]:
-    """Hitung analisis ko-sitasi jurnal dan referensi paper dari tabel ekstraksi_referensi."""
+def build_ref_cocitation_graph(
+    df_refs: pd.DataFrame, min_cit_k: int = 2, min_cocit_w: int = 2
+) -> Dict[str, Any]:
+    """Bangun graf ko-sitasi antar-referensi paper dengan ambang k (kutipan) dan w (ko-sitasi) + Louvain."""
+    if df_refs.empty:
+        return {"graph": nx.Graph(), "df_nodes": pd.DataFrame(), "modularity": 0.0, "num_clusters": 0}
+
+    ref_cit_count = Counter()
+    ref_meta_map: Dict[str, Dict[str, Any]] = {}
+    paper_ref_sets: Dict[int, set] = defaultdict(set)
+
+    for _, row in df_refs.iterrows():
+        c_no = int(row["citing_no"])
+        rid = str(row.get("ref_id", "")).strip()
+        if not rid:
+            continue
+        paper_ref_sets[c_no].add(rid)
+        if rid not in ref_meta_map:
+            ref_meta_map[rid] = {
+                "title": str(row.get("ref_title", "") or rid),
+                "year": str(row.get("ref_year", "")).replace(".0", "") if pd.notna(row.get("ref_year")) else "",
+                "journal": str(row.get("ref_journal", "") or "") if pd.notna(row.get("ref_journal")) else "",
+            }
+
+    for rset in paper_ref_sets.values():
+        for r in rset:
+            ref_cit_count[r] += 1
+
+    eligible_refs = {r for r, c in ref_cit_count.items() if c >= min_cit_k}
+    pair_counts = Counter()
+    for rset in paper_ref_sets.values():
+        filtered = sorted(rset & eligible_refs)
+        for i in range(len(filtered)):
+            for j in range(i + 1, len(filtered)):
+                pair_counts[(filtered[i], filtered[j])] += 1
+
+    G_ref = nx.Graph()
+    for (ra, rb), w in pair_counts.items():
+        if w >= min_cocit_w:
+            G_ref.add_edge(ra, rb, weight=w)
+
+    metrics = compute_louvain_and_metrics(G_ref, weight="weight")
+
+    rows = []
+    for rid in G_ref.nodes():
+        meta = ref_meta_map.get(rid, {})
+        rows.append({
+            "ref_id": rid,
+            "Klaster": metrics["clusters"].get(rid, 1),
+            "Judul_Referensi": meta.get("title", rid),
+            "Tahun": meta.get("year", ""),
+            "Jurnal_Venue": meta.get("journal", ""),
+            "Frekuensi_Sitasi": ref_cit_count[rid],
+            "Total_Bobot_Kositasi": metrics["wdegree"].get(rid, 0),
+            "Betweenness": round(metrics["betweenness"].get(rid, 0.0), 5),
+            "PageRank": round(metrics["pagerank"].get(rid, 0.0), 5),
+        })
+
+    df_nodes = (
+        pd.DataFrame(rows).sort_values("Total_Bobot_Kositasi", ascending=False).reset_index(drop=True)
+        if rows
+        else pd.DataFrame()
+    )
+    return {
+        "graph": G_ref,
+        "meta_map": ref_meta_map,
+        "cit_count": ref_cit_count,
+        "clusters": metrics["clusters"],
+        "num_clusters": metrics["num_clusters"],
+        "modularity": metrics["modularity"],
+        "betweenness": metrics["betweenness"],
+        "pagerank": metrics["pagerank"],
+        "wdegree": metrics["wdegree"],
+        "density": metrics["density"],
+        "df_nodes": df_nodes,
+    }
+
+
+def compute_cocitation_from_refs(df_refs: pd.DataFrame, min_cocit_w: int = 1) -> Dict[str, Any]:
+    """Hitung analisis ko-sitasi jurnal (dengan klaster Louvain, Modularity, dan Betweenness)."""
     G_journal = nx.Graph()
     journal_cit_total = Counter()
     journal_paper_presence = Counter()
@@ -139,7 +283,7 @@ def compute_cocitation_from_refs(df_refs: pd.DataFrame) -> Dict[str, Any]:
     ref_cit_count = Counter()
     ref_meta_map: Dict[str, Dict[str, Any]] = {}
 
-    for citing_no, group in df_refs.groupby("citing_no"):
+    for _, group in df_refs.groupby("citing_no"):
         journals_in_paper = []
         refs_in_paper = set()
 
@@ -181,28 +325,41 @@ def compute_cocitation_from_refs(df_refs: pd.DataFrame) -> Dict[str, Any]:
                 else:
                     G_journal.add_edge(ja, jb, weight=1)
 
-    pr_j = nx.pagerank(G_journal, weight="weight") if G_journal.number_of_edges() > 0 else {}
-    deg_j = dict(G_journal.degree())
-    wdeg_j = dict(G_journal.degree(weight="weight"))
+    if min_cocit_w > 1:
+        G_filtered = nx.Graph()
+        for u, v, d in G_journal.edges(data=True):
+            if d["weight"] >= min_cocit_w:
+                G_filtered.add_edge(u, v, weight=d["weight"])
+    else:
+        G_filtered = G_journal
+
+    metrics = compute_louvain_and_metrics(G_filtered, weight="weight")
 
     j_rows = []
-    for j in G_journal.nodes():
+    for j in G_filtered.nodes():
         j_rows.append({
             "Nama_Jurnal_Venue": j,
             "Tipe_Sumber": journal_type_map.get(j, "unknown"),
-            "Total_Bobot_Kositasi": wdeg_j[j],
-            "Jumlah_Mitra_Kositasi": deg_j[j],
+            "Klaster": metrics["clusters"].get(j, 1),
+            "Total_Bobot_Kositasi": metrics["wdegree"].get(j, 0),
+            "Jumlah_Mitra_Kositasi": metrics["degree"].get(j, 0),
             "Total_Sitasi": journal_cit_total[j],
             "Muncul_di_Paper": journal_paper_presence[j],
-            "PageRank": round(pr_j.get(j, 0.0), 5),
+            "Betweenness": round(metrics["betweenness"].get(j, 0.0), 5),
+            "PageRank": round(metrics["pagerank"].get(j, 0.0), 5),
         })
 
-    df_journal_rank = pd.DataFrame(j_rows).sort_values("Total_Bobot_Kositasi", ascending=False).reset_index(drop=True)
-    df_journal_rank.insert(0, "Peringkat", range(1, len(df_journal_rank) + 1))
+    df_journal_rank = (
+        pd.DataFrame(j_rows).sort_values("Total_Bobot_Kositasi", ascending=False).reset_index(drop=True)
+        if j_rows
+        else pd.DataFrame()
+    )
+    if not df_journal_rank.empty:
+        df_journal_rank.insert(0, "Peringkat", range(1, len(df_journal_rank) + 1))
 
     pair_rows = [
         {"Jurnal_A": u, "Jurnal_B": v, "Frekuensi_Kositasi_Bersama": d["weight"]}
-        for u, v, d in sorted(G_journal.edges(data=True), key=lambda x: x[2]["weight"], reverse=True)
+        for u, v, d in sorted(G_filtered.edges(data=True), key=lambda x: x[2]["weight"], reverse=True)
     ]
     df_pairs = pd.DataFrame(pair_rows)
 
@@ -219,14 +376,188 @@ def compute_cocitation_from_refs(df_refs: pd.DataFrame) -> Dict[str, Any]:
     df_top_refs = pd.DataFrame(top_ref_rows)
 
     return {
-        "graph": G_journal,
+        "graph": G_filtered,
         "type_map": journal_type_map,
-        "wdegree": wdeg_j,
+        "clusters": metrics["clusters"],
+        "num_clusters": metrics["num_clusters"],
+        "modularity": metrics["modularity"],
+        "betweenness": metrics["betweenness"],
+        "wdegree": metrics["wdegree"],
         "cit_total": journal_cit_total,
-        "pagerank": pr_j,
+        "pagerank": metrics["pagerank"],
+        "density": metrics["density"],
         "df_journal_rank": df_journal_rank,
         "df_pairs": df_pairs,
         "df_top_refs": df_top_refs,
+    }
+
+
+def build_keyword_cooccurrence_graph(df_corpus: pd.DataFrame, min_freq: int = 3) -> Dict[str, Any]:
+    """Relasi 4: Graf Ko-Kata Kunci (dari author keywords + istilah inti judul/abstrak) dengan penyatuan sinonim."""
+    synonym_map = {
+        "sbert": "sentence-bert",
+        "sentence bert": "sentence-bert",
+        "sentence-bert": "sentence-bert",
+        "extractive text summarization": "extractive summarization",
+        "extractive summarisation": "extractive summarization",
+        "extractive summarization": "extractive summarization",
+        "abstractive summarization": "abstractive summarization",
+        "abstractive text summarization": "abstractive summarization",
+        "automatic text summarization": "text summarization",
+        "text summarisation": "text summarization",
+        "text summarization": "text summarization",
+        "news article summarization": "news summarization",
+        "news articles": "news summarization",
+        "news summarization": "news summarization",
+        "convolutional neural network": "cnn",
+        "convolutional neural networks": "cnn",
+        "large language model": "llm",
+        "large language models": "llm",
+        "llms": "llm",
+        "natural language processing": "nlp",
+        "retrieval-augmented generation": "rag",
+        "retrieval augmented generation": "rag",
+        "bert embeddings": "bert",
+        "pretrained transformers": "transformer",
+        "transformers": "transformer",
+        "k-means clustering": "clustering",
+        "k-means": "clustering",
+    }
+
+    domain_phrases = [
+        "extractive summarization", "abstractive summarization", "text summarization",
+        "news summarization", "sentence-bert", "bert", "roberta", "distilbert",
+        "transformer", "llm", "rag", "nlp", "deep learning", "machine learning",
+        "rouge", "lexrank", "textrank", "pagerank", "clustering", "semantic similarity",
+        "biomedical", "legal", "multi-document", "graph-based", "football", "soccer", "sports",
+    ]
+
+    term_freq = Counter()
+    term_years: Dict[str, List[int]] = defaultdict(list)
+    paper_terms: List[set] = []
+
+    for _, row in df_corpus.iterrows():
+        yr = int(row["year"]) if pd.notna(row.get("year")) else None
+        terms = set()
+
+        kw_raw = str(row.get("keywords", "")) if pd.notna(row.get("keywords")) else ""
+        if kw_raw.strip():
+            for tok in kw_raw.split(";"):
+                t = re.sub(r"\s+", " ", tok.strip().lower())
+                if not t or len(t) < 2:
+                    continue
+                t = synonym_map.get(t, t)
+                terms.add(t)
+
+        text_blob = f"{row.get('title', '')} {row.get('abstract', '')}".lower()
+        for syn_k, syn_v in synonym_map.items():
+            if re.search(rf"\b{re.escape(syn_k)}\b", text_blob):
+                terms.add(syn_v)
+        for ph in domain_phrases:
+            if re.search(rf"\b{re.escape(ph)}\b", text_blob):
+                terms.add(synonym_map.get(ph, ph))
+
+        for t in terms:
+            term_freq[t] += 1
+            if yr:
+                term_years[t].append(yr)
+        paper_terms.append(terms)
+
+    keep_terms = {t for t, c in term_freq.items() if c >= min_freq}
+    G_kw = nx.Graph()
+    for t in keep_terms:
+        avg_yr = round(sum(term_years[t]) / len(term_years[t]), 2) if term_years[t] else 0.0
+        G_kw.add_node(t, freq=term_freq[t], avg_year=avg_yr)
+
+    for tset in paper_terms:
+        filt = sorted(tset & keep_terms)
+        for i in range(len(filt)):
+            for j in range(i + 1, len(filt)):
+                ta, tb = filt[i], filt[j]
+                if G_kw.has_edge(ta, tb):
+                    G_kw[ta][tb]["weight"] += 1
+                else:
+                    G_kw.add_edge(ta, tb, weight=1)
+
+    metrics = compute_louvain_and_metrics(G_kw, weight="weight")
+    rows = []
+    for t in G_kw.nodes():
+        rows.append({
+            "Kata_Kunci": t,
+            "Klaster": metrics["clusters"].get(t, 1),
+            "Kemunculan": term_freq[t],
+            "Rata2_Tahun_Terbit": G_kw.nodes[t]["avg_year"],
+            "Bobot_Ko_Kemunculan": metrics["wdegree"].get(t, 0),
+            "Betweenness": round(metrics["betweenness"].get(t, 0.0), 5),
+        })
+
+    df_kw = (
+        pd.DataFrame(rows).sort_values("Kemunculan", ascending=False).reset_index(drop=True)
+        if rows
+        else pd.DataFrame()
+    )
+    return {
+        "graph": G_kw,
+        "clusters": metrics["clusters"],
+        "num_clusters": metrics["num_clusters"],
+        "modularity": metrics["modularity"],
+        "betweenness": metrics["betweenness"],
+        "wdegree": metrics["wdegree"],
+        "density": metrics["density"],
+        "df_kw": df_kw,
+    }
+
+
+def build_coauthorship_graph(df_corpus: pd.DataFrame) -> Dict[str, Any]:
+    """Relasi 5: Graf Ko-Penulisan (Co-Authorship) dari daftar penulis artikel korpus."""
+    author_papers = Counter()
+    G_auth = nx.Graph()
+
+    for _, row in df_corpus.iterrows():
+        raw_auth = str(row.get("authors", "")) if pd.notna(row.get("authors")) else ""
+        if not raw_auth.strip():
+            continue
+        auths = [a.strip() for a in raw_auth.split(";") if a.strip()]
+        # Normalisasi koma berlebih agar konsisten
+        uniq_auths = sorted(set(auths))
+        for a in uniq_auths:
+            author_papers[a] += 1
+        if len(uniq_auths) >= 2:
+            for i in range(len(uniq_auths)):
+                for j in range(i + 1, len(uniq_auths)):
+                    aa, ab = uniq_auths[i], uniq_auths[j]
+                    if G_auth.has_edge(aa, ab):
+                        G_auth[aa][ab]["weight"] += 1
+                    else:
+                        G_auth.add_edge(aa, ab, weight=1)
+
+    metrics = compute_louvain_and_metrics(G_auth, weight="weight")
+    rows = []
+    for a in G_auth.nodes():
+        rows.append({
+            "Penulis": a,
+            "Klaster_Kolaborasi": metrics["clusters"].get(a, 1),
+            "Jumlah_Paper": author_papers[a],
+            "Jumlah_Rekan_Kolaborasi": metrics["degree"].get(a, 0),
+            "Total_Bobot_Kolaborasi": metrics["wdegree"].get(a, 0),
+            "Betweenness": round(metrics["betweenness"].get(a, 0.0), 5),
+        })
+
+    df_auth = (
+        pd.DataFrame(rows).sort_values(["Jumlah_Rekan_Kolaborasi", "Jumlah_Paper"], ascending=False).reset_index(drop=True)
+        if rows
+        else pd.DataFrame()
+    )
+    return {
+        "graph": G_auth,
+        "author_papers": author_papers,
+        "clusters": metrics["clusters"],
+        "num_clusters": metrics["num_clusters"],
+        "modularity": metrics["modularity"],
+        "betweenness": metrics["betweenness"],
+        "wdegree": metrics["wdegree"],
+        "density": metrics["density"],
+        "df_auth": df_auth,
     }
 
 
@@ -282,99 +613,178 @@ def render_visjs_html(nodes_list: List[Dict[str, Any]], edges_list: List[Dict[st
     """
 
 
-def build_paper_visjs(paper_graph_res: Dict[str, Any], min_shared: int = 2, physics: bool = True) -> str:
-    """Siapkan HTML Vis.js untuk graf hubungan paper dengan paper."""
+def build_paper_visjs(paper_graph_res: Dict[str, Any], physics: bool = True) -> str:
+    """Siapkan HTML Vis.js untuk graf hubungan paper dengan paper (diwarnai per Klaster Louvain)."""
     G: nx.Graph = paper_graph_res["graph"]
     info_map = paper_graph_res["paper_info"]
     pr = paper_graph_res["pagerank"]
     deg = paper_graph_res["degree"]
+    btw = paper_graph_res["betweenness"]
+    clusters = paper_graph_res["clusters"]
 
-    year_palette = {
-        "2019": "#94A3B8", "2020": "#64748B", "2021": "#3B82F6",
-        "2022": "#06B6D4", "2023": "#10B981", "2024": "#F59E0B",
-        "2025": "#F97316", "2026": "#EF4444"
-    }
-
-    vis_edges = []
-    active_nodes = set()
-    for u, v, d in G.edges(data=True):
-        w = int(d.get("weight", 1))
-        if w >= min_shared:
-            active_nodes.add(u)
-            active_nodes.add(v)
-            vis_edges.append({
-                "from": int(u),
-                "to": int(v),
-                "value": w,
-                "color": {"color": "#6366F1", "highlight": "#E11D48"},
-                "title": f"Referensi bersama: {w} artikel",
-            })
-
-    if not active_nodes:
-        active_nodes = set(G.nodes())
+    vis_edges = [
+        {
+            "from": int(u),
+            "to": int(v),
+            "value": int(d.get("weight", 1)),
+            "color": {"color": "#64748B", "highlight": "#E11D48"},
+            "title": f"Referensi bersama: {d.get('weight', 1)} artikel",
+        }
+        for u, v, d in G.edges(data=True)
+    ]
 
     vis_nodes = []
-    for n in active_nodes:
+    for n in G.nodes():
         info = info_map[n]
-        yr = str(info.get("year", ""))
+        cid = clusters.get(n, 1)
+        col = CLUSTER_PALETTE[(cid - 1) % len(CLUSTER_PALETTE)]
         pr_val = pr.get(n, 0.0)
         vis_nodes.append({
             "id": int(n),
             "label": f"P{n}",
-            "size": round(12 + pr_val * 550, 1),
-            "color": {"background": year_palette.get(yr, "#6366F1"), "border": "#1E293B"},
+            "size": round(12 + pr_val * 500, 1),
+            "color": {"background": col, "border": "#1E293B"},
             "title": (
-                f"<b>Paper #{n} ({yr})</b><br>"
+                f"<b>Paper #{n} ({info.get('year', '')}) — Klaster {cid}</b><br>"
                 f"{info['title']}<br>"
                 f"<i>{info['journal']}</i><br>"
-                f"Terhubung ke: {deg.get(n, 0)} paper | PageRank: {pr_val:.5f}"
+                f"Terhubung: {deg.get(n, 0)} | Betweenness: {btw.get(n, 0.0):.4f} | PageRank: {pr_val:.5f}"
             ),
         })
 
-    return render_visjs_html(vis_nodes, vis_edges, height="600px", physics=physics)
+    return render_visjs_html(vis_nodes, vis_edges, height="560px", physics=physics)
 
 
-def build_journal_visjs(cocit_res: Dict[str, Any], top_n: int = 25, min_edge_weight: int = 2, physics: bool = True) -> str:
-    """Siapkan HTML Vis.js untuk graf ko-sitasi jurnal."""
+def build_ref_cocit_visjs(ref_res: Dict[str, Any], max_nodes: int = 35, physics: bool = True) -> str:
+    """Siapkan HTML Vis.js untuk graf ko-sitasi paper referensi (diwarnai per Klaster Louvain)."""
+    G: nx.Graph = ref_res["graph"]
+    df_nodes: pd.DataFrame = ref_res["df_nodes"]
+    if G.number_of_nodes() == 0 or df_nodes.empty:
+        return render_visjs_html([], [], height="520px", physics=False)
+
+    top_ids = list(df_nodes.head(max_nodes)["ref_id"])
+    sub = G.subgraph(top_ids)
+    meta_map = ref_res["meta_map"]
+    clusters = ref_res["clusters"]
+    wdeg = ref_res["wdegree"]
+    btw = ref_res["betweenness"]
+    cit_c = ref_res["cit_count"]
+
+    vis_nodes = []
+    for rid in sub.nodes():
+        meta = meta_map.get(rid, {})
+        cid = clusters.get(rid, 1)
+        col = CLUSTER_PALETTE[(cid - 1) % len(CLUSTER_PALETTE)]
+        title_str = meta.get("title", rid)
+        yr = meta.get("year", "")
+        short_lbl = f"{title_str[:20]}... ({yr})" if len(title_str) > 20 else f"{title_str} ({yr})"
+        vis_nodes.append({
+            "id": rid,
+            "label": short_lbl,
+            "size": round(13 + cit_c.get(rid, 1) * 1.4, 1),
+            "color": {"background": col, "border": "#1F2937"},
+            "title": (
+                f"<b>{title_str} ({yr}) — Klaster {cid}</b><br>"
+                f"<i>{meta.get('journal', '')}</i><br>"
+                f"Frekuensi Sitasi: {cit_c.get(rid, 0)} | Bobot Ko-Sitasi: {wdeg.get(rid, 0)} | Betweenness: {btw.get(rid, 0.0):.4f}"
+            ),
+        })
+
+    vis_edges = [
+        {
+            "from": u,
+            "to": v,
+            "value": int(d.get("weight", 1)),
+            "color": {"color": "#64748B", "highlight": "#DC2626"},
+            "title": f"Diko-sitasi bersama: {d.get('weight', 1)} paper",
+        }
+        for u, v, d in sub.edges(data=True)
+    ]
+    return render_visjs_html(vis_nodes, vis_edges, height="560px", physics=physics)
+
+
+def build_journal_visjs(cocit_res: Dict[str, Any], top_n: int = 25, color_by: str = "cluster", physics: bool = True) -> str:
+    """Siapkan HTML Vis.js untuk graf ko-sitasi jurnal (warna per Klaster Louvain atau Tipe Sumber)."""
     G: nx.Graph = cocit_res["graph"]
     df_rank: pd.DataFrame = cocit_res["df_journal_rank"]
+    if G.number_of_nodes() == 0 or df_rank.empty:
+        return render_visjs_html([], [], height="560px", physics=False)
+
     type_map = cocit_res["type_map"]
+    clusters = cocit_res["clusters"]
     wdeg = cocit_res["wdegree"]
     cit_tot = cocit_res["cit_total"]
+    btw = cocit_res["betweenness"]
     pr = cocit_res["pagerank"]
 
     top_nodes = list(df_rank.head(top_n)["Nama_Jurnal_Venue"])
     sub = G.subgraph(top_nodes)
-
-    color_map = {"journal": "#10B981", "conference": "#F59E0B", "repository": "#3B82F6"}
+    type_colors = {"journal": "#10B981", "conference": "#F59E0B", "repository": "#3B82F6"}
 
     vis_nodes = []
     for j in sub.nodes():
         stype = type_map.get(j, "unknown")
+        cid = clusters.get(j, 1)
+        col = CLUSTER_PALETTE[(cid - 1) % len(CLUSTER_PALETTE)] if color_by == "cluster" else type_colors.get(stype, "#8B5CF6")
         vis_nodes.append({
             "id": j,
             "label": _short_venue(j),
             "size": round(14 + wdeg.get(j, 0) * 0.04, 1),
-            "color": {"background": color_map.get(stype, "#8B5CF6"), "border": "#1F2937"},
+            "color": {"background": col, "border": "#1F2937"},
             "title": (
                 f"<b>{j}</b><br>"
-                f"Tipe: {stype}<br>"
-                f"Total Bobot Ko-Sitasi: {wdeg.get(j, 0)}<br>"
-                f"Total Sitasi: {cit_tot.get(j, 0)}<br>"
-                f"PageRank: {pr.get(j, 0.0):.5f}"
+                f"Klaster Louvain: {cid} | Tipe: {stype}<br>"
+                f"Total Bobot Ko-Sitasi: {wdeg.get(j, 0)} | Sitasi: {cit_tot.get(j, 0)}<br>"
+                f"Betweenness: {btw.get(j, 0.0):.4f} | PageRank: {pr.get(j, 0.0):.5f}"
             ),
         })
 
-    vis_edges = []
-    for u, v, d in sub.edges(data=True):
-        w = int(d.get("weight", 1))
-        if w >= min_edge_weight:
-            vis_edges.append({
-                "from": u,
-                "to": v,
-                "value": w,
-                "color": {"color": "#64748B", "highlight": "#DC2626"},
-                "title": f"Ko-sitasi bersama: {w} paper",
-            })
+    vis_edges = [
+        {
+            "from": u,
+            "to": v,
+            "value": int(d.get("weight", 1)),
+            "color": {"color": "#64748B", "highlight": "#DC2626"},
+            "title": f"Ko-sitasi bersama: {d.get('weight', 1)} paper",
+        }
+        for u, v, d in sub.edges(data=True)
+    ]
 
-    return render_visjs_html(vis_nodes, vis_edges, height="600px", physics=physics)
+    return render_visjs_html(vis_nodes, vis_edges, height="560px", physics=physics)
+
+
+def build_simple_visjs(res: Dict[str, Any], label_attr: str = "id", size_dict: Dict[str, int] = None, physics: bool = True) -> str:
+    """Bangun HTML Vis.js untuk graf Ko-Kata Kunci atau Ko-Penulisan (diwarnai per Klaster Louvain)."""
+    G: nx.Graph = res["graph"]
+    if G.number_of_nodes() == 0:
+        return render_visjs_html([], [], height="520px", physics=False)
+
+    clusters = res["clusters"]
+    btw = res["betweenness"]
+    wdeg = res["wdegree"]
+
+    vis_nodes = []
+    for n in G.nodes():
+        cid = clusters.get(n, 1)
+        col = CLUSTER_PALETTE[(cid - 1) % len(CLUSTER_PALETTE)]
+        sz = 12 + (size_dict.get(n, 1) * 1.6 if size_dict else wdeg.get(n, 1) * 0.8)
+        extra = f"Kemunculan: {G.nodes[n].get('freq', '-')}, Rata2 Tahun: {G.nodes[n].get('avg_year', '-')}" if "freq" in G.nodes[n] else f"Bobot Kolaborasi: {wdeg.get(n, 0)}"
+        vis_nodes.append({
+            "id": str(n),
+            "label": str(n),
+            "size": round(min(sz, 48), 1),
+            "color": {"background": col, "border": "#1F2937"},
+            "title": f"<b>{n} — Klaster {cid}</b><br>{extra}<br>Betweenness: {btw.get(n, 0.0):.4f}",
+        })
+
+    vis_edges = [
+        {
+            "from": str(u),
+            "to": str(v),
+            "value": int(d.get("weight", 1)),
+            "color": {"color": "#64748B", "highlight": "#E11D48"},
+            "title": f"Bobot relasi: {d.get('weight', 1)}",
+        }
+        for u, v, d in G.edges(data=True)
+    ]
+    return render_visjs_html(vis_nodes, vis_edges, height="540px", physics=physics)
