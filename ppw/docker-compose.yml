@@ -6,6 +6,6 @@ services:
     container_name: kositasi-jurnal-230411100155
     restart: unless-stopped
     ports:
-      - "8155:8501"
+      - "9001:8501"
     environment:
       - TZ=Asia/Jakarta
