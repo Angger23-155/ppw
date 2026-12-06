@@ -14,6 +14,7 @@ from slr_analyzer import (
     build_paper_visjs,
     build_ref_cocit_visjs,
     build_ref_cocitation_graph,
+    build_simple_visjs,
     compute_cocitation_from_refs,
     extract_references_from_pdf_stream,
 )
@@ -35,35 +36,37 @@ st.markdown("""
     .main-title {
         font-size: 2.15rem;
         font-weight: 800;
-        color: #1E3A8A;
+        color: inherit;
         margin-bottom: 0.2rem;
     }
     .sub-title {
         font-size: 1.03rem;
-        color: #4B5563;
+        opacity: 0.85;
         margin-bottom: 1.4rem;
     }
     .author-badge {
         display: inline-block;
-        background-color: #EFF6FF;
-        color: #1D4ED8;
+        background-color: rgba(37, 99, 235, 0.16);
+        color: inherit;
         padding: 6px 14px;
         border-radius: 20px;
         font-size: 0.9rem;
         font-weight: 600;
-        border: 1px solid #BFDBFE;
+        border: 1px solid rgba(59, 130, 246, 0.45);
         margin-bottom: 12px;
     }
     .highlight-box {
-        background-color: #F0FDF4;
+        background-color: rgba(22, 163, 74, 0.16);
+        color: inherit;
         border-left: 5px solid #16A34A;
         padding: 14px 18px;
         border-radius: 8px;
         margin-bottom: 14px;
     }
     .bridge-box {
-        background-color: #EFF6FF;
-        border-left: 5px solid #2563EB;
+        background-color: rgba(37, 99, 235, 0.16);
+        color: inherit;
+        border-left: 5px solid #3B82F6;
         padding: 12px 16px;
         border-radius: 8px;
         margin-bottom: 14px;
