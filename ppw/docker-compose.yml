@@ -1,9 +1,9 @@
 services:
-  kositasi-jurnal:
+  ppw-portal:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: kositasi-jurnal-230411100155
+    container_name: ppw-kositasi-pagerank-230411100155
     restart: unless-stopped
     ports:
       - "9001:8501"

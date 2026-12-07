@@ -11,12 +11,15 @@ from pagerank import analyze_and_compare, HAS_NETWORKX
 from visualizer import generate_visjs_html
 
 # Konfigurasi Halaman Streamlit
-st.set_page_config(
-    page_title="Web Crawling & Analisis PageRank",
-    page_icon="🕸️",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
+try:
+    st.set_page_config(
+        page_title="Web Crawling & Analisis PageRank",
+        page_icon="🕸️",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+except Exception:
+    pass
 
 # Custom Styling CSS
 st.markdown("""
