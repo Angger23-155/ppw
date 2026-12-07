@@ -27,16 +27,18 @@ st.markdown("""
     .main-title {
         font-size: 2.2rem;
         font-weight: 800;
-        color: #1E3A8A;
+        color: inherit;
         margin-bottom: 0.2rem;
     }
     .sub-title {
         font-size: 1.05rem;
-        color: #4B5563;
+        color: inherit;
+        opacity: 0.85;
         margin-bottom: 1.5rem;
     }
     .metric-card {
-        background-color: #F8FAFC;
+        background-color: rgba(59, 130, 246, 0.12);
+        color: inherit;
         border-radius: 10px;
         padding: 15px 20px;
         border-left: 5px solid #3B82F6;
@@ -44,18 +46,18 @@ st.markdown("""
     }
     .author-badge {
         display: inline-block;
-        background-color: #EFF6FF;
-        color: #1D4ED8;
+        background-color: rgba(37, 99, 235, 0.16);
+        color: inherit;
         padding: 6px 14px;
         border-radius: 20px;
         font-size: 0.9rem;
         font-weight: 600;
-        border: 1px solid #BFDBFE;
+        border: 1px solid rgba(59, 130, 246, 0.45);
         margin-bottom: 15px;
     }
     .highlight-rank-1 {
-        background-color: #FEF3C7;
-        color: #B45309;
+        background-color: rgba(245, 158, 11, 0.2);
+        color: inherit;
         font-weight: bold;
         padding: 4px 8px;
         border-radius: 6px;
