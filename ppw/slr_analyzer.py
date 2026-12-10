@@ -82,7 +82,10 @@ def compute_louvain_and_metrics(G: nx.Graph, weight: str = "weight") -> Dict[str
 
     # Topological shortest-path betweenness (menemukan node "jembatan" antar-klaster)
     betweenness = nx.betweenness_centrality(G, weight=None, normalized=True)
-    pagerank = nx.pagerank(G, weight=weight)
+    try:
+        pagerank = nx.pagerank(G, weight=weight)
+    except ModuleNotFoundError:
+        pagerank = nx.algorithms.link_analysis.pagerank_alg._pagerank_numpy(G, weight=weight)
     degree = dict(G.degree())
     wdegree = dict(G.degree(weight=weight))
 

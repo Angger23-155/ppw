@@ -110,7 +110,10 @@ def compute_pagerank_networkx(
             G.add_edge(src, dst)
             
     # PageRank
-    pr_scores = nx.pagerank(G, alpha=d, max_iter=max_iter, tol=tol)
+    try:
+        pr_scores = nx.pagerank(G, alpha=d, max_iter=max_iter, tol=tol)
+    except ModuleNotFoundError:
+        pr_scores = nx.algorithms.link_analysis.pagerank_alg._pagerank_numpy(G, alpha=d)
     
     # In-degree & Out-degree
     in_degrees = dict(G.in_degree())
