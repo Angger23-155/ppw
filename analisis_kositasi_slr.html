@@ -1,0 +1,2377 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Analisis Ko-Sitasi Jurnal &#8212; Pencarian dan Penambangan Web</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'analisis_kositasi_slr';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Crawling Paper Akademik" href="crawling_slr.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/profil.jpg" class="logo__image only-light" alt="Pencarian dan Penambangan Web - Home"/>
+    <img src="_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="Pencarian dan Penambangan Web - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pengantarwebmining.html"><strong>PENGANTAR WEB MINING</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="crawlingdata.html"><strong>CRAWLING DATA</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="preprocessing.html"><strong>PREPROCESSING</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="klasifikasi.html"><strong>KLASIFIKASI</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="graf.html"><strong>GRAF</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="crawling_pagerank.html"><strong>Proyek UAS</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="crawling_slr.html"><strong>Crawling Paper Akademik</strong></a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>Analisis Ko-Sitasi Jurnal</strong></a></li>
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fanalisis_kositasi_slr.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/analisis_kositasi_slr.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Analisis Ko-Sitasi Jurnal</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Analisis Ko-Sitasi Jurnal</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-referensi-graf-hubungan-paper-dan-analisis-ko-sitasi-jurnal">Ekstraksi Referensi, Graf Hubungan Paper, dan Analisis Ko-Sitasi Jurnal</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tahapan-analisis">📌 Tahapan Analisis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persiapan-environment-memuat-data-hasil-crawling">1. Persiapan Environment &amp; Memuat Data Hasil Crawling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-referensi-langsung-dari-file-pdf-pdf-downloads-pdf">2. Ekstraksi Referensi Langsung dari File PDF (<code class="docutils literal notranslate"><span class="pre">pdf_downloads/*.pdf</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-referensi-terstruktur-seluruh-korpus-openalex-api">3. Ekstraksi Referensi Terstruktur Seluruh Korpus (OpenAlex API)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graf-hubungan-paper-dengan-paper-paper-to-paper-graph">4. Graf Hubungan Paper dengan Paper (<em>Paper-to-Paper Graph</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-ko-sitasi-paper-referensi-reference-paper-co-citation">5. Analisis Ko-Sitasi Paper Referensi (<em>Reference Paper Co-Citation</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-ko-sitasi-jurnal-menentukan-jurnal-dengan-ko-sitasi-paling-tinggi">6. Analisis Ko-Sitasi Jurnal &amp; Menentukan Jurnal dengan Ko-Sitasi Paling Tinggi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-analisis-ko-sitasi">7. Kesimpulan Analisis Ko-Sitasi</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="analisis-ko-sitasi-jurnal">
+<h1><strong>Analisis Ko-Sitasi Jurnal</strong><a class="headerlink" href="#analisis-ko-sitasi-jurnal" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="ekstraksi-referensi-graf-hubungan-paper-dan-analisis-ko-sitasi-jurnal">
+<h1>Ekstraksi Referensi, Graf Hubungan Paper, dan Analisis Ko-Sitasi Jurnal<a class="headerlink" href="#ekstraksi-referensi-graf-hubungan-paper-dan-analisis-ko-sitasi-jurnal" title="Link to this heading">#</a></h1>
+<p><strong>Matakuliah:</strong> Pencarian dan Penambangan Web (PPW)<br />
+<strong>Topik:</strong> Ekstraksi Referensi &amp; Analisis Ko-Sitasi (<em>Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola</em>)</p>
+<hr class="docutils" />
+<section id="tahapan-analisis">
+<h2>📌 Tahapan Analisis<a class="headerlink" href="#tahapan-analisis" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Ekstraksi Referensi dari PDF (<code class="docutils literal notranslate"><span class="pre">pypdf</span></code>)</strong>: Membaca langsung daftar pustaka dari file PDF yang berhasil diunduh di <code class="docutils literal notranslate"><span class="pre">pdf_downloads/</span></code>.</p></li>
+<li><p><strong>Ekstraksi Referensi Terstruktur Korpus (OpenAlex API)</strong>: Mengambil seluruh relasi sitasi (<code class="docutils literal notranslate"><span class="pre">referenced_works</span></code>) beserta metadata judul, tahun, DOI, dan nama jurnal/prosiding dari ke-68 artikel di <code class="docutils literal notranslate"><span class="pre">hasil_slr/hasil_gabungan.csv</span></code>.</p></li>
+<li><p><strong>Graf Hubungan Paper dengan Paper</strong>: Membangun graf <em>Direct Citation</em> dan <em>Bibliographic Coupling</em> (keterhubungan antar paper berdasarkan referensi yang sama), lengkap dengan metrik <em>Degree</em> dan <em>PageRank</em>.</p></li>
+<li><p><strong>Analisis Ko-Sitasi Paper &amp; Jurnal</strong>: Menghitung pasangan referensi dan pasangan jurnal yang paling sering disitasi bersamaan (<em>co-citation</em>), serta menentukan <strong>jurnal dengan tingkat ko-sitasi paling tinggi</strong>.</p></li>
+<li><p><strong>Visualisasi Graf</strong>: Grafik statis (<em>Matplotlib/NetworkX</em>) dan graf jaringan interaktif (<em>PyVis HTML</em>).</p></li>
+</ol>
+</section>
+<section id="persiapan-environment-memuat-data-hasil-crawling">
+<h2>1. Persiapan Environment &amp; Memuat Data Hasil Crawling<a class="headerlink" href="#persiapan-environment-memuat-data-hasil-crawling" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pypdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">PdfReader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyvis.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">Network</span>
+
+<span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+<span class="n">HASIL_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"hasil_slr"</span>
+<span class="n">CACHE_DIR</span> <span class="o">=</span> <span class="n">HASIL_DIR</span> <span class="o">/</span> <span class="s2">"cache"</span>
+<span class="n">PDF_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"pdf_downloads"</span>
+<span class="n">CACHE_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">df_corpus</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">HASIL_DIR</span> <span class="o">/</span> <span class="s2">"hasil_gabungan.csv"</span><span class="p">)</span>
+<span class="n">df_corpus</span><span class="p">[</span><span class="s2">"no"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_corpus</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total artikel di korpus (hasil_gabungan.csv): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_corpus</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Jumlah artikel dengan DOI                    : </span><span class="si">{</span><span class="n">df_corpus</span><span class="p">[</span><span class="s1">'doi'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Jumlah file PDF tersedia di pdf_downloads/   : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">PDF_DIR</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'*.pdf'</span><span class="p">)))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_corpus</span><span class="p">[[</span><span class="s2">"no"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"journal"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"doi"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total artikel di korpus (hasil_gabungan.csv): 66
+Jumlah artikel dengan DOI                    : 62
+Jumlah file PDF tersedia di pdf_downloads/   : 12
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>no</th>
+      <th>title</th>
+      <th>year</th>
+      <th>journal</th>
+      <th>source</th>
+      <th>doi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>Evaluating Extractive Summarization Techniques...</td>
+      <td>2021</td>
+      <td>Proceedings 2021 International Seminar on Inte...</td>
+      <td>Scopus</td>
+      <td>10.1109/isitia52817.2021.9502230</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>CoVShorts: News Summarization Application Base...</td>
+      <td>2021</td>
+      <td>2021 9th International Conference on Reliabili...</td>
+      <td>Scopus</td>
+      <td>10.1109/icrito51393.2021.9596520</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>University of Regensburg at CheckThat! 2021: E...</td>
+      <td>2021</td>
+      <td>Ceur Workshop Proceedings</td>
+      <td>Scopus</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>Globalizing BERT-based transformer architectur...</td>
+      <td>2021</td>
+      <td>Eacl 2021 16th Conference of the European Chap...</td>
+      <td>Scopus</td>
+      <td>10.18653/v1/2021.eacl-main.154</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>Investigating Text Shortening Strategy in BERT...</td>
+      <td>2021</td>
+      <td>2021 International Conference on Advanced Comp...</td>
+      <td>Scopus</td>
+      <td>10.1109/icacsis53237.2021.9631364</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="ekstraksi-referensi-langsung-dari-file-pdf-pdf-downloads-pdf">
+<h2>2. Ekstraksi Referensi Langsung dari File PDF (<code class="docutils literal notranslate"><span class="pre">pdf_downloads/*.pdf</span></code>)<a class="headerlink" href="#ekstraksi-referensi-langsung-dari-file-pdf-pdf-downloads-pdf" title="Link to this heading">#</a></h2>
+<p>Pada tahap ini, seluruh file PDF yang berhasil diunduh dibaca teksnya menggunakan <code class="docutils literal notranslate"><span class="pre">pypdf</span></code>, lalu bagian <em>References</em> / <em>Bibliography</em> dipisahkan menjadi butir-butir referensi individual (beserta deteksi tahun terbit dan DOI apabila tercantum).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">extract_references_from_pdf</span><span class="p">(</span><span class="n">pdf_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+    <span class="n">reader</span> <span class="o">=</span> <span class="n">PdfReader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf_path</span><span class="p">))</span>
+    <span class="n">full_text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">page</span><span class="o">.</span><span class="n">extract_text</span><span class="p">()</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span> <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">reader</span><span class="o">.</span><span class="n">pages</span><span class="p">)</span>
+    
+    <span class="c1"># Cari heading References / Bibliography</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?im)^\s*(?:\d+\.?\s*)?(references|bibliography)\s*$"</span><span class="p">,</span> <span class="n">full_text</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?i)\b(references|bibliography)\b"</span><span class="p">,</span> <span class="n">full_text</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">pages</span><span class="p">),</span> <span class="p">[]</span>
+    
+    <span class="n">ref_text</span> <span class="o">=</span> <span class="n">full_text</span><span class="p">[</span><span class="n">matches</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">end</span><span class="p">():]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    
+    <span class="c1"># Pecah berdasarkan pola penomoran [1], [2], ... atau 1. Author ...</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\n(?=\s*(?:\[\d+\]|\d+\.\s+[A-Z]))"</span><span class="p">,</span> <span class="n">ref_text</span><span class="p">)</span>
+    <span class="n">cleaned</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">ent</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ent</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">25</span><span class="p">:</span>
+            <span class="n">year_m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b(19\d</span><span class="si">{2}</span><span class="s2">|20[0-2]\d)\b"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+            <span class="n">doi_m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"10\.\d{4,9}/[-._;()/:A-Za-z0-9]+"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+            <span class="n">cleaned</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s2">"pdf_file"</span><span class="p">:</span> <span class="n">pdf_path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="s2">"raw_reference"</span><span class="p">:</span> <span class="n">line</span><span class="p">[:</span><span class="mi">350</span><span class="p">],</span>
+                <span class="s2">"detected_year"</span><span class="p">:</span> <span class="n">year_m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">year_m</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+                <span class="s2">"detected_doi"</span><span class="p">:</span> <span class="n">doi_m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="k">if</span> <span class="n">doi_m</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+            <span class="p">})</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">pages</span><span class="p">),</span> <span class="n">cleaned</span>
+
+<span class="n">pdf_refs_all</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">pdf_summary</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">pf</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">PDF_DIR</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.pdf"</span><span class="p">)):</span>
+    <span class="n">n_pages</span><span class="p">,</span> <span class="n">refs</span> <span class="o">=</span> <span class="n">extract_references_from_pdf</span><span class="p">(</span><span class="n">pf</span><span class="p">)</span>
+    <span class="n">pdf_summary</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"file_pdf"</span><span class="p">:</span> <span class="n">pf</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"jumlah_halaman"</span><span class="p">:</span> <span class="n">n_pages</span><span class="p">,</span> <span class="s2">"jumlah_referensi_terekstrak"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">refs</span><span class="p">)})</span>
+    <span class="n">pdf_refs_all</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">refs</span><span class="p">)</span>
+
+<span class="n">df_pdf_summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pdf_summary</span><span class="p">)</span>
+<span class="n">df_pdf_refs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pdf_refs_all</span><span class="p">)</span>
+<span class="n">df_pdf_refs</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">HASIL_DIR</span> <span class="o">/</span> <span class="s2">"referensi_dari_pdf.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total butir referensi terekstrak dari </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_pdf_summary</span><span class="p">)</span><span class="si">}</span><span class="s2"> PDF: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_pdf_refs</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_pdf_summary</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Contoh 5 referensi hasil ekstraksi langsung dari PDF:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_pdf_refs</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total butir referensi terekstrak dari 12 PDF: 291
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>file_pdf</th>
+      <th>jumlah_halaman</th>
+      <th>jumlah_referensi_terekstrak</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0004_2021_Globalizing_BERT-based_transformer_a...</td>
+      <td>19</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0005_2021_Investigating_Text_Shortening_Strate...</td>
+      <td>5</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0008_2021_Argument_Extraction_for_Key_Point_Ge...</td>
+      <td>19</td>
+      <td>56</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0021_2024_Comparative_Study_on_Automated_Refer...</td>
+      <td>12</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0023_2024_Advanced_News_Archiving_System_with_...</td>
+      <td>10</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0033_2025_Hybrid_Transformer-Based_Resume_Pars...</td>
+      <td>9</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>0034_2025_PyBibX_–_a_Python_library_for_biblio...</td>
+      <td>30</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>0036_2025_Perspective-Based_Microblog_Summariz...</td>
+      <td>33</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>0040_2025_Ontology-based_prompt_tuning_for_new...</td>
+      <td>15</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0051_2026_TSQA_Integrating_Text_Summarization_...</td>
+      <td>29</td>
+      <td>32</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>0060_2026_Controllable_abstractive_summarizati...</td>
+      <td>21</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>0066_2026_Evolving_optimal_text_clusters_A_nov...</td>
+      <td>24</td>
+      <td>47</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Contoh 5 referensi hasil ekstraksi langsung dari PDF:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>pdf_file</th>
+      <th>raw_reference</th>
+      <th>detected_year</th>
+      <th>detected_doi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0004_2021_Globalizing_BERT-based_transformer_a...</td>
+      <td>Sanghwan Bae, Taeuk Kim, Jihoon Kim, and Sang-...</td>
+      <td>2019</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0004_2021_Globalizing_BERT-based_transformer_a...</td>
+      <td>2020. Longformer: The long-document transforme...</td>
+      <td>2020</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0004_2021_Globalizing_BERT-based_transformer_a...</td>
+      <td>2019. Transformer-xl: Attentive language model...</td>
+      <td>2019</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0004_2021_Globalizing_BERT-based_transformer_a...</td>
+      <td>1701. Curran Associates, Inc. Mandar Joshi, Om...</td>
+      <td>2019</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0004_2021_Globalizing_BERT-based_transformer_a...</td>
+      <td>2018. Content selection in deep learning model...</td>
+      <td>2018</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="ekstraksi-referensi-terstruktur-seluruh-korpus-openalex-api">
+<h2>3. Ekstraksi Referensi Terstruktur Seluruh Korpus (OpenAlex API)<a class="headerlink" href="#ekstraksi-referensi-terstruktur-seluruh-korpus-openalex-api" title="Link to this heading">#</a></h2>
+<p>Untuk mencakup seluruh artikel di korpus (termasuk artikel <em>closed-access</em> yang PDF-nya tidak dapat diunduh otomatis) sekaligus memperoleh nama <strong>jurnal/prosiding</strong> yang terstandarisasi pada setiap referensi, dilakukan penarikan metadata sitasi melalui <strong>OpenAlex API</strong> (disimpan di cache lokal agar proses ulang cepat).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">EMAIL_POLITE</span> <span class="o">=</span> <span class="s2">"anggerramdhan@gmail.com"</span>
+<span class="n">OA_CACHE_FILE</span> <span class="o">=</span> <span class="n">CACHE_DIR</span> <span class="o">/</span> <span class="s2">"openalex_citations_cache.json"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">oa_get_json</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">tries</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tries</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">attempt</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">{}</span>
+
+<span class="k">if</span> <span class="n">OA_CACHE_FILE</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">cache_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">OA_CACHE_FILE</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">corpus_oa</span> <span class="o">=</span> <span class="n">cache_data</span><span class="p">[</span><span class="s2">"corpus_oa"</span><span class="p">]</span>
+    <span class="n">ref_meta</span> <span class="o">=</span> <span class="n">cache_data</span><span class="p">[</span><span class="s2">"ref_meta"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Memuat metadata referensi dari cache lokal..."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Mengambil metadata referensi dari OpenAlex API..."</span><span class="p">)</span>
+    <span class="n">dois</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">df_corpus</span><span class="p">[</span><span class="s2">"doi"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+    <span class="n">corpus_oa</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dois</span><span class="p">),</span> <span class="mi">50</span><span class="p">):</span>
+        <span class="n">batch</span> <span class="o">=</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dois</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">50</span><span class="p">])</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">oa_get_json</span><span class="p">(</span>
+            <span class="s2">"https://api.openalex.org/works"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"filter"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"doi:</span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"per-page"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+                <span class="s2">"mailto"</span><span class="p">:</span> <span class="n">EMAIL_POLITE</span><span class="p">,</span>
+                <span class="s2">"select"</span><span class="p">:</span> <span class="s2">"id,doi,title,publication_year,referenced_works,primary_location"</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"results"</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doi"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"https://doi.org/"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="n">corpus_oa</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+
+    <span class="n">unique_ref_ids</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">ref</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">corpus_oa</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">ref</span> <span class="ow">in</span> <span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"referenced_works"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])})</span>
+    <span class="n">ref_meta</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">unique_ref_ids</span><span class="p">),</span> <span class="mi">50</span><span class="p">):</span>
+        <span class="n">batch_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">rid</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">rid</span> <span class="ow">in</span> <span class="n">unique_ref_ids</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">50</span><span class="p">]]</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">oa_get_json</span><span class="p">(</span>
+            <span class="s2">"https://api.openalex.org/works"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"openalex:"</span> <span class="o">+</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">batch_ids</span><span class="p">),</span>
+                <span class="s2">"per-page"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+                <span class="s2">"mailto"</span><span class="p">:</span> <span class="n">EMAIL_POLITE</span><span class="p">,</span>
+                <span class="s2">"select"</span><span class="p">:</span> <span class="s2">"id,doi,title,publication_year,primary_location,type"</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"results"</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="n">loc</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"primary_location"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+            <span class="n">src</span> <span class="o">=</span> <span class="n">loc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+            <span class="n">ref_meta</span><span class="p">[</span><span class="n">w</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"id"</span><span class="p">:</span> <span class="n">w</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+                <span class="s2">"title"</span><span class="p">:</span> <span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                <span class="s2">"year"</span><span class="p">:</span> <span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"publication_year"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
+                <span class="s2">"doi"</span><span class="p">:</span> <span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doi"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"https://doi.org/"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+                <span class="s2">"journal"</span><span class="p">:</span> <span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display_name"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+                <span class="s2">"source_type"</span><span class="p">:</span> <span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+            <span class="p">}</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+
+    <span class="n">OA_CACHE_FILE</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"corpus_oa"</span><span class="p">:</span> <span class="n">corpus_oa</span><span class="p">,</span> <span class="s2">"ref_meta"</span><span class="p">:</span> <span class="n">ref_meta</span><span class="p">},</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+<span class="c1"># Bangun tabel datar seluruh relasi sitasi (citing -&gt; cited reference)</span>
+<span class="n">citation_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">paper_refs_map</span> <span class="o">=</span> <span class="p">{}</span>       <span class="c1"># no -&gt; list of ref_id</span>
+<span class="n">paper_info_map</span> <span class="o">=</span> <span class="p">{}</span>       <span class="c1"># no -&gt; metadata paper korpus</span>
+<span class="n">oa_id_to_corpus_no</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># OpenAlex ID -&gt; no paper korpus</span>
+
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df_corpus</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">no</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"no"</span><span class="p">])</span>
+    <span class="n">doi</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"doi"</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"doi"</span><span class="p">])</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"no"</span><span class="p">:</span> <span class="n">no</span><span class="p">,</span>
+        <span class="s2">"title"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]),</span>
+        <span class="s2">"year"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">])</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">])</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"journal"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"journal"</span><span class="p">])</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"journal"</span><span class="p">])</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"doi"</span><span class="p">:</span> <span class="n">doi</span><span class="p">,</span>
+        <span class="s2">"source"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]),</span>
+    <span class="p">}</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">corpus_oa</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doi</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">w</span><span class="p">:</span>
+        <span class="n">oa_id_to_corpus_no</span><span class="p">[</span><span class="n">w</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">no</span>
+        <span class="n">refs</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"referenced_works"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+        <span class="n">paper_refs_map</span><span class="p">[</span><span class="n">no</span><span class="p">]</span> <span class="o">=</span> <span class="n">refs</span>
+        <span class="k">for</span> <span class="n">rid</span> <span class="ow">in</span> <span class="n">refs</span><span class="p">:</span>
+            <span class="n">rm</span> <span class="o">=</span> <span class="n">ref_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="n">citation_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s2">"citing_no"</span><span class="p">:</span> <span class="n">no</span><span class="p">,</span>
+                <span class="s2">"citing_title"</span><span class="p">:</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">][</span><span class="s2">"title"</span><span class="p">],</span>
+                <span class="s2">"citing_journal"</span><span class="p">:</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">][</span><span class="s2">"journal"</span><span class="p">],</span>
+                <span class="s2">"citing_year"</span><span class="p">:</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">][</span><span class="s2">"year"</span><span class="p">],</span>
+                <span class="s2">"citing_doi"</span><span class="p">:</span> <span class="n">doi</span><span class="p">,</span>
+                <span class="s2">"ref_id"</span><span class="p">:</span> <span class="n">rid</span><span class="p">,</span>
+                <span class="s2">"ref_title"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+                <span class="s2">"ref_journal"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"journal"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+                <span class="s2">"ref_source_type"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source_type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+                <span class="s2">"ref_year"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+                <span class="s2">"ref_doi"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doi"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="p">})</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">paper_refs_map</span><span class="p">[</span><span class="n">no</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="n">df_refs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">citation_rows</span><span class="p">)</span>
+<span class="n">df_refs</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">HASIL_DIR</span> <span class="o">/</span> <span class="s2">"ekstraksi_referensi.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span>
+
+<span class="n">n_with_refs</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">paper_refs_map</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Artikel korpus memiliki daftar referensi : </span><span class="si">{</span><span class="n">n_with_refs</span><span class="si">}</span><span class="s2"> dari </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_corpus</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total relasi sitasi terekstrak           : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_refs</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Jumlah referensi unik yang dikutip       : </span><span class="si">{</span><span class="n">df_refs</span><span class="p">[</span><span class="s1">'ref_id'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Referensi dengan nama jurnal/venue       : </span><span class="si">{</span><span class="p">(</span><span class="n">df_refs</span><span class="p">[</span><span class="s1">'ref_journal'</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_refs</span><span class="p">[[</span><span class="s2">"citing_no"</span><span class="p">,</span> <span class="s2">"citing_year"</span><span class="p">,</span> <span class="s2">"ref_title"</span><span class="p">,</span> <span class="s2">"ref_journal"</span><span class="p">,</span> <span class="s2">"ref_year"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Memuat metadata referensi dari cache lokal...
+Artikel korpus memiliki daftar referensi : 59 dari 66
+Total relasi sitasi terekstrak           : 1747
+Jumlah referensi unik yang dikutip       : 1370
+Referensi dengan nama jurnal/venue       : 1607
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>citing_no</th>
+      <th>citing_year</th>
+      <th>ref_title</th>
+      <th>ref_journal</th>
+      <th>ref_year</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>2021</td>
+      <td>TextRank: Bringing Order into Text</td>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>2004</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>2021</td>
+      <td>Looking for a Few Good Metrics: ROUGE and its ...</td>
+      <td></td>
+      <td>2004</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>2021</td>
+      <td>Glove: Global Vectors for Word Representation</td>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>2014</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>2021</td>
+      <td>Performance analysis of keyword extraction alg...</td>
+      <td>International Conference on Computer, Communic...</td>
+      <td>2017</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>2021</td>
+      <td>Extractive summarization of clinical trial des...</td>
+      <td>International Journal of Medical Informatics</td>
+      <td>2019</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>2</td>
+      <td>2021</td>
+      <td>Automatically Assessing Machine Summary Conten...</td>
+      <td>Computational Linguistics</td>
+      <td>2012</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>2</td>
+      <td>2021</td>
+      <td>ROUGE: A Package for Automatic Evaluation of S...</td>
+      <td></td>
+      <td>2004</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>2</td>
+      <td>2021</td>
+      <td>Word Cloud Explorer: Text Analytics Based on W...</td>
+      <td>Hawaii International Conference on System Scie...</td>
+      <td>2014</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="graf-hubungan-paper-dengan-paper-paper-to-paper-graph">
+<h2>4. Graf Hubungan Paper dengan Paper (<em>Paper-to-Paper Graph</em>)<a class="headerlink" href="#graf-hubungan-paper-dengan-paper-paper-to-paper-graph" title="Link to this heading">#</a></h2>
+<p>Hubungan antar artikel di dalam korpus dimodelkan melalui dua relasi:</p>
+<ol class="arabic simple">
+<li><p><strong>Sitasi Langsung (<em>Direct Citation</em>):</strong> Paper <span class="math notranslate nohighlight">\(P_i\)</span> di dalam korpus secara langsung mensitasi paper <span class="math notranslate nohighlight">\(P_j\)</span> yang juga berada di korpus.</p></li>
+<li><p><strong>Kesamaan Referensi (<em>Bibliographic Coupling</em>):</strong> Dua paper <span class="math notranslate nohighlight">\(P_i\)</span> dan <span class="math notranslate nohighlight">\(P_j\)</span> terhubung apabila keduanya sama-sama mensitasi referensi yang sama (bobot edge = jumlah referensi bersama).</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 4A. Graf Sitasi Langsung Internal (Directed)</span>
+<span class="n">G_direct</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">no</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">paper_info_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">G_direct</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="o">**</span><span class="n">info</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">no</span><span class="p">,</span> <span class="n">refs</span> <span class="ow">in</span> <span class="n">paper_refs_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">rid</span> <span class="ow">in</span> <span class="n">refs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">rid</span> <span class="ow">in</span> <span class="n">oa_id_to_corpus_no</span><span class="p">:</span>
+            <span class="n">target_no</span> <span class="o">=</span> <span class="n">oa_id_to_corpus_no</span><span class="p">[</span><span class="n">rid</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">target_no</span> <span class="o">!=</span> <span class="n">no</span><span class="p">:</span>
+                <span class="n">G_direct</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="n">target_no</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Graf Sitasi Langsung: </span><span class="si">{</span><span class="n">G_direct</span><span class="o">.</span><span class="n">number_of_nodes</span><span class="p">()</span><span class="si">}</span><span class="s2"> node, </span><span class="si">{</span><span class="n">G_direct</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span><span class="si">}</span><span class="s2"> edge sitasi langsung"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">G_direct</span><span class="o">.</span><span class="n">edges</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Paper #</span><span class="si">{</span><span class="n">u</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">paper_info_map</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="s1">'year'</span><span class="p">]</span><span class="si">}</span><span class="s2">) --&gt; mengutip --&gt; Paper #</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">paper_info_map</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="s1">'year'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"     [</span><span class="si">{</span><span class="n">u</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">paper_info_map</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="s1">'title'</span><span class="p">][:</span><span class="mi">75</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"     [</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">paper_info_map</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="s1">'title'</span><span class="p">][:</span><span class="mi">75</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 4B. Graf Hubungan Paper-dengan-Paper berbasis Kesamaan Referensi (Bibliographic Coupling)</span>
+<span class="n">G_paper</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">no</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">paper_info_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">paper_refs_map</span><span class="p">[</span><span class="n">no</span><span class="p">]:</span>
+        <span class="n">G_paper</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="o">**</span><span class="n">info</span><span class="p">,</span> <span class="n">ref_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">paper_refs_map</span><span class="p">[</span><span class="n">no</span><span class="p">]))</span>
+
+<span class="n">nos</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">G_paper</span><span class="o">.</span><span class="n">nodes</span><span class="p">())</span>
+<span class="n">ref_sets</span> <span class="o">=</span> <span class="p">{</span><span class="n">no</span><span class="p">:</span> <span class="nb">set</span><span class="p">(</span><span class="n">paper_refs_map</span><span class="p">[</span><span class="n">no</span><span class="p">])</span> <span class="k">for</span> <span class="n">no</span> <span class="ow">in</span> <span class="n">nos</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nos</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nos</span><span class="p">)):</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">nos</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">nos</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="n">shared</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref_sets</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">ref_sets</span><span class="p">[</span><span class="n">v</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">shared</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">G_paper</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">shared</span><span class="p">)</span>
+
+<span class="n">pr_paper</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">pagerank</span><span class="p">(</span><span class="n">G_paper</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span> <span class="k">if</span> <span class="n">G_paper</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">{}</span>
+<span class="n">deg_paper</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">G_paper</span><span class="o">.</span><span class="n">degree</span><span class="p">())</span>
+<span class="n">wdeg_paper</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">G_paper</span><span class="o">.</span><span class="n">degree</span><span class="p">(</span><span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">))</span>
+
+<span class="n">paper_stats</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">no</span> <span class="ow">in</span> <span class="n">G_paper</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
+    <span class="n">paper_stats</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"No"</span><span class="p">:</span> <span class="n">no</span><span class="p">,</span>
+        <span class="s2">"Tahun"</span><span class="p">:</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">][</span><span class="s2">"year"</span><span class="p">],</span>
+        <span class="s2">"Judul"</span><span class="p">:</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">][</span><span class="s2">"title"</span><span class="p">],</span>
+        <span class="s2">"Jurnal"</span><span class="p">:</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">no</span><span class="p">][</span><span class="s2">"journal"</span><span class="p">],</span>
+        <span class="s2">"Jumlah_Ref"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">paper_refs_map</span><span class="p">[</span><span class="n">no</span><span class="p">]),</span>
+        <span class="s2">"Paper_Terhubung"</span><span class="p">:</span> <span class="n">deg_paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="s2">"Total_Ref_Bersama"</span><span class="p">:</span> <span class="n">wdeg_paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="s2">"PageRank"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">pr_paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">no</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">})</span>
+
+<span class="n">df_paper_graph</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">paper_stats</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"PageRank"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Graf Hubungan Paper-dengan-Paper (Bibliographic Coupling):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Node aktif : </span><span class="si">{</span><span class="n">G_paper</span><span class="o">.</span><span class="n">number_of_nodes</span><span class="p">()</span><span class="si">}</span><span class="s2"> | Edge : </span><span class="si">{</span><span class="n">G_paper</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span><span class="si">}</span><span class="s2"> | Density : </span><span class="si">{</span><span class="n">nx</span><span class="o">.</span><span class="n">density</span><span class="p">(</span><span class="n">G_paper</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_paper_graph</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Graf Sitasi Langsung: 66 node, 4 edge sitasi langsung
+  Paper #15 (2023) --&gt; mengutip --&gt; Paper #2 (2021)
+     [15] A Comparative Study on Transformer-based News Summarization
+     [2] CoVShorts: News Summarization Application Based on Deep NLP Transformers fo
+  Paper #17 (2023) --&gt; mengutip --&gt; Paper #2 (2021)
+     [17] A Sequential News Capture and Summarization Model (SNCSM)
+     [2] CoVShorts: News Summarization Application Based on Deep NLP Transformers fo
+  Paper #19 (2023) --&gt; mengutip --&gt; Paper #2 (2021)
+     [19] The Power of Pre-trained Transformers for Extractive Text Summarization: An
+     [2] CoVShorts: News Summarization Application Based on Deep NLP Transformers fo
+  Paper #56 (2026) --&gt; mengutip --&gt; Paper #7 (2021)
+     [56] A Hybrid NLP Framework for Resume Parsing and Job Description Matching in R
+     [7] Improving the Performance of the Extractive Text Summarization by a Novel T
+
+Graf Hubungan Paper-dengan-Paper (Bibliographic Coupling):
+  Node aktif : 59 | Edge : 696 | Density : 0.4068
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>No</th>
+      <th>Tahun</th>
+      <th>Judul</th>
+      <th>Jurnal</th>
+      <th>Jumlah_Ref</th>
+      <th>Paper_Terhubung</th>
+      <th>Total_Ref_Bersama</th>
+      <th>PageRank</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>22</th>
+      <td>26</td>
+      <td>2024</td>
+      <td>BioMDSum: An Effective Hybrid Biomedical Multi...</td>
+      <td>IEEE Access</td>
+      <td>89</td>
+      <td>48</td>
+      <td>184</td>
+      <td>0.06318</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>36</td>
+      <td>2025</td>
+      <td>Perspective-Based Microblog Summarization †</td>
+      <td>Information Switzerland</td>
+      <td>89</td>
+      <td>49</td>
+      <td>123</td>
+      <td>0.04363</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>4</td>
+      <td>2021</td>
+      <td>Globalizing BERT-based transformer architectur...</td>
+      <td>Eacl 2021 16th Conference of the European Chap...</td>
+      <td>50</td>
+      <td>41</td>
+      <td>107</td>
+      <td>0.03806</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>20</td>
+      <td>2024</td>
+      <td>Assessing Abstractive and Extractive Methods f...</td>
+      <td>Doceng 2024 Proceedings of the 2024 ACM Sympos...</td>
+      <td>38</td>
+      <td>44</td>
+      <td>104</td>
+      <td>0.03706</td>
+    </tr>
+    <tr>
+      <th>52</th>
+      <td>59</td>
+      <td>2026</td>
+      <td>Combining Summarization Models Using Semantic ...</td>
+      <td>Communications in Computer and Information Sci...</td>
+      <td>24</td>
+      <td>37</td>
+      <td>96</td>
+      <td>0.03369</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>50</td>
+      <td>2026</td>
+      <td>MOCS-BERT: Multi-Objective Cuckoo Search with ...</td>
+      <td>Gazi University Journal of Science</td>
+      <td>29</td>
+      <td>43</td>
+      <td>88</td>
+      <td>0.03175</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>40</td>
+      <td>2025</td>
+      <td>Ontology-based prompt tuning for news article ...</td>
+      <td>Frontiers in Artificial Intelligence</td>
+      <td>63</td>
+      <td>35</td>
+      <td>79</td>
+      <td>0.02929</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>8</td>
+      <td>2021</td>
+      <td>Argument Extraction for Key Point Generation U...</td>
+      <td>IEEE Access</td>
+      <td>56</td>
+      <td>37</td>
+      <td>80</td>
+      <td>0.02873</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>2021</td>
+      <td>CoVShorts: News Summarization Application Base...</td>
+      <td>2021 9th International Conference on Reliabili...</td>
+      <td>18</td>
+      <td>38</td>
+      <td>72</td>
+      <td>0.02773</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>9</td>
+      <td>2022</td>
+      <td>Improvements in Multi-Document Abstractive Sum...</td>
+      <td>Expert Systems with Applications</td>
+      <td>64</td>
+      <td>34</td>
+      <td>72</td>
+      <td>0.02665</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualisasi Statis Graf Hubungan Paper-dengan-Paper (edge dengan minimal 2 referensi bersama agar jelas)</span>
+<span class="n">G_vis</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">G_paper</span><span class="o">.</span><span class="n">nodes</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">G_vis</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="o">**</span><span class="n">d</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">G_paper</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">G_vis</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">])</span>
+
+<span class="c1"># Hapus node terisolasi di visualisasi filter &gt;=2 agar fokus pada klaster utama</span>
+<span class="n">G_vis</span><span class="o">.</span><span class="n">remove_nodes_from</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">isolates</span><span class="p">(</span><span class="n">G_vis</span><span class="p">)))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">spring_layout</span><span class="p">(</span><span class="n">G_vis</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">years_num</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">G_vis</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">2023</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_vis</span><span class="o">.</span><span class="n">nodes</span><span class="p">()]</span>
+<span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">300</span> <span class="o">+</span> <span class="n">pr_paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="mi">18000</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_vis</span><span class="o">.</span><span class="n">nodes</span><span class="p">()]</span>
+<span class="n">edge_widths</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span> <span class="o">+</span> <span class="mf">0.45</span> <span class="o">*</span> <span class="n">G_vis</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s2">"weight"</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">G_vis</span><span class="o">.</span><span class="n">edges</span><span class="p">()]</span>
+
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_edges</span><span class="p">(</span><span class="n">G_vis</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.32</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">edge_widths</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="s2">"#5c6bc0"</span><span class="p">)</span>
+<span class="n">nodes_draw</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span>
+    <span class="n">G_vis</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">node_size</span><span class="o">=</span><span class="n">sizes</span><span class="p">,</span> <span class="n">node_color</span><span class="o">=</span><span class="n">years_num</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">viridis</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"#222222"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.92</span>
+<span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"P</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_vis</span><span class="o">.</span><span class="n">nodes</span><span class="p">()}</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_labels</span><span class="p">(</span><span class="n">G_vis</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">nodes_draw</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Tahun Publikasi"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.75</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Graf Hubungan Paper-dengan-Paper (Shared References &gt;= 2, Ukuran = PageRank)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Simpan Graf Interaktif HTML (PyVis) untuk seluruh edge paper-paper</span>
+<span class="n">net_p</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="s2">"700px"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="n">bgcolor</span><span class="o">=</span><span class="s2">"#ffffff"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"#222222"</span><span class="p">,</span> <span class="n">notebook</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">net_p</span><span class="o">.</span><span class="n">barnes_hut</span><span class="p">(</span><span class="n">gravity</span><span class="o">=-</span><span class="mi">4000</span><span class="p">,</span> <span class="n">central_gravity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">spring_length</span><span class="o">=</span><span class="mi">140</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_paper</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">paper_info_map</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+    <span class="n">pr_val</span> <span class="o">=</span> <span class="n">pr_paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">tooltip</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;b&gt;Paper #</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'year'</span><span class="p">]</span><span class="si">}</span><span class="s2">)&lt;/b&gt;&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"&lt;i&gt;</span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'journal'</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;/i&gt;&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"Terhubung ke: </span><span class="si">{</span><span class="n">deg_paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2"> paper | PageRank: </span><span class="si">{</span><span class="n">pr_val</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="n">net_p</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+        <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"P</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">tooltip</span><span class="p">,</span>
+        <span class="n">size</span><span class="o">=</span><span class="mi">12</span> <span class="o">+</span> <span class="n">pr_val</span> <span class="o">*</span> <span class="mi">600</span><span class="p">,</span>
+        <span class="n">group</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+<span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">G_paper</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">net_p</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">u</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">value</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]),</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Referensi sama: </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'weight'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">Path</span><span class="p">(</span><span class="s2">"graf_hubungan_paper.html"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">net_p</span><span class="o">.</span><span class="n">generate_html</span><span class="p">(),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Graf interaktif tersimpan ke: graf_hubungan_paper.html"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/fbe4a2c69e2c725bc58a9a9af0e58864f9b83b44b0c59ef1a02e94edd67c848a.png" src="_images/fbe4a2c69e2c725bc58a9a9af0e58864f9b83b44b0c59ef1a02e94edd67c848a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Graf interaktif tersimpan ke: graf_hubungan_paper.html
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="analisis-ko-sitasi-paper-referensi-reference-paper-co-citation">
+<h2>5. Analisis Ko-Sitasi Paper Referensi (<em>Reference Paper Co-Citation</em>)<a class="headerlink" href="#analisis-ko-sitasi-paper-referensi-reference-paper-co-citation" title="Link to this heading">#</a></h2>
+<p>Dua paper referensi <span class="math notranslate nohighlight">\(r_a\)</span> dan <span class="math notranslate nohighlight">\(r_b\)</span> mengalami <strong>ko-sitasi</strong> apabila keduanya dikutip secara bersamaan oleh artikel yang sama di korpus. Semakin tinggi skor ko-sitasinya, semakin sentral peran referensi tersebut sebagai landasan teori bersama.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ref_co_pairs</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+<span class="n">ref_co_weight</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+<span class="n">ref_cit_count</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">no</span><span class="p">,</span> <span class="n">refs</span> <span class="ow">in</span> <span class="n">paper_refs_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">uniq_refs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">refs</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">uniq_refs</span><span class="p">:</span>
+        <span class="n">ref_cit_count</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">uniq_refs</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">uniq_refs</span><span class="p">)):</span>
+            <span class="n">ra</span><span class="p">,</span> <span class="n">rb</span> <span class="o">=</span> <span class="n">uniq_refs</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">uniq_refs</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="n">ref_co_pairs</span><span class="p">[(</span><span class="n">ra</span><span class="p">,</span> <span class="n">rb</span><span class="p">)]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">ref_co_weight</span><span class="p">[</span><span class="n">ra</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">ref_co_weight</span><span class="p">[</span><span class="n">rb</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="n">top_cocited_refs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">rid</span><span class="p">,</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">ref_co_weight</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">15</span><span class="p">):</span>
+    <span class="n">rm</span> <span class="o">=</span> <span class="n">ref_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="n">top_cocited_refs</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Judul_Referensi"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="n">rid</span><span class="p">),</span>
+        <span class="s2">"Tahun"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="s2">"Jurnal_Venue"</span><span class="p">:</span> <span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"journal"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="s2">"Frekuensi_Sitasi"</span><span class="p">:</span> <span class="n">ref_cit_count</span><span class="p">[</span><span class="n">rid</span><span class="p">],</span>
+        <span class="s2">"Total_Bobot_Kositasi"</span><span class="p">:</span> <span class="n">score</span><span class="p">,</span>
+    <span class="p">})</span>
+
+<span class="n">df_top_cocited_refs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">top_cocited_refs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Top 15 Paper Referensi dengan Nilai Ko-Sitasi Tertinggi:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_top_cocited_refs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Top 15 Paper Referensi dengan Nilai Ko-Sitasi Tertinggi:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Judul_Referensi</th>
+      <th>Tahun</th>
+      <th>Jurnal_Venue</th>
+      <th>Frekuensi_Sitasi</th>
+      <th>Total_Bobot_Kositasi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>BERT: Pre-training of Deep Bidirectional Trans...</td>
+      <td>2019</td>
+      <td>Conference of the North American Chapter of th...</td>
+      <td>18</td>
+      <td>761</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Sentence-BERT: Sentence Embeddings using Siame...</td>
+      <td>2019</td>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>18</td>
+      <td>741</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>ROUGE: A Package for Automatic Evaluation of S...</td>
+      <td>2004</td>
+      <td></td>
+      <td>17</td>
+      <td>571</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>BERT: Pre-training of Deep Bidirectional Trans...</td>
+      <td>2018</td>
+      <td>arXiv</td>
+      <td>9</td>
+      <td>441</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Text Summarization with Pretrained Encoders</td>
+      <td>2019</td>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>13</td>
+      <td>429</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>BART: Denoising Sequence-to-Sequence Pre-train...</td>
+      <td>2020</td>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>10</td>
+      <td>412</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Attention Is All You Need</td>
+      <td>2017</td>
+      <td>neural information processing systems</td>
+      <td>8</td>
+      <td>410</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Exploring the Limits of Transfer Learning with...</td>
+      <td>2019</td>
+      <td>Journal of Machine Learning Research</td>
+      <td>12</td>
+      <td>408</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>LexRank: Graph-based Lexical Centrality as Sal...</td>
+      <td>2004</td>
+      <td>Journal of Artificial Intelligence Research</td>
+      <td>10</td>
+      <td>408</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>RoBERTa: A Robustly Optimized BERT Pretraining...</td>
+      <td>2019</td>
+      <td>arXiv</td>
+      <td>9</td>
+      <td>405</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>https://openalex.org/W2963929190</td>
+      <td></td>
+      <td></td>
+      <td>7</td>
+      <td>307</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Glove: Global Vectors for Word Representation</td>
+      <td>2014</td>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>6</td>
+      <td>298</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>PEGASUS: Pre-training with Extracted Gap-sente...</td>
+      <td>2020</td>
+      <td>International Conference on Machine Learning</td>
+      <td>6</td>
+      <td>296</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>PEGASUS: Pre-training with Extracted Gap-sente...</td>
+      <td>2019</td>
+      <td>arXiv</td>
+      <td>6</td>
+      <td>294</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>The Automatic Creation of Literature Abstracts</td>
+      <td>1958</td>
+      <td>IBM Journal of Research and Development</td>
+      <td>8</td>
+      <td>278</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="analisis-ko-sitasi-jurnal-menentukan-jurnal-dengan-ko-sitasi-paling-tinggi">
+<h2>6. Analisis Ko-Sitasi Jurnal &amp; Menentukan Jurnal dengan Ko-Sitasi Paling Tinggi<a class="headerlink" href="#analisis-ko-sitasi-jurnal-menentukan-jurnal-dengan-ko-sitasi-paling-tinggi" title="Link to this heading">#</a></h2>
+<p>Untuk setiap artikel di korpus, dikumpulkan himpunan <strong>jurnal/sumber publikasi</strong> yang muncul di daftar referensinya. Jika Jurnal <span class="math notranslate nohighlight">\(J_a\)</span> dan Jurnal <span class="math notranslate nohighlight">\(J_b\)</span> disitasi bersama di dalam satu paper, bobot ko-sitasi pasangan <span class="math notranslate nohighlight">\((J_a, J_b)\)</span> bertambah <span class="math notranslate nohighlight">\(+1\)</span>.</p>
+<p>Analisis disajikan dalam dua sudut pandang:</p>
+<ol class="arabic simple">
+<li><p><strong>Seluruh Sumber Publikasi</strong> (<em>Jurnal Ilmiah + Prosiding Konferensi + Preprint Repository seperti arXiv</em>).</p></li>
+<li><p><strong>Khusus Jurnal Ilmiah (<em>Peer-Reviewed Journals Only</em>)</strong>, untuk melihat jurnal akademik murni mana yang memiliki ko-sitasi paling tinggi.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G_journal</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+<span class="n">journal_cit_total</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+<span class="n">journal_paper_presence</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+<span class="n">journal_type_map</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="k">for</span> <span class="n">no</span><span class="p">,</span> <span class="n">refs</span> <span class="ow">in</span> <span class="n">paper_refs_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">journals_in_paper</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rid</span> <span class="ow">in</span> <span class="n">refs</span><span class="p">:</span>
+        <span class="n">rm</span> <span class="o">=</span> <span class="n">ref_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="p">(</span><span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"journal"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">stype</span> <span class="o">=</span> <span class="p">(</span><span class="n">rm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source_type"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">j</span><span class="p">:</span>
+            <span class="n">journal_cit_total</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">journals_in_paper</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">j</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">journal_type_map</span> <span class="ow">and</span> <span class="n">stype</span><span class="p">:</span>
+                <span class="n">journal_type_map</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">stype</span>
+    <span class="n">uniq_j</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">journals_in_paper</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">uniq_j</span><span class="p">:</span>
+        <span class="n">journal_paper_presence</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">uniq_j</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">uniq_j</span><span class="p">)):</span>
+            <span class="n">ja</span><span class="p">,</span> <span class="n">jb</span> <span class="o">=</span> <span class="n">uniq_j</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">uniq_j</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">G_journal</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="n">ja</span><span class="p">,</span> <span class="n">jb</span><span class="p">):</span>
+                <span class="n">G_journal</span><span class="p">[</span><span class="n">ja</span><span class="p">][</span><span class="n">jb</span><span class="p">][</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">G_journal</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">ja</span><span class="p">,</span> <span class="n">jb</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">pr_journal</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">pagerank</span><span class="p">(</span><span class="n">G_journal</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+<span class="n">deg_journal</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">G_journal</span><span class="o">.</span><span class="n">degree</span><span class="p">())</span>
+<span class="n">wdeg_journal</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">G_journal</span><span class="o">.</span><span class="n">degree</span><span class="p">(</span><span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">))</span>
+
+<span class="n">journal_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">G_journal</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
+    <span class="n">journal_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Nama_Jurnal_Venue"</span><span class="p">:</span> <span class="n">j</span><span class="p">,</span>
+        <span class="s2">"Tipe_Sumber"</span><span class="p">:</span> <span class="n">journal_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">),</span>
+        <span class="s2">"Total_Bobot_Kositasi"</span><span class="p">:</span> <span class="n">wdeg_journal</span><span class="p">[</span><span class="n">j</span><span class="p">],</span>
+        <span class="s2">"Jumlah_Mitra_Kositasi"</span><span class="p">:</span> <span class="n">deg_journal</span><span class="p">[</span><span class="n">j</span><span class="p">],</span>
+        <span class="s2">"Total_Sitasi"</span><span class="p">:</span> <span class="n">journal_cit_total</span><span class="p">[</span><span class="n">j</span><span class="p">],</span>
+        <span class="s2">"Muncul_di_Paper"</span><span class="p">:</span> <span class="n">journal_paper_presence</span><span class="p">[</span><span class="n">j</span><span class="p">],</span>
+        <span class="s2">"PageRank"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">pr_journal</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">})</span>
+
+<span class="n">df_journal_rank</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">journal_rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"Total_Bobot_Kositasi"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">df_journal_rank</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">df_journal_rank</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">df_journal_rank</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">HASIL_DIR</span> <span class="o">/</span> <span class="s2">"peringkat_kositasi_jurnal.csv"</span><span class="p">,</span> <span class="n">index_label</span><span class="o">=</span><span class="s2">"Peringkat"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span>
+
+<span class="c1"># Pasangan jurnal dengan ko-sitasi tertinggi</span>
+<span class="n">pair_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">G_journal</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="s2">"weight"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">pair_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Jurnal_A"</span><span class="p">:</span> <span class="n">u</span><span class="p">,</span>
+        <span class="s2">"Jurnal_B"</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span>
+        <span class="s2">"Frekuensi_Kositasi_Bersama"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">],</span>
+    <span class="p">})</span>
+<span class="n">df_journal_pairs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pair_rows</span><span class="p">)</span>
+<span class="n">df_journal_pairs</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">HASIL_DIR</span> <span class="o">/</span> <span class="s2">"pasangan_kositasi_jurnal.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total Node Jurnal/Venue : </span><span class="si">{</span><span class="n">G_journal</span><span class="o">.</span><span class="n">number_of_nodes</span><span class="p">()</span><span class="si">}</span><span class="s2"> | Total Edge Ko-Sitasi : </span><span class="si">{</span><span class="n">G_journal</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== TOP 15 SUMBER PUBLIKASI (SEMUA TIPE) DENGAN KO-SITASI PALING TINGGI ==="</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_journal_rank</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== TOP 15 JURNAL ILMIAH MURNI (TIPE = JOURNAL) DENGAN KO-SITASI PALING TINGGI ==="</span><span class="p">)</span>
+<span class="n">df_pure_journals</span> <span class="o">=</span> <span class="n">df_journal_rank</span><span class="p">[</span><span class="n">df_journal_rank</span><span class="p">[</span><span class="s2">"Tipe_Sumber"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"journal"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">df_pure_journals</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">df_pure_journals</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_pure_journals</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== TOP 15 PASANGAN JURNAL/VENUE YANG PALING SERING BERKO-SITASI ==="</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_journal_pairs</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total Node Jurnal/Venue : 577 | Total Edge Ko-Sitasi : 12926
+
+=== TOP 15 SUMBER PUBLIKASI (SEMUA TIPE) DENGAN KO-SITASI PALING TINGGI ===
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Nama_Jurnal_Venue</th>
+      <th>Tipe_Sumber</th>
+      <th>Total_Bobot_Kositasi</th>
+      <th>Jumlah_Mitra_Kositasi</th>
+      <th>Total_Sitasi</th>
+      <th>Muncul_di_Paper</th>
+      <th>PageRank</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>conference</td>
+      <td>844</td>
+      <td>476</td>
+      <td>126</td>
+      <td>41</td>
+      <td>0.02487</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>arXiv</td>
+      <td>repository</td>
+      <td>831</td>
+      <td>474</td>
+      <td>148</td>
+      <td>37</td>
+      <td>0.02425</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>conference</td>
+      <td>587</td>
+      <td>318</td>
+      <td>77</td>
+      <td>28</td>
+      <td>0.01749</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Expert Systems with Applications</td>
+      <td>journal</td>
+      <td>584</td>
+      <td>333</td>
+      <td>41</td>
+      <td>24</td>
+      <td>0.01663</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Conference of the North American Chapter of th...</td>
+      <td>conference</td>
+      <td>580</td>
+      <td>327</td>
+      <td>49</td>
+      <td>27</td>
+      <td>0.01675</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>neural information processing systems</td>
+      <td>conference</td>
+      <td>462</td>
+      <td>263</td>
+      <td>35</td>
+      <td>19</td>
+      <td>0.01316</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>IEEE Access</td>
+      <td>journal</td>
+      <td>413</td>
+      <td>261</td>
+      <td>30</td>
+      <td>19</td>
+      <td>0.01221</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Proceedings of the AAAI Conference on Artifici...</td>
+      <td>conference</td>
+      <td>366</td>
+      <td>206</td>
+      <td>19</td>
+      <td>16</td>
+      <td>0.01057</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Information Processing &amp; Management</td>
+      <td>journal</td>
+      <td>325</td>
+      <td>200</td>
+      <td>16</td>
+      <td>15</td>
+      <td>0.00962</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Conference of the European Chapter of the Asso...</td>
+      <td>conference</td>
+      <td>277</td>
+      <td>173</td>
+      <td>13</td>
+      <td>11</td>
+      <td>0.00800</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Lecture notes in computer science</td>
+      <td>book series</td>
+      <td>262</td>
+      <td>198</td>
+      <td>13</td>
+      <td>10</td>
+      <td>0.00767</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Transactions of the Association for Computatio...</td>
+      <td>journal</td>
+      <td>261</td>
+      <td>170</td>
+      <td>13</td>
+      <td>10</td>
+      <td>0.00750</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>International Conference on Machine Learning</td>
+      <td>conference</td>
+      <td>256</td>
+      <td>167</td>
+      <td>11</td>
+      <td>11</td>
+      <td>0.00743</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Journal of Machine Learning Research</td>
+      <td>journal</td>
+      <td>256</td>
+      <td>170</td>
+      <td>13</td>
+      <td>12</td>
+      <td>0.00757</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Journal of King Saud University - Computer and...</td>
+      <td>journal</td>
+      <td>247</td>
+      <td>164</td>
+      <td>19</td>
+      <td>11</td>
+      <td>0.00714</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== TOP 15 JURNAL ILMIAH MURNI (TIPE = JOURNAL) DENGAN KO-SITASI PALING TINGGI ===
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Nama_Jurnal_Venue</th>
+      <th>Tipe_Sumber</th>
+      <th>Total_Bobot_Kositasi</th>
+      <th>Jumlah_Mitra_Kositasi</th>
+      <th>Total_Sitasi</th>
+      <th>Muncul_di_Paper</th>
+      <th>PageRank</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>Expert Systems with Applications</td>
+      <td>journal</td>
+      <td>584</td>
+      <td>333</td>
+      <td>41</td>
+      <td>24</td>
+      <td>0.01663</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>IEEE Access</td>
+      <td>journal</td>
+      <td>413</td>
+      <td>261</td>
+      <td>30</td>
+      <td>19</td>
+      <td>0.01221</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Information Processing &amp; Management</td>
+      <td>journal</td>
+      <td>325</td>
+      <td>200</td>
+      <td>16</td>
+      <td>15</td>
+      <td>0.00962</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Transactions of the Association for Computatio...</td>
+      <td>journal</td>
+      <td>261</td>
+      <td>170</td>
+      <td>13</td>
+      <td>10</td>
+      <td>0.00750</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Journal of Machine Learning Research</td>
+      <td>journal</td>
+      <td>256</td>
+      <td>170</td>
+      <td>13</td>
+      <td>12</td>
+      <td>0.00757</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Journal of King Saud University - Computer and...</td>
+      <td>journal</td>
+      <td>247</td>
+      <td>164</td>
+      <td>19</td>
+      <td>11</td>
+      <td>0.00714</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Journal of Artificial Intelligence Research</td>
+      <td>journal</td>
+      <td>240</td>
+      <td>160</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.00708</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Information</td>
+      <td>journal</td>
+      <td>183</td>
+      <td>137</td>
+      <td>8</td>
+      <td>8</td>
+      <td>0.00557</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>IBM Journal of Research and Development</td>
+      <td>journal</td>
+      <td>176</td>
+      <td>120</td>
+      <td>8</td>
+      <td>8</td>
+      <td>0.00515</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Knowledge-Based Systems</td>
+      <td>journal</td>
+      <td>165</td>
+      <td>121</td>
+      <td>8</td>
+      <td>7</td>
+      <td>0.00483</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Applied Sciences</td>
+      <td>journal</td>
+      <td>161</td>
+      <td>106</td>
+      <td>11</td>
+      <td>10</td>
+      <td>0.00508</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Electronics</td>
+      <td>journal</td>
+      <td>159</td>
+      <td>109</td>
+      <td>8</td>
+      <td>8</td>
+      <td>0.00497</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Mathematics</td>
+      <td>journal</td>
+      <td>145</td>
+      <td>135</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0.00400</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Multimedia Tools and Applications</td>
+      <td>journal</td>
+      <td>141</td>
+      <td>104</td>
+      <td>6</td>
+      <td>6</td>
+      <td>0.00421</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>International Journal of Advanced Computer Sci...</td>
+      <td>journal</td>
+      <td>140</td>
+      <td>99</td>
+      <td>7</td>
+      <td>6</td>
+      <td>0.00429</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== TOP 15 PASANGAN JURNAL/VENUE YANG PALING SERING BERKO-SITASI ===
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Jurnal_A</th>
+      <th>Jurnal_B</th>
+      <th>Frekuensi_Kositasi_Bersama</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>arXiv</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>Conference of the North American Chapter of th...</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>arXiv</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>arXiv</td>
+      <td>Conference of the North American Chapter of th...</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>Expert Systems with Applications</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>arXiv</td>
+      <td>Expert Systems with Applications</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>neural information processing systems</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>arXiv</td>
+      <td>neural information processing systems</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>neural information processing systems</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>Proceedings of the AAAI Conference on Artifici...</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>Expert Systems with Applications</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Conference on Empirical Methods in Natural Lan...</td>
+      <td>Information Processing &amp; Management</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>Conference of the North American Chapter of th...</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Proceedings of the conference - Association fo...</td>
+      <td>Proceedings of the AAAI Conference on Artifici...</td>
+      <td>12</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualisasi Bar Chart Perbandingan Top 12 (Semua Sumber vs Jurnal Ilmiah Murni)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">))</span>
+
+<span class="n">top_all</span> <span class="o">=</span> <span class="n">df_journal_rank</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">short_all</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">42</span> <span class="k">else</span> <span class="n">s</span><span class="p">[:</span><span class="mi">39</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"..."</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">top_all</span><span class="p">[</span><span class="s2">"Nama_Jurnal_Venue"</span><span class="p">]]</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">short_all</span><span class="p">,</span> <span class="n">top_all</span><span class="p">[</span><span class="s2">"Total_Bobot_Kositasi"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e88e5"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Top 12 Sumber Publikasi (Semua Tipe)</span><span class="se">\n</span><span class="s2">Berdasarkan Total Bobot Ko-Sitasi"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Total Bobot Ko-Sitasi (Weighted Degree)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">top_pure</span> <span class="o">=</span> <span class="n">df_pure_journals</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">short_pure</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">42</span> <span class="k">else</span> <span class="n">s</span><span class="p">[:</span><span class="mi">39</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"..."</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">top_pure</span><span class="p">[</span><span class="s2">"Nama_Jurnal_Venue"</span><span class="p">]]</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">short_pure</span><span class="p">,</span> <span class="n">top_pure</span><span class="p">[</span><span class="s2">"Total_Bobot_Kositasi"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#43a047"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Top 12 Jurnal Ilmiah Murni (Tipe = Journal)</span><span class="se">\n</span><span class="s2">Berdasarkan Total Bobot Ko-Sitasi"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Total Bobot Ko-Sitasi (Weighted Degree)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b44eb36b3df4957abecf71abcb3afc3380d621e22d04e60219e04dda418c8de6.png" src="_images/b44eb36b3df4957abecf71abcb3afc3380d621e22d04e60219e04dda418c8de6.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualisasi Graf Ko-Sitasi Jurnal (Top 25 Sumber dengan Ko-Sitasi Tertinggi)</span>
+<span class="n">top_nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">df_journal_rank</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">25</span><span class="p">)[</span><span class="s2">"Nama_Jurnal_Venue"</span><span class="p">])</span>
+<span class="n">G_jvis</span> <span class="o">=</span> <span class="n">G_journal</span><span class="o">.</span><span class="n">subgraph</span><span class="p">(</span><span class="n">top_nodes</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+<span class="n">pos_j</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">spring_layout</span><span class="p">(</span><span class="n">G_jvis</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="n">color_map</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"journal"</span><span class="p">:</span> <span class="s2">"#43a047"</span><span class="p">,</span> <span class="s2">"conference"</span><span class="p">:</span> <span class="s2">"#fb8c00"</span><span class="p">,</span> <span class="s2">"repository"</span><span class="p">:</span> <span class="s2">"#1e88e5"</span><span class="p">}</span>
+<span class="n">node_colors</span> <span class="o">=</span> <span class="p">[</span><span class="n">color_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">journal_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span> <span class="s2">"#8e24aa"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_jvis</span><span class="o">.</span><span class="n">nodes</span><span class="p">()]</span>
+<span class="n">node_sizes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">350</span> <span class="o">+</span> <span class="n">wdeg_journal</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">*</span> <span class="mf">2.5</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_jvis</span><span class="o">.</span><span class="n">nodes</span><span class="p">()]</span>
+<span class="n">edge_w</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.4</span> <span class="o">+</span> <span class="mf">0.18</span> <span class="o">*</span> <span class="n">G_jvis</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s2">"weight"</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">G_jvis</span><span class="o">.</span><span class="n">edges</span><span class="p">()]</span>
+
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_edges</span><span class="p">(</span><span class="n">G_jvis</span><span class="p">,</span> <span class="n">pos_j</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">edge_w</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="s2">"#607d8b"</span><span class="p">)</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span><span class="n">G_jvis</span><span class="p">,</span> <span class="n">pos_j</span><span class="p">,</span> <span class="n">node_size</span><span class="o">=</span><span class="n">node_sizes</span><span class="p">,</span> <span class="n">node_color</span><span class="o">=</span><span class="n">node_colors</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"#111111"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+
+<span class="n">short_labels</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">G_jvis</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
+    <span class="k">if</span> <span class="s2">"Empirical Methods in Natural Language Processing"</span> <span class="ow">in</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"EMNLP"</span>
+    <span class="k">elif</span> <span class="s2">"Association for Computational Linguistics. Meeting"</span> <span class="ow">in</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ACL"</span>
+    <span class="k">elif</span> <span class="s2">"North American Chapter"</span> <span class="ow">in</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"NAACL-HLT"</span>
+    <span class="k">elif</span> <span class="s2">"European Chapter"</span> <span class="ow">in</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"EACL"</span>
+    <span class="k">elif</span> <span class="s2">"neural information processing systems"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"NeurIPS"</span>
+    <span class="k">elif</span> <span class="s2">"AAAI Conference"</span> <span class="ow">in</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"AAAI"</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">28</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">n</span><span class="p">[:</span><span class="mi">25</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"..."</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">short_labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">n</span>
+
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_labels</span><span class="p">(</span><span class="n">G_jvis</span><span class="p">,</span> <span class="n">pos_j</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">short_labels</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Graf Jaringan Ko-Sitasi Top 25 Jurnal / Venue</span><span class="se">\n</span><span class="s2">(Hijau = Jurnal Ilmiah, Oranye = Konferensi, Biru = Repository/arXiv)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Simpan Graf Ko-Sitasi Interaktif HTML (PyVis) untuk Top 40 Jurnal/Venue</span>
+<span class="n">top40</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">df_journal_rank</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">40</span><span class="p">)[</span><span class="s2">"Nama_Jurnal_Venue"</span><span class="p">])</span>
+<span class="n">G_j40</span> <span class="o">=</span> <span class="n">G_journal</span><span class="o">.</span><span class="n">subgraph</span><span class="p">(</span><span class="n">top40</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">net_j</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="s2">"700px"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="n">bgcolor</span><span class="o">=</span><span class="s2">"#ffffff"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"#222222"</span><span class="p">,</span> <span class="n">notebook</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">net_j</span><span class="o">.</span><span class="n">barnes_hut</span><span class="p">(</span><span class="n">gravity</span><span class="o">=-</span><span class="mi">6000</span><span class="p">,</span> <span class="n">central_gravity</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">spring_length</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">G_j40</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
+    <span class="n">stype</span> <span class="o">=</span> <span class="n">journal_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span>
+    <span class="n">lbl</span> <span class="o">=</span> <span class="n">short_labels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">30</span> <span class="k">else</span> <span class="n">j</span><span class="p">[:</span><span class="mi">27</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"..."</span><span class="p">)</span>
+    <span class="n">tooltip</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;b&gt;</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">&lt;/b&gt;&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"Tipe: </span><span class="si">{</span><span class="n">stype</span><span class="si">}</span><span class="s2">&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"Total Bobot Ko-Sitasi: </span><span class="si">{</span><span class="n">wdeg_journal</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"Total Sitasi: </span><span class="si">{</span><span class="n">journal_cit_total</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;br&gt;"</span>
+        <span class="sa">f</span><span class="s2">"PageRank: </span><span class="si">{</span><span class="n">pr_journal</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="n">net_j</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span>
+        <span class="n">j</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="n">lbl</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">tooltip</span><span class="p">,</span>
+        <span class="n">size</span><span class="o">=</span><span class="mi">14</span> <span class="o">+</span> <span class="n">wdeg_journal</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.04</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">color_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">stype</span><span class="p">,</span> <span class="s2">"#8e24aa"</span><span class="p">),</span>
+    <span class="p">)</span>
+
+<span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">G_j40</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">net_j</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]),</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Ko-sitasi bersama: </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'weight'</span><span class="p">]</span><span class="si">}</span><span class="s2"> paper"</span><span class="p">)</span>
+
+<span class="n">Path</span><span class="p">(</span><span class="s2">"graf_kositasi_jurnal.html"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">net_j</span><span class="o">.</span><span class="n">generate_html</span><span class="p">(),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Graf interaktif ko-sitasi jurnal tersimpan ke: graf_kositasi_jurnal.html"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/d27d48dddfd528a9a90294b1214f5c704c858b6ad69c1b7c1564ef9d229d092a.png" src="_images/d27d48dddfd528a9a90294b1214f5c704c858b6ad69c1b7c1564ef9d229d092a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Graf interaktif ko-sitasi jurnal tersimpan ke: graf_kositasi_jurnal.html
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="kesimpulan-analisis-ko-sitasi">
+<h2>7. Kesimpulan Analisis Ko-Sitasi<a class="headerlink" href="#kesimpulan-analisis-ko-sitasi" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top1_all</span> <span class="o">=</span> <span class="n">df_journal_rank</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">top1_pure</span> <span class="o">=</span> <span class="n">df_pure_journals</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">top_pair</span> <span class="o">=</span> <span class="n">df_journal_pairs</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== RINGKASAN HASIL ANALISIS ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"1. Total artikel korpus               : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_corpus</span><span class="p">)</span><span class="si">}</span><span class="s2"> paper (</span><span class="si">{</span><span class="n">n_with_refs</span><span class="si">}</span><span class="s2"> dengan daftar referensi lengkap)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2. Total relasi sitasi terekstrak     : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_refs</span><span class="p">)</span><span class="si">}</span><span class="s2"> sitasi (</span><span class="si">{</span><span class="n">df_refs</span><span class="p">[</span><span class="s1">'ref_id'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> referensi unik)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"3. Sumber/Venue ko-sitasi tertinggi   : </span><span class="si">{</span><span class="n">top1_all</span><span class="p">[</span><span class="s1">'Nama_Jurnal_Venue'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"(Bobot Ko-Sitasi = </span><span class="si">{</span><span class="n">top1_all</span><span class="p">[</span><span class="s1">'Total_Bobot_Kositasi'</span><span class="p">]</span><span class="si">}</span><span class="s2">, Total Sitasi = </span><span class="si">{</span><span class="n">top1_all</span><span class="p">[</span><span class="s1">'Total_Sitasi'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"4. Jurnal ilmiah murni tertinggi      : </span><span class="si">{</span><span class="n">top1_pure</span><span class="p">[</span><span class="s1">'Nama_Jurnal_Venue'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"(Bobot Ko-Sitasi = </span><span class="si">{</span><span class="n">top1_pure</span><span class="p">[</span><span class="s1">'Total_Bobot_Kositasi'</span><span class="p">]</span><span class="si">}</span><span class="s2">, Total Sitasi = </span><span class="si">{</span><span class="n">top1_pure</span><span class="p">[</span><span class="s1">'Total_Sitasi'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"5. Pasangan ko-sitasi tersering       : </span><span class="si">{</span><span class="n">top_pair</span><span class="p">[</span><span class="s1">'Jurnal_A'</span><span class="p">]</span><span class="si">}</span><span class="s2">  &lt;--&gt;  </span><span class="si">{</span><span class="n">top_pair</span><span class="p">[</span><span class="s1">'Jurnal_B'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">top_pair</span><span class="p">[</span><span class="s1">'Frekuensi_Kositasi_Bersama'</span><span class="p">]</span><span class="si">}</span><span class="s2"> paper)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== RINGKASAN HASIL ANALISIS ===
+1. Total artikel korpus               : 66 paper (59 dengan daftar referensi lengkap)
+2. Total relasi sitasi terekstrak     : 1747 sitasi (1370 referensi unik)
+3. Sumber/Venue ko-sitasi tertinggi   : Conference on Empirical Methods in Natural Language Processing (EMNLP) (Bobot Ko-Sitasi = 844, Total Sitasi = 126)
+4. Jurnal ilmiah murni tertinggi      : Expert Systems with Applications (Bobot Ko-Sitasi = 584, Total Sitasi = 41)
+5. Pasangan ko-sitasi tersering       : Conference on Empirical Methods in Natural Language Processing (EMNLP)  &lt;--&gt;  arXiv (27 paper)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="crawling_slr.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>Crawling Paper Akademik</strong></p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Analisis Ko-Sitasi Jurnal</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-referensi-graf-hubungan-paper-dan-analisis-ko-sitasi-jurnal">Ekstraksi Referensi, Graf Hubungan Paper, dan Analisis Ko-Sitasi Jurnal</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tahapan-analisis">📌 Tahapan Analisis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persiapan-environment-memuat-data-hasil-crawling">1. Persiapan Environment &amp; Memuat Data Hasil Crawling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-referensi-langsung-dari-file-pdf-pdf-downloads-pdf">2. Ekstraksi Referensi Langsung dari File PDF (<code class="docutils literal notranslate"><span class="pre">pdf_downloads/*.pdf</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-referensi-terstruktur-seluruh-korpus-openalex-api">3. Ekstraksi Referensi Terstruktur Seluruh Korpus (OpenAlex API)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graf-hubungan-paper-dengan-paper-paper-to-paper-graph">4. Graf Hubungan Paper dengan Paper (<em>Paper-to-Paper Graph</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-ko-sitasi-paper-referensi-reference-paper-co-citation">5. Analisis Ko-Sitasi Paper Referensi (<em>Reference Paper Co-Citation</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-ko-sitasi-jurnal-menentukan-jurnal-dengan-ko-sitasi-paling-tinggi">6. Analisis Ko-Sitasi Jurnal &amp; Menentukan Jurnal dengan Ko-Sitasi Paling Tinggi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-analisis-ko-sitasi">7. Kesimpulan Analisis Ko-Sitasi</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Angger Maulana Effendi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
