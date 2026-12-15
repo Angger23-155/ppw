@@ -22,7 +22,7 @@ Folder utama yang menyimpan seluruh notebook perkuliahan, dataset hasil eksperim
 * **Portal Aplikasi Multi-Page Streamlit (`ppw/app.py`):**  
   Menggabungkan 2 project utama ke dalam satu aplikasi Streamlit pada port **`9001`** (saat dideploy via Docker Compose):
   1. **📚 Analisis Bibliometrik Berbasis Graf & Ko-Sitasi Jurnal (`ppw/app_kositasi.py`, `ppw/slr_analyzer.py`)**  
-     * Topik Systematic Literature Review (SLR): *Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola (2019–2026)*.
+     * Topik Systematic Literature Review (SLR): *Sistem Pencarian Lokasi Berbasis Bahasa Alami pada Google Maps Menggunakan Sentence-BERT dengan Integrasi Vektor Spasial dan Citra Satelit (2021–2026)*.
      * Crawling metadata artikel dari **Scopus** & **Web of Science (WoS)** (`slr_fetch.py`, `kueri_baru.py`), deduplikasi, pelengkapan abstrak via OpenAlex & Semantic Scholar (`hasil_slr/hasil_gabungan.csv`), serta unduhan PDF open-access (`download_pdf.py`, `pdf_downloads/`).
      * Ekstraksi daftar referensi langsung dari file PDF (`pypdf`) maupun OpenAlex API (`hasil_slr/ekstraksi_referensi.csv`).
      * Analisis 5 relasi bibliometrik: **Sitasi Langsung**, **Ko-Sitasi** (jurnal & referensi), **Kopling Bibliografis** (paper–paper), **Ko-Kata Kunci**, dan **Ko-Penulisan**.

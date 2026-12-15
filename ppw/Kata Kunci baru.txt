@@ -1,16 +1,24 @@
-Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola
+Sistem Pencarian Lokasi Berbasis Bahasa Alami pada Google Maps Menggunakan Sentence-BERT dengan Integrasi Vektor Spasial dan Citra Satelit (2021–2026)
 
 Query Boolean (English, untuk Scopus / Web of Science / ScienceDirect):
 (
-  ("extractive text summarization" OR "extractive summarization" OR "text summarization" OR "news summarization")
+  ("Sentence-BERT" OR "SBERT" OR "Sentence BERT" OR "sentence transformer*" OR "sentence embedding*")
   AND
-  ("Sentence-BERT" OR "SBERT" OR "Sentence BERT")
+  ("Google Maps" OR "OpenStreetMap" OR "location search" OR "point of interest" OR "geocoding" OR "geoparsing" OR "geographic information retrieval" OR "geospatial" OR "GIS" OR "satellite image*" OR "satellite imagery")
 )
 OR
 (
-  ("extractive text summarization" OR "extractive summarization" OR "news summarization")
+  ("natural language query" OR "natural language search" OR "semantic search")
   AND
-  "BERT"
+  ("Google Maps" OR "location search" OR "geographic information retrieval" OR "point of interest" OR "geocoding" OR "geospatial")
   AND
-  ("football" OR "soccer" OR "sports" OR "news article*")
+  ("BERT" OR "transformer*" OR "vector search" OR "spatial embedding*" OR "location embedding*" OR "embedding*")
+)
+OR
+(
+  ("satellite imagery" OR "satellite image*")
+  AND
+  ("text-image retrieval" OR "cross-modal retrieval" OR "natural language query" OR "semantic search")
+  AND
+  ("geolocation" OR "geospatial" OR "point of interest" OR "Google Maps" OR "location" OR "GIS")
 )

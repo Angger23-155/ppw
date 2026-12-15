@@ -87,7 +87,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<div class="sub-title">Topik: <b>Penerapan Extractive Text Summarization Berbasis Sentence-BERT pada Artikel Berita Sepakbola</b> — Mencakup 5 Relasi Bibliometrik (Sitasi Langsung, Ko-Sitasi, Kopling Bibliografis, Ko-Kata Kunci, Ko-Penulisan), Klasterisasi Louvain, Modularity, dan Betweenness Centrality.</div>',
+    '<div class="sub-title">Topik: <b>Sistem Pencarian Lokasi Berbasis Bahasa Alami pada Google Maps Menggunakan Sentence-BERT dengan Integrasi Vektor Spasial dan Citra Satelit (2021–2026)</b> — Mencakup 5 Relasi Bibliometrik (Sitasi Langsung, Ko-Sitasi, Kopling Bibliografis, Ko-Kata Kunci, Ko-Penulisan), Klasterisasi Louvain, Modularity, dan Betweenness Centrality.</div>',
     unsafe_allow_html=True,
 )
 
@@ -131,7 +131,7 @@ if df_corpus.empty:
 with st.sidebar:
     st.header("Filter & Pengaturan Ambang (Threshold)")
 
-    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2019
+    year_min = int(df_corpus["year"].dropna().min()) if not df_corpus["year"].dropna().empty else 2021
     year_max = int(df_corpus["year"].dropna().max()) if not df_corpus["year"].dropna().empty else 2026
     year_range = st.slider(
         "Rentang Tahun Artikel Korpus:",

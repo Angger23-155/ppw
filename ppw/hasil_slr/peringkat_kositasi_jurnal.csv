@@ -1,578 +1,581 @@
 ﻿Peringkat,Nama_Jurnal_Venue,Tipe_Sumber,Total_Bobot_Kositasi,Jumlah_Mitra_Kositasi,Total_Sitasi,Muncul_di_Paper,PageRank
-1,Conference on Empirical Methods in Natural Language Processing (EMNLP),conference,844,476,126,41,0.02487
-2,arXiv,repository,831,474,148,37,0.02425
-3,Proceedings of the conference - Association for Computational Linguistics. Meeting,conference,587,318,77,28,0.01749
-4,Expert Systems with Applications,journal,584,333,41,24,0.01663
-5,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),conference,580,327,49,27,0.01675
-6,neural information processing systems,conference,462,263,35,19,0.01316
-7,IEEE Access,journal,413,261,30,19,0.01221
-8,Proceedings of the AAAI Conference on Artificial Intelligence,conference,366,206,19,16,0.01057
-9,Information Processing & Management,journal,325,200,16,15,0.00962
-10,Conference of the European Chapter of the Association for Computational Linguistics,conference,277,173,13,11,0.008
-11,Lecture notes in computer science,book series,262,198,13,10,0.00767
-12,Transactions of the Association for Computational Linguistics,journal,261,170,13,10,0.0075
-13,International Conference on Machine Learning,conference,256,167,11,11,0.00743
-14,Journal of Machine Learning Research,journal,256,170,13,12,0.00757
-15,Journal of King Saud University - Computer and Information Sciences,journal,247,164,19,11,0.00714
-16,Journal of Artificial Intelligence Research,journal,240,160,10,10,0.00708
-17,Communications in computer and information science,book series,230,182,8,8,0.00667
-18,International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR),conference,226,148,14,10,0.0068
-19,International Conference on Computational Linguistics,conference,220,148,11,10,0.0064
-20,International Conference on Learning Representations,conference,200,129,12,9,0.00567
-21,Information,journal,183,137,8,8,0.00557
-22,IBM Journal of Research and Development,journal,176,120,8,8,0.00515
-23,Knowledge-Based Systems,journal,165,121,8,7,0.00483
-24,Language Resources and Evaluation Conference (LREC),conference,163,114,11,6,0.00474
-25,Applied Sciences,journal,161,106,11,10,0.00508
-26,TUbilio (Technical University of Darmstadt),repository,160,117,4,4,0.0044
-27,CEUR Workshop Proceedings,conference,160,129,5,5,0.00448
-28,Electronics,journal,159,109,8,8,0.00497
-29,ACM International Conference on Information and Knowledge Management (CIKM),conference,147,118,4,4,0.00419
-30,Mathematics,journal,145,135,4,4,0.004
-31,Multimedia Tools and Applications,journal,141,104,6,6,0.00421
-32,International Journal of Advanced Computer Science and Applications,journal,140,99,7,6,0.00429
-33,IEEE/ACM Transactions on Audio Speech and Language Processing,journal,138,93,10,7,0.00404
-34,Springer eBooks,ebook platform,135,114,6,5,0.00437
-35,Neural Computing and Applications,journal,128,108,5,4,0.00376
-36,International Joint Conference on Artificial Intelligence,conference,124,90,5,4,0.0035
-37,Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP),conference,123,94,6,6,0.00381
-38,Scientific Reports,journal,122,96,5,5,0.00386
-39,Annals of Operations Research,journal,116,113,2,2,0.00311
-40,Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP),conference,112,89,4,4,0.00321
-41,Artificial Intelligence Review,journal,109,81,6,6,0.00332
-42,IEEE Transactions on Computational Social Systems,journal,109,95,4,4,0.00339
-43,Information Sciences,journal,107,97,4,3,0.0031
-44,PLoS ONE,journal,102,92,4,3,0.00311
-45,Advances in intelligent systems and computing,book series,101,88,3,3,0.00292
-46,Lecture notes in electrical engineering,book series,100,78,4,4,0.00304
-47,Conference on Computational Natural Language Learning,conference,100,78,4,4,0.00301
-48,SN Computer Science,journal,97,83,3,3,0.00296
-49,Applied Intelligence,journal,96,71,6,5,0.00295
-50,Journal of Intelligent & Fuzzy Systems,journal,95,88,3,3,0.00284
-51,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),conference,94,75,4,3,0.0028
-52,Computer,journal,90,81,2,2,0.00262
-53,IEEE International Conference on Bioinformatics and Biomedicine (BIBM),conference,86,78,2,2,0.00252
-54,Journal of the American Statistical Association,journal,86,84,2,2,0.00239
-55,Journal of Business and Economic Statistics,journal,86,84,2,2,0.00239
-56,Workshop on Biomedical Language Processing (BioNLP),conference,81,71,4,3,0.00249
-57,Elsevier eBooks,ebook platform,81,75,2,2,0.00243
-58,Computational Linguistics,journal,80,66,5,4,0.00253
-59,Journal Of Big Data,journal,79,65,5,5,0.0028
-60,Journal of Emerging Technologies in Web Intelligence,journal,76,66,4,4,0.00262
-61,Computational Intelligence and Neuroscience,journal,76,71,2,2,0.00228
-62,Journal of the Association for Information Science and Technology,journal,74,65,2,2,0.00217
-63,"International Conference on Computer, Communication and Signal Processing (ICCCSP)",conference,73,64,3,3,0.00242
-64,Proceedings of the International AAAI Conference on Web and Social Media,conference,72,65,5,2,0.00218
-65,ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD),conference,72,64,3,3,0.00236
-66,Computer Speech & Language,journal,71,59,2,2,0.00212
-67,International Journal of Information Technology,journal,71,62,2,2,0.00213
-68,Neurocomputing,journal,71,59,3,3,0.00231
-69,Findings of the Association for Computational Linguistics: NAACL,conference,70,66,2,2,0.00217
-70,PeerJ Computer Science,journal,70,61,4,4,0.00263
-71,IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings,conference,70,54,3,3,0.00219
-72,HAL,repository,70,63,4,2,0.00217
-73,Journal of the American Society for Information Science,journal,69,64,2,2,0.00208
-74,Cambridge University Press eBooks,ebook platform,68,62,2,2,0.00203
-75,North American Chapter of the Association for Computational Linguistics,conference,68,58,2,2,0.00209
-76,IEEE Spoken Language Technology Workshop (SLT),conference,66,60,2,2,0.00203
-77,Science,journal,66,62,2,2,0.00208
-78,International Conference on Applied Artificial Intelligence and Computing (ICAAIC),conference,65,59,2,2,0.00202
-79,IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT),conference,65,62,4,3,0.00244
-80,IEEE Transactions on Artificial Intelligence,journal,65,59,2,2,0.00207
-81,Journal of Medical Internet Research,journal,65,57,3,3,0.00219
-82,Journal of Documentation,journal,65,62,3,2,0.00196
-83,International conference Recent advances in natural language processing,conference,65,62,2,2,0.00199
-84,Workshop on New Frontiers in Summarization (NewSum),conference,64,54,2,2,0.0019
-85,"Computers, materials & continua/Computers, materials & continua (Print)",journal,64,41,3,3,0.00207
-86,The Journal of Finance and Data Science,journal,63,63,1,1,0.00174
-87,Academia Revista Latinoamericana de Administración,journal,63,63,1,1,0.00174
-88,Accounting and Finance,journal,63,63,1,1,0.00174
-89,Applied Financial Economics,journal,63,63,1,1,0.00174
-90,The Quarterly Journal of Economics,journal,63,63,1,1,0.00174
-91,Applied Stochastic Models in Business and Industry,journal,63,63,1,1,0.00174
-92,Economics Letters,journal,63,63,1,1,0.00174
-93,Asian Journal of Business and Accounting,journal,63,63,1,1,0.00174
-94,Big Data Research,journal,63,63,1,1,0.00174
-95,Cogent Economics & Finance,journal,63,63,1,1,0.00174
-96,The Journal of Risk Finance,journal,63,63,1,1,0.00174
-97,Risk Management,journal,63,63,1,1,0.00174
-98,Energy RESEARCH LETTERS,journal,63,63,1,1,0.00174
-99,Journal of risk and financial management,journal,63,63,3,1,0.00174
-100,Journal of Financial Econometrics,journal,63,63,1,1,0.00174
-101,Journal of Financial Economics,journal,63,63,2,1,0.00174
-102,Environmental Economics and Policy Studies,journal,63,63,1,1,0.00174
-103,Journal of Financial Markets,journal,63,63,1,1,0.00174
-104,TEM Journal,journal,63,63,1,1,0.00174
-105,Journal of Financial and Quantitative Analysis,journal,63,63,1,1,0.00174
-106,Journal of Forecasting,journal,63,63,5,1,0.00174
-107,Journal of Futures Markets,journal,63,63,1,1,0.00174
-108,Journal of Islamic accounting and business research,journal,63,63,1,1,0.00174
-109,Journal of Mental Health Counseling,journal,63,63,1,1,0.00174
-110,Journal of economic and administrative sciences.,journal,63,63,1,1,0.00174
-111,Journal of the Royal Statistical Society Series B (Statistical Methodology),journal,63,63,1,1,0.00174
-112,Journal of Econometrics,journal,63,63,2,1,0.00174
-113,Management Science Letters,journal,63,63,1,1,0.00174
-114,Management System Engineering,journal,63,63,1,1,0.00174
-115,SN Business & Economics,journal,63,63,1,1,0.00174
-116,Managerial Finance,journal,63,63,2,1,0.00174
-117,Marine Pollution Bulletin,journal,63,63,1,1,0.00174
-118,National Bureau of Economic Research,repository,63,63,2,1,0.00174
-119,Research in International Business and Finance,journal,63,63,1,1,0.00174
-120,Risks,journal,63,63,1,1,0.00174
-121,Resources Policy,journal,63,63,1,1,0.00174
-122,Review of Behavioral Finance,journal,63,63,1,1,0.00174
-123,Review of Financial Studies,journal,63,63,2,1,0.00174
-124,Journal of Environmental Management,journal,63,63,1,1,0.00174
-125,Journal of Financial Management of Property and Construction,journal,63,63,1,1,0.00174
-126,Econometrica,journal,63,63,2,1,0.00174
-127,Humanities and Social Sciences Communications,journal,63,63,1,1,0.00174
-128,International Journal of Finance & Economics,journal,63,63,2,1,0.00174
-129,The Journal of Economic Perspectives,journal,63,63,1,1,0.00174
-130,International Journal of Management Practice,journal,63,63,1,1,0.00174
-131,International Journal of Energy Sector Management,journal,63,63,1,1,0.00174
-132,International Journal of Electronic Finance,journal,63,63,1,1,0.00174
-133,International Journal of Accounting and Economics Studies,journal,63,63,2,1,0.00174
-134,Journal of Asia Business Studies,journal,63,63,2,1,0.00174
-135,"International Conference on Computer Vision, Image and Deep Learning (CVIDL)",conference,63,63,1,1,0.00174
-136,International Economic Review,journal,63,63,1,1,0.00174
-137,Global Business and Economics Review,journal,63,63,1,1,0.00174
-138,The Journal of Finance,journal,63,63,4,1,0.00174
-139,EuroMed Journal of Business,journal,63,63,2,1,0.00174
-140,Finance research letters,journal,63,63,3,1,0.00174
-141,Financial Innovation,journal,63,63,6,1,0.00174
-142,Global Business Review,journal,63,63,1,1,0.00174
-143,International Journal of Financial Markets and Derivatives,journal,63,63,1,1,0.00174
-144,Mathematical Problems in Engineering,journal,62,54,3,3,0.00209
-145,Journal of Biomedical Informatics,journal,61,58,5,2,0.00191
-146,Engineering Construction & Architectural Management,journal,61,61,2,2,0.00236
-147,Journal of Physics Conference Series,conference,61,59,2,2,0.00194
-148,International Workshop on Semantic Evaluation (SemEval),conference,60,47,16,2,0.00186
-149,International Journal of Speech Technology,journal,60,43,3,3,0.00197
-150,Symmetry,journal,60,54,4,4,0.00222
-151,Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the International Joint Conference on Natural Language Processing (AACL-IJCNLP),conference,60,52,6,4,0.00216
-152,Computer Networks and ISDN Systems,journal,59,50,3,3,0.00198
-153,"International Conference on Computing, Communication and Security (ICCCS)",conference,58,50,3,3,0.00187
-154,BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP (BlackboxNLP),conference,57,44,3,3,0.00187
-155,"now publishers, Inc. eBooks",ebook platform,57,50,3,3,0.00187
-156,International World Wide Web Conference (WWW),conference,57,55,4,3,0.00213
-157,International Joint Conference on Neural Networks (IJCNN),conference,55,50,2,2,0.00175
-158,Nature Medicine,journal,54,50,2,2,0.00184
-159,Annual Review of Information Science and Technology,journal,53,53,1,1,0.00163
-160,BMJ,journal,53,53,1,1,0.00163
-161,Computers & Industrial Engineering,journal,53,53,1,1,0.00163
-162,Data Technologies and Applications,journal,53,53,3,1,0.00163
-163,El Profesional de la Informacion,journal,53,53,1,1,0.00163
-164,Sustainability,journal,53,53,1,1,0.00163
-165,"Global Knowledge, Memory and Communication",journal,53,53,1,1,0.00163
-166,International Journal of Applied Engineering Research,journal,53,53,1,1,0.00163
-167,The FASEB Journal,journal,53,53,1,1,0.00163
-168,Studies in fuzziness and soft computing,book series,53,53,1,1,0.00163
-169,Statistical Science,journal,53,53,1,1,0.00163
-170,SoftwareX,journal,53,53,1,1,0.00163
-171,Scientometrics,journal,53,53,6,1,0.00163
-172,Research at the University of Copenhagen (University of Copenhagen),repository,53,53,1,1,0.00163
-173,Repository KITopen (Karlsruhe Institute of Technology),repository,53,53,1,1,0.00163
-174,Project Euclid (Cornell University),repository,53,53,1,1,0.00163
-175,Political Analysis,journal,53,53,1,1,0.00163
-176,The MIT Press eBooks,ebook platform,53,53,1,1,0.00163
-177,Medicine,journal,53,53,1,1,0.00163
-178,Visualization,conference,53,53,1,1,0.00163
-179,MDM Policy & Practice,journal,53,53,1,1,0.00163
-180,Libri,journal,53,53,1,1,0.00163
-181,Journal of the Washington Academy of Sciences,journal,53,53,1,1,0.00163
-182,Journal of the Medical Library Association JMLA,journal,53,53,1,1,0.00163
-183,Journal of the American Society for Information Science and Technology,journal,53,53,3,1,0.00163
-184,Journal of Scientometric Research,journal,53,53,1,1,0.00163
-185,Journal of Multidisciplinary Healthcare,journal,53,53,1,1,0.00163
-186,Journal of Modelling in Management,journal,53,53,1,1,0.00163
-187,Journal of Management,journal,53,53,1,1,0.00163
-188,Journal of Informetrics,journal,53,53,6,1,0.00163
-189,Journal of Information Science,journal,53,53,1,1,0.00163
-190,Journal of Clinical Epidemiology,journal,53,53,1,1,0.00163
-191,Journal of Cleaner Production,journal,53,53,1,1,0.00163
-192,International Journal of Information Technology & Decision Making,journal,53,53,1,1,0.00163
-193,Technological and Economic Development of Economy,journal,53,53,1,1,0.00163
-194,International Journal of Conflict Management,journal,53,53,1,1,0.00163
-195,European Journal of Operational Research,journal,53,53,1,1,0.00163
-196,TELKOMNIKA (Telecommunication Computing Electronics and Control),journal,53,47,4,3,0.00193
-197,Global Media and China,journal,52,52,1,1,0.00158
-198,Political Science Research and Methods,journal,52,52,1,1,0.00158
-199,Journalism Studies,journal,52,52,1,1,0.00158
-200,Digital Communications and Networks,journal,52,52,1,1,0.00158
-201,Wiley eBooks,ebook platform,52,44,2,2,0.00173
-202,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",book series,52,33,3,3,0.00179
-203,UvA-DARE (University of Amsterdam),repository,52,44,2,2,0.00164
-204,Annual Meeting of the Association for Computational Linguistics: System Demonstrations (ACL Demo),conference,52,52,2,1,0.00158
-205,American Political Science Review,journal,52,52,1,1,0.00158
-206,Administrative Science Quarterly,journal,52,52,1,1,0.00158
-207,IEEE Transactions on Knowledge and Data Engineering,journal,52,49,2,2,0.00176
-208,MIS Quarterly,journal,52,52,1,1,0.00158
-209,PLoS Biology,journal,52,52,1,1,0.00158
-210,Princeton University Press eBooks,ebook platform,52,52,2,1,0.00158
-211,Foreign Affairs,journal,52,52,1,1,0.00158
-212,Proceedings of the ... International Florida Artificial Intelligence Research Society Conference,conference,52,52,2,1,0.00158
-213,International Conference on Web Information Systems and Technologies,conference,52,52,1,1,0.00158
-214,Proceedings of the National Academy of Sciences,journal,52,52,1,1,0.00158
-215,Research Explorer (The University of Manchester),repository,52,52,1,1,0.00158
-216,Social Service Review,journal,52,52,1,1,0.00158
-217,Symposium on Discrete Algorithms,conference,52,52,1,1,0.00158
-218,University of Minnesota Digital Conservancy (University of Minnesota),repository,52,52,1,1,0.00158
-219,International Conference on Vision Towards Emerging Trends in Communication and Networking (ViTECoN),conference,52,49,3,3,0.00187
-220,Foundations and Trends® in Information Retrieval,journal,52,43,3,3,0.00195
-221,"International Conference on Data Science, Technology and Applications (DATA)",conference,52,52,1,1,0.00158
-222,ACM International Conference on Systems Documentation (SIGDOC),conference,52,52,1,1,0.00158
-223,International Journal of Computer Applications,journal,51,48,2,2,0.00173
-224,Natural Language Processing Journal,journal,51,45,2,2,0.00168
-225,"International Conference on Reliability, Infocom Technologies and Optimization (Trends and Future Directions) (ICRITO)",conference,49,46,3,3,0.00209
-226,Applied and Computational Engineering,journal,49,45,2,2,0.00168
-227,Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition,conference,48,48,1,1,0.00148
-228,Wiley Interdisciplinary Reviews Data Mining and Knowledge Discovery,journal,48,48,1,1,0.00148
-229,Springer proceedings in mathematics & statistics,book series,48,48,1,1,0.00148
-230,PubMed Central,repository,48,48,1,1,0.00148
-231,International Conference on Information and Communication Technology Convergence (ICTC),conference,48,48,1,1,0.00148
-232,ACM Transactions on Computing for Healthcare,journal,48,48,1,1,0.00148
-233,Knowledge Discovery and Data Mining,conference,48,48,1,1,0.00148
-234,International Journal of Pattern Recognition and Artificial Intelligence,journal,48,48,1,1,0.00148
-235,International Journal of Intelligent Networks,journal,48,48,1,1,0.00148
-236,Artificial Intelligence,journal,48,45,2,2,0.00168
-237,Information Systems,journal,48,48,1,1,0.00148
-238,IEEE Transactions on Systems Man and Cybernetics Part B (Cybernetics),journal,48,48,1,1,0.00148
-239,Healthcare Analytics,journal,48,48,1,1,0.00148
-240,Methods,journal,48,48,1,1,0.00148
-241,CRC Press eBooks,ebook platform,48,48,1,1,0.00148
-242,Artificial Intelligence in Medicine,journal,48,48,1,1,0.00148
-243,AI Open,journal,48,48,1,1,0.00148
-244,"International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA)",conference,47,41,3,3,0.0017
-245,The Journal of Supercomputing,journal,46,39,3,3,0.00156
-246,National Science Review,journal,45,43,2,2,0.00165
-247,Winter Summit on Smart Computing and Networks (WiSSCoN),conference,44,41,2,2,0.00157
-248,ACM Transactions on Information Systems,journal,42,34,2,2,0.00139
-249,Alphanumeric Journal,journal,41,25,2,2,0.00142
-250,Az Eszterházy Károly Tanárképző Főiskola tudományos közleményei. Tanulmányok a matematikai tudományok köréből/Az Eszterházy Károly Főiskola tudományos közleményei. Tanulmányok a matematikai tudományok köréből/Annales mathematicae et informaticae,journal,41,25,2,2,0.00142
-251,International Journal of Advanced Research in Science Communication and Technology,journal,41,25,2,2,0.00142
-252,International Journal of Emerging Technologies in Learning (iJET),journal,41,25,2,2,0.00142
-253,"International Conference on Advances in Computation, Communication and Information Technology (ICAICCIT)",conference,41,25,2,2,0.00142
-254,INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT,journal,41,25,2,2,0.00142
-255,International Journal of Intelligent Systems and Applications in Engineering,journal,41,25,2,2,0.00142
-256,International Journal of Medical Informatics,journal,40,39,2,2,0.00145
-257,Procedia Computer Science,conference,40,39,2,2,0.00156
-258,"IEEE International Conference on Recent Trends in Electronics, Information & Communication Technology",conference,40,38,2,2,0.00145
-259,IEEE International Conference for Convergence in Technology (I2CT),conference,39,37,3,3,0.00177
-260,Soft Computing,journal,39,34,3,2,0.00139
-261,ACM Symposium on Applied Computing,conference,39,36,2,2,0.00144
-262,IEEE Transactions on Circuits and Systems for Video Technology,journal,38,38,1,1,0.00129
-263,Conference proceedings - Canadian Conference on Electrical and Computer Engineering,conference,38,38,1,1,0.00129
-264,Future Business Journal,journal,38,38,1,1,0.00129
-265,"Ground/Air Multisensor Interoperability, Integration, and Networking for Persistent ISR",conference,38,38,1,1,0.00129
-266,Asian Conference on Innovation in Technology (ASIANCON),conference,38,38,1,1,0.00129
-267,ACM/IEEE International Conference on Model Driven Engineering Languages and Systems (MODELS),conference,38,38,1,1,0.00129
-268,International Conference on Computer and Communication Systems (ICCCS),conference,38,38,1,1,0.00129
-269,International Conference on Data Science and Communication (IconDSC),conference,38,38,1,1,0.00129
-270,Workshop on Insights from Negative Results in NLP (Insights),conference,38,38,1,1,0.00129
-271,International Conference on Advanced Computer Information Technologies (ACIT),conference,38,38,1,1,0.00129
-272,Künstliche Intell.,journal,38,38,1,1,0.00129
-273,International Conference on Sustainable Technologies for Industry 5.0 (STI),conference,38,38,1,1,0.00129
-274,International Conference on Advances in Science and Technology (ICAST),conference,38,38,1,1,0.00129
-275,"International Conference on Power, Instrumentation, Control and Computing (PICC)",conference,38,38,1,1,0.00129
-276,International Conference on Computer Engineering & Systems (ICCES),conference,38,38,1,1,0.00129
-277,International Conference on Knowledge-Based Engineering and Innovation,conference,38,38,1,1,0.00129
-278,"IEEE International Conference on Software Quality, Reliability and Security (QRS)",conference,38,38,1,1,0.00129
-279,City Research Online (City University London),repository,38,38,1,1,0.00129
-280,International Conference on Innovative Engineering Sciences and Technological Research (ICIESTR),conference,38,38,1,1,0.00129
-281,"International Conference on Innovative Research in Applied Science, Engineering and Technology (IRASET)",conference,38,38,1,1,0.00129
-282,International Conference on Intelligent Data Communication Technologies and Internet of Things (IDCIoT),conference,38,38,1,1,0.00129
-283,"IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)",conference,38,38,1,1,0.00129
-284,International Journal of Data Science and Analytics,journal,38,38,1,1,0.00129
-285,Conference on Machine Translation (WMT),conference,38,38,2,1,0.00129
-286,Computer Science and Information Systems,journal,38,38,1,1,0.00129
-287,AI,journal,38,38,1,1,0.00129
-288,Journal of the Chinese Medical Association,journal,38,38,1,1,0.00129
-289,ACM Transactions on Intelligent Systems and Technology,journal,38,38,1,1,0.00129
-290,Patterns,journal,38,38,1,1,0.00129
-291,medRxiv,repository,38,38,1,1,0.00129
-292,International Journal of Advanced Trends in Computer Science and Engineering,journal,38,37,2,2,0.00139
-293,International Conference on Computer Research and Development,conference,38,38,1,1,0.00129
-294,Edinburgh Research Explorer (University of Edinburgh),repository,36,36,1,1,0.00121
-295,Workshop on Innovative Use of NLP for Building Educational Applications,conference,36,36,1,1,0.00121
-296,"International Conference on Big Data, IoT and Data Science (BID)",conference,36,33,3,3,0.0015
-297,Workshop on Deep Learning Approaches for Low-Resource NLP (DeepLo),conference,36,36,1,1,0.00121
-298,University of North Texas Digital Library (University of North Texas),repository,36,36,1,1,0.00121
-299,National University of Singapore,repository,36,36,2,1,0.00121
-300,Computers and the Humanities,journal,36,36,1,1,0.00121
-301,International Conference on Inventive Computation Technologies (ICICT),conference,36,33,2,2,0.00146
-302,Computación y Sistemas,journal,36,36,1,1,0.00121
-303,Joint Conference on Lexical and Computational Semantics,conference,36,36,3,1,0.00121
-304,Annual Meeting of the Association for Computational Linguistics: Student Research Workshop (ACL SRW),conference,36,36,1,1,0.00121
-305,CoNLL Shared Task: Multilingual Parsing from Raw Text to Universal Dependencies,conference,36,36,1,1,0.00121
-306,MADOC (University of Mannheim),repository,36,36,1,1,0.00121
-307,Infoscience (Ecole Polytechnique Fédérale de Lausanne),repository,36,36,1,1,0.00121
-308,Zenodo (CERN European Organization for Nuclear Research),repository,35,32,2,2,0.00135
-309,International Conference on Computing Methodologies and Communication (ICCMC),conference,35,31,2,2,0.00125
-310,Expert Systems,journal,35,35,2,2,0.00175
-311,IEEE International Conference on Tools with Artificial Intelligence (ICTAI),conference,35,32,2,2,0.00141
-312,International Journal for Research in Applied Science and Engineering Technology,journal,34,33,2,2,0.00145
-313,International Journal of Machine Learning and Cybernetics,journal,33,33,2,2,0.00142
-314,International Conference on Computational Linguistics and Annual Meeting of the Association for Computational Linguistics (COLING/ACL),conference,32,32,1,1,0.00113
-315,Research portal (Tilburg University),repository,32,32,1,1,0.00113
-316,American Documentation,journal,32,32,1,1,0.00113
-317,Theory and applications of categories,journal,32,32,1,1,0.00113
-318,Revue française de linguistique appliquée,journal,32,32,1,1,0.00113
-319,Europhysics Letters (EPL),journal,32,32,1,1,0.00113
-320,Journal of Classification,journal,32,32,1,1,0.00113
-321,Asian Conference on Machine Learning,conference,32,32,1,1,0.00113
-322,Numerische Mathematik,journal,32,32,1,1,0.00113
-323,Journal of Statistical Mechanics Theory and Experiment,journal,32,32,1,1,0.00113
-324,Journal of Cybernetics,journal,32,32,1,1,0.00113
-325,Physica A Statistical Mechanics and its Applications,journal,32,32,3,1,0.00113
-326,Studies in medical and health sciences.,journal,29,29,1,1,0.0011
-327,Bioinformatics,journal,29,29,1,1,0.0011
-328,International Journal of Computational Intelligence Systems,journal,29,29,1,1,0.0011
-329,IEEE International Conference on Data Science and Advanced Analytics (DSAA),conference,29,29,1,1,0.0011
-330,Image and Vision Computing,journal,29,29,1,1,0.0011
-331,Applied Artificial Intelligence,journal,29,29,1,1,0.0011
-332,"Adaptation, learning, and optimization",book series,29,29,1,1,0.0011
-333,International Conference on Computer and Knowledge Engineering,conference,29,29,1,1,0.0011
-334,"International Conference on Computer, Internet of Things and Smart City (CIoTSC)",conference,29,29,1,1,0.0011
-335,International Journal of Distributed Systems and Technologies,journal,29,29,1,1,0.0011
-336,Revue d intelligence artificielle,journal,29,28,2,2,0.0012
-337,Neural Networks,journal,29,29,2,1,0.0011
-338,Pattern Recognition Letters,journal,29,29,1,1,0.0011
-339,International Conference on Intelligent Computing and Control Systems (ICICCS),conference,29,27,2,2,0.00135
-340,ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion),conference,29,28,4,2,0.00118
-341,PubMed,repository,29,29,1,1,0.0011
-342,Statistics and Computing,journal,29,29,1,1,0.0011
-343,Computers & Security,journal,29,29,1,1,0.0011
-344,International Conference on Natural Language Generation,conference,27,24,2,2,0.00104
-345,Algorithms for intelligent systems,book series,27,27,2,1,0.00103
-346,Journal of Computing & Biomedical Informatics,journal,27,27,1,1,0.00103
-347,Kluwer texts in the mathematical sciences,book series,27,27,1,1,0.00103
-348,Applied Soft Computing,journal,27,27,1,1,0.00103
-349,INTERNATIONAL JOURNAL OF NEXT-GENERATION COMPUTING,journal,27,27,1,1,0.00103
-350,International Conference on Natural Language Processing and Information Retrieval (NLPIR),conference,27,27,1,1,0.00103
-351,Lecture notes in networks and systems,book series,26,25,2,2,0.00134
-352,Big Data and Cognitive Computing,journal,25,24,4,2,0.00123
-353,Open Archive Toulouse Archive Ouverte (University of Toulouse),repository,24,24,1,1,0.0009
-354,Annual Meeting of the Special Interest Group on Discourse and Dialogue,conference,24,24,1,1,0.0009
-355,Workshop on Argument Mining (ArgMining),conference,24,24,4,1,0.0009
-356,PolyPublie (École Polytechnique de Montréal),repository,24,24,1,1,0.0009
-357,Archivio istituzionale della ricerca (Alma Mater Studiorum Università di Bologna),repository,24,24,1,1,0.0009
-358,International Journal of Computer Vision,journal,24,24,1,1,0.0009
-359,International journal of intelligent engineering and systems,journal,23,23,1,1,0.0009
-360,Cognitive science and technology,book series,23,23,1,1,0.0009
-361,"IEEE International Conference on High Performance Computing, Data, and Analytics",conference,23,23,1,1,0.0009
-362,International Conference on Signal Processing Systems (ICSPS),conference,23,23,1,1,0.0009
-363,International Journal of Knowledge Engineering and Data Mining,journal,23,23,1,1,0.0009
-364,ACM Computing Surveys,journal,23,21,2,2,0.00108
-365,SLU Journal of Science and Technology,journal,23,23,1,1,0.0009
-366,ACM Symposium on Document Engineering (DocEng),conference,23,23,4,1,0.0009
-367,Natural Language Engineering,journal,23,23,1,1,0.0009
-368,Journal of the ACM,journal,23,23,1,1,0.0009
-369,Frontiers of Computer Science,journal,23,23,1,1,0.0009
-370,Brazilian Conference on Intelligent Systems,conference,23,23,1,1,0.0009
-371,Annals of the New York Academy of Sciences,journal,23,23,1,1,0.0009
-372,Journal of Wireless Sensor Networks and IoT,journal,22,22,1,1,0.00106
-373,"International Conference on Circuit, Power and Computing Technologies",conference,22,22,1,1,0.00106
-374,International Journal of Aquatic Research and Environmental Studies,journal,22,22,1,1,0.00106
-375,Journal of Internet Services and Information Security,journal,22,22,1,1,0.00106
-376,Journal of Management Analytics,journal,22,22,1,1,0.00084
-377,SCCTS Journal of Embedded Systems Design and Applications,journal,22,22,1,1,0.00106
-378,Knowledge and Information Systems,journal,22,22,1,1,0.00106
-379,Natural and Engineering Sciences,journal,22,22,1,1,0.00106
-380,International Academic Journal of Humanities,journal,22,22,1,1,0.00106
-381,SCCTS Transactions on Reconfigurable Computing,journal,22,22,1,1,0.00106
-382,Computation,journal,22,22,1,1,0.00088
-383,International Academic Journal of Innovative Research,journal,22,22,1,1,0.00106
-384,Journal of Wireless Mobile Networks Ubiquitous Computing and Dependable Applications,journal,22,22,1,1,0.00106
-385,International Academic Journal of Economics,journal,22,22,1,1,0.00106
-386,Global Perspectives in Management,journal,22,22,1,1,0.00106
-387,IEEE Transactions on Pattern Analysis and Machine Intelligence,journal,22,20,2,2,0.00097
-388,Association Journal of Interdisciplinary Technics in Engineering Mechanics,journal,22,22,1,1,0.00106
-389,ACM International Conference on Web Search and Data Mining (WSDM),conference,22,22,1,1,0.00094
-390,Advanced Engineering Informatics,journal,22,22,1,1,0.00094
-391,Asia Pacific Conference on Innovation in Technology (APCIT),conference,22,22,1,1,0.00094
-392,Computers and Education Artificial Intelligence,journal,22,22,1,1,0.00094
-393,Conference of the North American Chapter of the Association for Computational Linguistics: Student Research Workshop (NAACL SRW),conference,22,22,1,1,0.00094
-394,Engineering and Technology Horizons,journal,22,22,1,1,0.00094
-395,Ingénierie des systèmes d information,journal,22,22,1,1,0.00094
-396,JITK (Jurnal Ilmu Pengetahuan dan Teknologi Komputer),journal,22,22,1,1,0.00094
-397,Research Square,repository,22,22,1,1,0.00094
-398,Clinical Journal for Medicine Health and Pharmacy,journal,22,22,1,1,0.00106
-399,ACM/IEEE Joint Conference on Digital Libraries,conference,22,22,1,1,0.00084
-400,International Journal of Research in Engineering Science and Management,journal,22,22,1,1,0.00088
-401,International Journal on Digital Libraries,journal,22,22,1,1,0.00084
-402,Cognitive Computation,journal,22,22,1,1,0.00084
-403,ABC-CLIO eBooks,ebook platform,22,22,1,1,0.00084
-404,Mehran University Research Journal of Engineering and Technology,journal,22,22,1,1,0.00088
-405,Defense Technical Information Center (DTIC),repository,20,20,1,1,0.00088
-406,GAZI UNIVERSITY JOURNAL OF SCIENCE,journal,20,20,3,1,0.00088
-407,Heliyon,journal,20,20,1,1,0.00088
-408,Natural language processing,book series,20,20,1,1,0.00085
-409,International Conference on Optimization and Applications (ICOA),conference,20,20,1,1,0.00088
-410,ACM Transactions on Knowledge Discovery from Data,journal,20,20,1,1,0.0008
-411,International Conference on Web Research (ICWR),conference,20,20,1,1,0.00088
-412,Karbala International Journal of Modern Science,journal,20,20,1,1,0.00088
-413,Business Communication Quarterly,journal,20,20,1,1,0.00085
-414,Columbia Academic Commons (Columbia University),repository,20,20,1,1,0.00085
-415,Discourse & Communication,journal,20,20,1,1,0.00085
-416,Hispana,repository,20,20,1,1,0.00085
-417,Sociological Methodology,journal,20,20,1,1,0.00085
-418,Science China Technological Sciences,journal,20,20,1,1,0.00085
-419,Applied Computing and Informatics,journal,20,20,1,1,0.00088
-420,The Journal of Open Source Software,journal,20,20,1,1,0.00088
-421,World Congress on Nature and Biologically Inspired Computing (NaBIC),conference,20,20,1,1,0.00088
-422,Advances in data mining and database management book series,book series,20,20,1,1,0.00085
-423,IEEE International Conference on Technology for Education (T4E),conference,20,20,1,1,0.0008
-424,International Workshop on Database and Expert Systems Applications (DEXA),conference,20,20,1,1,0.0008
-425,Sage eBooks,ebook platform,20,20,1,1,0.0008
-426,Workshop on Human Factors in Hypertext (HUMAN),conference,20,20,1,1,0.0008
-427,AIMS Mathematics,journal,20,20,1,1,0.00088
-428,The Prague Bulletin of Mathematical Linguistics,journal,19,19,1,1,0.0008
-429,International Conference on Information and Communication Technology for Sustainable Development (ICICT4SD),conference,19,19,1,1,0.0008
-430,International Conference on Artificial Intelligence and Computer Engineering (ICAICE),conference,19,19,1,1,0.0008
-431,"IEEE Advanced Information Technology, Electronic and Automation Control Conference (IAEAC)",conference,19,19,1,1,0.0008
-432,International Journal on Advances in ICT for Emerging Regions (ICTer),journal,19,19,1,1,0.00078
-433,"International Conference on Advances in Electrical, Computing, Communication and Sustainable Technologies (ICAECT)",conference,17,17,1,1,0.00079
-434,International Conference on Communication Information and Computing Technology (ICCICT),conference,17,17,1,1,0.00079
-435,npj Digital Medicine,journal,17,17,1,1,0.00071
-436,NAACL-ANLP Workshop on Automatic Summarization,conference,17,17,1,1,0.00071
-437,International Conference on Intelligent Systems and Knowledge Engineering (ISKE),conference,17,17,1,1,0.0009
-438,"International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC)",conference,17,17,1,1,0.0009
-439,International Conference on Artificial Intelligence in Information and Communication (ICAIIC),conference,17,17,1,1,0.0009
-440,International Conference on Artificial Intelligence and Smart Energy (ICAIS),conference,17,17,1,1,0.0009
-441,Asia-Pacific Conference on Communications Technology and Computer Science (ACCTCS),conference,17,17,1,1,0.00079
-442,"IEEE Uttar Pradesh Section International Conference on Electrical, Electronics and Computer Engineering (UPCON)",conference,17,17,1,1,0.0009
-443,"International Conference on Advances in Computing, Communication Control and Networking (ICAC3N)",conference,17,17,1,1,0.00079
-444,IEEE Region 10 Symposium (TENSYMP),conference,17,17,1,1,0.0009
-445,IEEE International Conference on Industrial and Information Systems (ICIIS),conference,17,17,1,1,0.0009
-446,IEEE International Conference on Data Science in Cyberspace,conference,17,17,1,1,0.0009
-447,International Symposium on Symbolic and Numeric Algorithms for Scientific Computing (SYNASC),conference,17,17,1,1,0.00079
-448,"International Conference on Smart Generation Computing, Communication and Networking (SMART GENCON)",conference,17,17,1,1,0.00079
-449,International Conference on Cybernetics and Intelligent System (ICORIS),conference,17,17,1,1,0.00079
-450,BMC Bioinformatics,journal,16,16,1,1,0.00079
-451,BMC Medical Informatics and Decision Making,journal,16,16,1,1,0.00079
-452,IEEE/CVF International Conference on Computer Vision (ICCV),conference,16,16,1,1,0.00067
-453,Indian International Conference on Artificial Intelligence,conference,16,16,1,1,0.00079
-454,BioNLP Workshop and Shared Task (BioNLP),conference,16,16,1,1,0.00079
-455,Clinical Natural Language Processing Workshop (ClinicalNLP),conference,16,16,1,1,0.00079
-456,International Journal of Health Sciences,journal,16,16,1,1,0.00079
-457,Journal of the American Medical Informatics Association,journal,16,16,1,1,0.00079
-458,Clinical ophthalmology,journal,16,16,1,1,0.00067
-459,IEEE International Conference on Program Comprehension (ICPC),conference,16,16,1,1,0.00079
-460,International Conference on Intelligent Technologies (CONIT),conference,16,16,1,1,0.00079
-461,International Conference on Technical Advancements in Computers and Communications (ICTACC),conference,16,16,1,1,0.00079
-462,International Journal of experimental research and review,journal,16,16,2,1,0.00079
-463,International Women in Data Science Conference at Prince Sultan University (WiDS PSU),conference,16,16,1,1,0.00079
-464,Philosophical Transactions of the Royal Society of London Series A Mathematical and Physical Sciences,journal,16,16,1,1,0.0007
-465,Journal of Global Optimization,journal,16,16,1,1,0.0007
-466,International Conference on Computer and Information Technology (ICCIT),conference,16,16,1,1,0.0007
-467,"International Computer Conference, Computer Society of Iran (CSICC)",conference,16,16,1,1,0.0007
-468,International Conference on Advances in Intelligent Computing and Applications (AICAPS),conference,16,16,1,1,0.00079
-469,SIAM Review,journal,14,14,1,1,0.00069
-470,Transactions of the Japanese Society for Artificial Intelligence,journal,14,14,1,1,0.00069
-471,"INTERNATIONAL CONFERENCE ON COMPUTING, ELECTRICAL AND ELECTRONIC ENGINEERING",conference,14,14,1,1,0.00075
-472,IEEE International Conference on Computer and Information Technology (CIT),conference,14,14,1,1,0.00075
-473,IEEE International Conference on Acoustics Speech and Signal Processing,conference,14,14,1,1,0.00075
-474,Gothic.net,journal,14,14,1,1,0.00075
-475,Chinese Control and Decision Conference (CCDC),conference,14,14,1,1,0.00075
-476,Data Archiving and Networked Services (DANS),repository,14,14,1,1,0.00069
-477,International Journal of Advances in Intelligent Informatics,journal,14,14,1,1,0.00075
-478,IEEE Transactions on Signal Processing,journal,14,14,1,1,0.00069
-479,Message Understanding Conference (MUC),conference,14,14,1,1,0.00069
-480,Intelligent Information Management,journal,14,14,1,1,0.00075
-481,Journal of Computational Science,journal,13,13,1,1,0.00064
-482,International Journal of Cognitive Computing in Engineering,journal,13,13,1,1,0.00068
-483,Advances in parallel computing,book series,13,13,1,1,0.00066
-484,Jurnal Teknik Informatika dan Sistem Informasi,journal,13,13,1,1,0.00066
-485,Hepatology Communications,journal,13,13,1,1,0.00068
-486,ECTI Transactions on Computer and Information Technology (ECTI-CIT),journal,13,13,1,1,0.00088
-487,International Conference on Information Technology Research (ICITR),conference,13,13,1,1,0.00088
-488,International Conference on Machine Learning and Computing (ICMLC),conference,13,13,1,1,0.00088
-489,Journal of Computational and Applied Mathematics,journal,13,13,1,1,0.00088
-490,Journal of The Institution of Engineers (India) Series B,journal,13,13,1,1,0.00088
-491,Journal of the Royal Statistical Society Series C (Applied Statistics),journal,13,13,1,1,0.00088
-492,Machine Learning,journal,13,13,1,1,0.00088
-493,Psychological Review,journal,13,13,1,1,0.00088
-494,International Conference on Artificial Intelligence and Law,conference,13,13,1,1,0.00088
-495,International Conference on Mining Software Repositories (MSR),conference,13,13,1,1,0.00064
-496,Asia Conference on Information Engineering (ACIE),conference,13,13,1,1,0.00066
-497,International Journal of Computing and Artificial Intelligence,journal,13,13,1,1,0.00068
-498,SSRN Electronic Journal,repository,13,13,2,1,0.00068
-499,Data Science and Engineering,journal,13,13,1,1,0.00068
-500,International Journal of Innovative Research in Computer and Communication Engineering,journal,12,12,1,1,0.00075
-501,Machine Intelligence Research,journal,12,12,1,1,0.00058
-502,Nature,journal,12,12,1,1,0.00058
-503,International Conference on Advance Computing and Innovative Technologies in Engineering (ICACITE),conference,12,12,1,1,0.00056
-504,Journal of Scientific & Industrial Research,journal,12,12,1,1,0.00061
-505,Journal of Intelligent Systems,journal,12,12,1,1,0.00061
-506,ACM SIGIR Forum,journal,12,12,1,1,0.00061
-507,HighTech and Innovation Journal,journal,12,12,1,1,0.00075
-508,IEEE International Conference on Intelligent Systems,conference,12,12,1,1,0.00075
-509,Bulletin of Electrical Engineering and Informatics,journal,12,12,1,1,0.00075
-510,Journal of Mobile Multimedia,journal,12,12,1,1,0.00075
-511,IAPR International Conference on Document Analysis and Recognition (ICDAR),conference,12,12,1,1,0.00069
-512,Proceedings - International Conference on Image Processing,conference,12,12,1,1,0.00069
-513,IEEE Transactions on Multimedia,journal,12,12,1,1,0.00069
-514,"International Conference on Computing, Communication and Networking Technologies (ICCCNT)",conference,12,12,1,1,0.00069
-515,IEEE Transactions on Neural Networks and Learning Systems,journal,12,12,1,1,0.00069
-516,Sensors,journal,12,12,1,1,0.00075
-517,IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU),conference,11,11,1,1,0.00062
-518,IJARCCE,journal,11,11,1,1,0.00063
-519,Artificial Intelligence and Law,journal,11,11,1,1,0.00063
-520,International Workshop on Big Data and Information Security (IWBIS),conference,11,11,1,1,0.00062
-521,International Conference on Asian Language Processing,conference,11,11,1,1,0.00062
-522,Hawaii International Conference on System Sciences (HICSS),conference,11,11,1,1,0.0006
-523,Tropical Medicine & International Health,journal,11,11,1,1,0.0006
-524,Interspeech (USB),conference,11,11,1,1,0.0006
-525,Computer Methods and Programs in Biomedicine,journal,11,11,1,1,0.00054
-526,Natural Legal Language Processing Workshop (NLLP),conference,11,11,1,1,0.00063
-527,International Journal of Academic and Industrial Research Innovations(IJAIRI),journal,11,11,1,1,0.00063
-528,"International Conference on Information Technology, Computer, and Electrical Engineering",conference,11,11,1,1,0.00062
-529,International Journal of Engineering Trends and Technology,journal,11,11,1,1,0.00061
-530,International Journal of Informatics and Communication Technology (IJ-ICT),journal,11,11,1,1,0.00061
-531,International Conference on Intelligent Cybernetics Technology & Applications (ICICyTA),conference,11,11,1,1,0.00061
-532,International Conference on Emerging Systems and Intelligent Computing (ESIC),conference,10,10,1,1,0.00054
-533,"International Conference on Medical Imaging, Electronic Imaging, Information Technologies, and Sensors (MIEITS)",conference,10,10,1,1,0.0006
-534,International Conference on Computer Science & Education (ICCSE),conference,10,10,1,1,0.00057
-535,International Journal of Livestock Research,journal,10,10,1,1,0.00057
-536,Physical Review Letters,journal,10,10,2,1,0.00057
-537,Software Practice and Experience,journal,10,10,1,1,0.00054
-538,International Conference on Contemporary Computing,conference,10,10,1,1,0.0006
-539,International journal of electrical and computer engineering systems,journal,10,10,1,1,0.0006
-540,Materials Today Proceedings,journal,10,10,1,1,0.0006
-541,Transactions on machine learning research,journal,9,9,2,1,0.00057
-542,Lecture notes in business information processing,book series,9,9,1,1,0.00068
-543,Jurnal Ilmu Teknik dan Komputer,journal,9,9,1,1,0.00068
-544,Communication Methods and Measures,journal,9,9,1,1,0.00068
-545,IT JOURNAL RESEARCH AND DEVELOPMENT,journal,9,9,1,1,0.00068
-546,Journal of Computer and Communications,journal,9,9,1,1,0.00068
-547,International Joint Conference on Natural Language Processing,conference,9,9,1,1,0.00057
-548,International Journal of Performability Engineering,journal,9,9,1,1,0.00068
-549,Bioscience Biotechnology Research Communications,journal,9,9,1,1,0.00068
-550,International Journal of Innovative Technology and Exploring Engineering,journal,9,9,1,1,0.00051
-551,ACM SIGMOD International Conference on Management of Data (SIGMOD),conference,9,9,1,1,0.00051
-552,Transactions of Information Processing Society of Japan,journal,9,9,1,1,0.00057
-553,Indian Journal of Computer Science and Engineering,journal,9,9,1,1,0.00068
-554,ACM/IMS Transactions on Data Science,journal,9,9,1,1,0.00068
-555,International Conference on Information and Communications Technology (ICOIACT),conference,9,9,1,1,0.00068
-556,International Conference on Business and Industrial Research (ICBIR),conference,9,9,1,1,0.00057
-557,Revista Gestão Inovação e Tecnologias,journal,9,9,1,1,0.00068
-558,University of California Press eBooks,ebook platform,8,8,1,1,0.00051
-559,International Conference on Information and Communication Technology for Competitive Strategies (ICTCS),conference,8,8,1,1,0.00057
-560,International Conference for Emerging Technology (INCET),conference,8,8,1,1,0.00057
-561,IEEE/ACS International Conference on Computer Systems and Applications (AICCSA),conference,8,8,1,1,0.00057
-562,"IEEE International Conference on Advanced Communications, Control and Computing Technologies",conference,8,8,1,1,0.00057
-563,International Conference on Integrated Circuits and Communication Systems (ICICACS),conference,8,8,1,1,0.00093
-564,Journal of Legal Affairs and Dispute Resolution in Engineering and Construction,journal,8,8,1,1,0.00093
-565,University of Twente Research Information,repository,8,8,1,1,0.00093
-566,RADIOELECTRONIC AND COMPUTER SYSTEMS,journal,8,8,1,1,0.00093
-567,Automation in Construction,journal,8,8,1,1,0.00093
-568,Computers in Industry,journal,8,8,1,1,0.00093
-569,"International Conference on Circuit, Systems and Communication (ICCSC)",conference,8,8,1,1,0.00093
-570,Proceedings of the VLDB Endowment,conference,8,8,1,1,0.00051
-571,Chinese Journal of Electronics,journal,7,7,1,1,0.00058
-572,Social Network Analysis and Mining,journal,7,7,1,1,0.00048
-573,International Conference on Engineering Innovations and Technologies (ICoEIT),conference,7,7,1,1,0.00048
-574,Computers & Electrical Engineering,journal,7,7,1,1,0.00058
-575,International Journal of Fuzzy Systems,journal,7,7,1,1,0.00058
-576,Journal of Intelligent Information Systems,journal,7,7,1,1,0.00058
-577,"International Conference on Computer, Communications and Electronics (Comptelix)",conference,2,2,1,1,0.00032
+1,arXiv,repository,594,390,68,24,0.01717
+2,Conference on Empirical Methods in Natural Language Processing (EMNLP),conference,503,344,25,17,0.01364
+3,International Journal of Geographical Information Science,journal,471,331,33,14,0.0125
+4,neural information processing systems,conference,438,279,30,17,0.01263
+5,IEEE Access,journal,372,268,17,15,0.01118
+6,Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT),conference,329,256,10,9,0.00852
+7,Lecture notes in computer science,book series,300,217,23,12,0.00896
+8,Remote Sensing,journal,273,201,20,9,0.00703
+9,ISPRS International Journal of Geo-Information,journal,272,205,22,10,0.00768
+10,PLoS ONE,journal,243,210,9,7,0.00667
+11,Springer eBooks,ebook platform,243,187,16,10,0.00738
+12,Transactions in GIS,journal,238,181,13,7,0.00641
+13,IEEE International Geoscience and Remote Sensing Symposium (IGARSS),conference,233,181,11,9,0.00612
+14,International Journal of Applied Earth Observation and Geoinformation,journal,219,158,10,9,0.00606
+15,Transactions of the Association for Computational Linguistics,journal,216,165,7,6,0.00585
+16,Applied Sciences,journal,207,183,6,4,0.0051
+17,Scientometrics,journal,196,176,5,4,0.00489
+18,"The international archives of the photogrammetry, remote sensing and spatial information sciences/International archives of the photogrammetry, remote sensing and spatial information sciences",journal,195,172,6,4,0.00486
+19,Journal of the Association for Information Science and Technology,journal,192,165,5,5,0.00508
+20,Nature,journal,190,168,4,4,0.00467
+21,ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD),conference,189,145,12,6,0.00527
+22,Automation in Construction,journal,165,146,7,3,0.00402
+23,Scientific Reports,journal,165,136,5,5,0.00449
+24,International Conference on Learning Representations,conference,163,125,15,7,0.00489
+25,Sustainability,journal,159,143,7,4,0.00401
+26,International Journal of Digital Earth,journal,157,129,8,6,0.0047
+27,IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing,journal,153,111,11,7,0.00429
+28,IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings,conference,151,98,25,7,0.00438
+29,ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL GIS),conference,148,115,9,6,0.0043
+30,Energy and Buildings,journal,145,135,4,3,0.00381
+31,International Conference on Machine Learning,conference,143,103,8,5,0.004
+32,Conference of the European Chapter of the Association for Computational Linguistics,conference,143,112,4,4,0.00397
+33,IEEE Transactions on Pattern Analysis and Machine Intelligence,journal,140,98,7,7,0.00406
+34,Artificial Intelligence Review,journal,140,122,5,5,0.00395
+35,Proceedings of the conference - Association for Computational Linguistics. Meeting,conference,138,115,7,7,0.00449
+36,International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR),conference,135,114,5,4,0.00394
+37,Wiley eBooks,ebook platform,133,125,3,3,0.00335
+38,Landscape and Urban Planning,journal,133,125,5,3,0.0033
+39,IEEE Geoscience and Remote Sensing Letters,journal,132,96,8,6,0.0038
+40,Smart Cities,journal,132,122,3,3,0.00334
+41,International World Wide Web Conference (WWW),conference,129,108,7,4,0.00374
+42,Knowledge and Information Systems,journal,126,118,2,2,0.00301
+43,Journal of the American Society for Information Science and Technology,journal,126,118,2,2,0.00301
+44,Soft Computing,journal,126,118,2,2,0.00301
+45,Sustainable Cities and Society,journal,125,119,2,2,0.00302
+46,Computers and Electronics in Agriculture,journal,125,119,7,2,0.00302
+47,Buildings,journal,124,116,3,2,0.003
+48,Engineering Construction & Architectural Management,journal,124,116,2,2,0.003
+49,ISPRS Journal of Photogrammetry and Remote Sensing,journal,123,94,5,5,0.00351
+50,Open Geosciences,journal,120,106,3,3,0.0033
+51,Remote Sensing of Environment,journal,120,101,4,4,0.00344
+52,Expert Systems with Applications,journal,120,107,6,5,0.00377
+53,The Journal of Open Source Software,journal,117,112,2,2,0.00283
+54,IEEE Transactions on Knowledge and Data Engineering,journal,114,90,6,6,0.00348
+55,Information,journal,113,101,3,3,0.00317
+56,GeoInformatica,journal,111,95,5,3,0.00316
+57,Engineering Applications of Artificial Intelligence,journal,110,105,3,3,0.0031
+58,Geo-spatial Information Science,journal,108,96,5,4,0.0033
+59,ACM International Conference on Information and Knowledge Management (CIKM),conference,108,92,4,3,0.00308
+60,Proceedings of the National Academy of Sciences,journal,106,103,3,2,0.00279
+61,Science,journal,106,103,2,2,0.00279
+62,IEEE Transactions on Geoscience and Remote Sensing,journal,105,66,35,5,0.00298
+63,Annual Meeting of the Association for Computational Linguistics: System Demonstrations (ACL Demo),conference,105,93,4,4,0.00333
+64,AGILE GIScience Series,journal,101,80,4,3,0.00289
+65,Journal of Spatial Information Science,journal,101,80,4,3,0.00289
+66,Computers Environment and Urban Systems,journal,98,78,10,4,0.0029
+67,ACM Computing Surveys,journal,96,91,3,3,0.00315
+68,Big Earth Data,journal,96,88,4,3,0.00289
+69,Bioinformatics,journal,95,86,5,3,0.00298
+70,Multimedia Tools and Applications,journal,94,85,5,3,0.00271
+71,International Journal of Computer Vision,journal,88,80,3,3,0.00249
+72,ACM SIGSPATIAL International Workshop on AI for Geographic Knowledge Discovery (GeoAI),conference,86,74,3,3,0.00253
+73,IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW),conference,86,60,5,4,0.00249
+74,eCAADe proceedings,conference,85,85,1,1,0.002
+75,Soil Science Society of America Journal,journal,85,85,1,1,0.002
+76,Systems,journal,85,85,1,1,0.002
+77,Signal Processing,journal,85,85,1,1,0.002
+78,Smart and Sustainable Built Environment,journal,85,85,1,1,0.002
+79,IFIP International Federation for Information Processing/IFIP,book series,85,85,1,1,0.002
+80,IOP Conference Series Earth and Environmental Science,conference,85,85,1,1,0.002
+81,Innovations in Systems and Software Engineering,journal,85,85,1,1,0.002
+82,International Conference on Developments in eSystems Engineering (DeSE),conference,85,85,1,1,0.002
+83,International Conference on Digital Information Management,conference,85,85,1,1,0.002
+84,International Journal of Steel Structures,journal,85,85,1,1,0.002
+85,Proceedings of the Royal Society A Mathematical Physical and Engineering Sciences,journal,85,85,1,1,0.002
+86,Renewable and Sustainable Energy Reviews,journal,85,85,1,1,0.002
+87,Izvestiya Atmospheric and Oceanic Physics,journal,85,85,1,1,0.002
+88,Joint Research Centre (European Commission),repository,85,85,1,1,0.002
+89,Journal of Agricultural Engineering,journal,85,85,3,1,0.002
+90,Journal of Ambient Intelligence and Humanized Computing,journal,85,85,1,1,0.002
+91,Journal of Ambient Intelligence and Smart Environments,journal,85,85,1,1,0.002
+92,Journal of Cleaner Production,journal,85,85,1,1,0.002
+93,WU Research,repository,85,85,1,1,0.002
+94,Journal of Rural Studies,journal,85,85,1,1,0.002
+95,Landscape Research,journal,85,85,1,1,0.002
+96,Lecture notes in civil engineering,book series,85,85,1,1,0.002
+97,Management of Environmental Quality An International Journal,journal,85,85,1,1,0.002
+98,Methods in Ecology and Evolution,journal,85,85,1,1,0.002
+99,Procedia Engineering,conference,85,85,1,1,0.002
+100,Routledge eBooks,ebook platform,85,85,1,1,0.002
+101,Facilities,journal,85,85,1,1,0.002
+102,Environmental Modelling & Software,journal,85,85,1,1,0.002
+103,Engineering for Rural Development,conference,85,85,1,1,0.002
+104,Frontiers in Sustainable Food Systems,journal,85,85,1,1,0.002
+105,Solid Earth,journal,85,85,1,1,0.002
+106,Frontiers of Architectural Research,journal,85,85,1,1,0.002
+107,GIScience & Remote Sensing,journal,85,85,1,1,0.002
+108,IEEE Computer Graphics and Applications,journal,85,85,1,1,0.002
+109,Journal of Economic Surveys,journal,85,85,1,1,0.002
+110,Journal of Industrial Ecology,journal,85,85,1,1,0.002
+111,IFAC-PapersOnLine,journal,85,85,1,1,0.002
+112,IEEE Transactions on Visualization and Computer Graphics,journal,85,75,3,3,0.00253
+113,International Journal of Sustainable Development and Planning,journal,85,85,1,1,0.002
+114,International Journal of Sustainable Society,journal,85,85,1,1,0.002
+115,ACM Transactions on Knowledge Discovery from Data,journal,85,85,1,1,0.002
+116,AgriEngineering,journal,85,85,2,1,0.002
+117,Agricultural Systems,journal,85,85,3,1,0.002
+118,Agricultural and Forest Meteorology,journal,85,85,1,1,0.002
+119,Agriculture Ecosystems & Environment,journal,85,85,1,1,0.002
+120,Agronomy,journal,85,85,1,1,0.002
+121,Applied Energy,journal,85,85,1,1,0.002
+122,Arab Gulf Journal of Scientific Research,journal,85,85,1,1,0.002
+123,BENTHAM SCIENCE PUBLISHERS eBooks,ebook platform,85,85,1,1,0.002
+124,BMJ,journal,85,85,1,1,0.002
+125,Biosystems Engineering,journal,85,85,2,1,0.002
+126,Computational Linguistics,journal,85,85,1,1,0.002
+127,Construction Innovation,journal,85,85,1,1,0.002
+128,Digital Heritage International Congress,conference,85,85,1,1,0.002
+129,Drones,journal,85,85,1,1,0.002
+130,E3S Web of Conferences,conference,85,85,1,1,0.002
+131,EAI/Springer Innovations in Communication and Computing,book series,85,85,1,1,0.002
+132,Energies,journal,85,85,1,1,0.002
+133,International Joint Conference on Artificial Intelligence,conference,83,71,3,3,0.00247
+134,Elsevier eBooks,ebook platform,83,74,3,3,0.00262
+135,GeoJournal,journal,82,76,3,3,0.00259
+136,Journal of Medical Internet Research,journal,82,74,4,2,0.00236
+137,IEEE Transactions on Audio Speech and Language Processing,journal,81,76,2,2,0.00228
+138,Procedia Computer Science,conference,80,76,2,2,0.00227
+139,Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP),conference,77,68,3,3,0.00236
+140,IEEE International Conference on Acoustics Speech and Signal Processing,conference,77,71,2,2,0.0023
+141,HAL,repository,77,63,3,3,0.00228
+142,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),conference,76,66,5,4,0.00269
+143,ACM Transactions on Information Systems,journal,74,68,2,2,0.0022
+144,Journal of the American Medical Informatics Association,journal,74,68,2,2,0.0022
+145,Journal of Biomedical Informatics,journal,72,66,2,2,0.00214
+146,BMC Bioinformatics,journal,72,66,3,2,0.00214
+147,Information Fusion,journal,72,68,3,3,0.0023
+148,ACM/IEEE Joint Conference on Digital Libraries,conference,71,66,2,2,0.00214
+149,IEEE/CVF International Conference on Computer Vision (ICCV),conference,71,50,12,4,0.00217
+150,Neurocomputing,journal,71,68,2,2,0.00208
+151,Mathematics,journal,71,67,3,3,0.00222
+152,Electronics,journal,71,70,2,2,0.00221
+153,Communications of the ACM,journal,70,67,2,2,0.00214
+154,DROPS (Schloss Dagstuhl – Leibniz Center for Informatics),repository,69,62,2,2,0.00206
+155,Biometrics,journal,69,64,3,3,0.00236
+156,Computers & Industrial Engineering,journal,69,69,2,2,0.00219
+157,Journal Of Big Data,journal,69,66,3,2,0.00215
+158,IEEE International Conference on Data Engineering Workshops (ICDEW),conference,69,68,2,2,0.00215
+159,Pattern Recognition,journal,69,56,3,3,0.00206
+160,Lecture notes in geoinformation and cartography,book series,68,63,2,2,0.00205
+161,Minerva Access (University of Melbourne),repository,68,63,2,2,0.00205
+162,IEEE International Conference on Big Data (BigData),conference,68,63,2,2,0.00214
+163,ACM International Conference on Web Search and Data Mining (WSDM),conference,67,64,3,2,0.00205
+164,Machine Learning,journal,66,63,2,2,0.00203
+165,Journal of Artificial Intelligence Research,journal,65,63,2,2,0.00214
+166,ACM International Conference on Multimedia (ACM MM),conference,62,51,5,2,0.00184
+167,Communications in computer and information science,book series,62,61,2,2,0.00205
+168,Proceedings of the AAAI Conference on Artificial Intelligence,conference,62,51,3,2,0.00184
+169,IEEE Transactions on Multimedia,journal,62,51,4,2,0.00184
+170,Proceedings of the IEEE,journal,62,51,2,2,0.00184
+171,ACM Transactions on Multimedia Computing Communications and Applications,journal,62,51,2,2,0.00184
+172,PubMed,repository,62,61,2,2,0.00205
+173,Information Processing & Management,journal,61,59,9,3,0.00219
+174,Wiley Interdisciplinary Reviews Data Mining and Knowledge Discovery,journal,60,56,3,2,0.00184
+175,Educational and Psychological Measurement,journal,58,55,2,2,0.0019
+176,Information Sciences,journal,58,54,2,2,0.00184
+177,Annals of GIS,journal,57,55,2,2,0.00175
+178,Decision Support Systems,journal,56,55,3,3,0.00224
+179,Nature Communications,journal,54,52,2,2,0.00169
+180,SAGE Publications Ltd eBooks,ebook platform,53,50,2,2,0.00189
+181,The Journal of Supercomputing,journal,52,50,2,2,0.00163
+182,SSRN Electronic Journal,repository,50,47,3,3,0.0018
+183,International Conference on Advance Computing and Innovative Technologies in Engineering (ICACITE),conference,49,25,4,4,0.00177
+184,International Conference on Smart Technologies for Sustainable Development Goals (ICSTSDG),conference,49,25,4,4,0.00177
+185,Education and Information Technologies,journal,49,25,4,4,0.00177
+186,"International Conference on Communication, Security and Artificial Intelligence (ICCSAI)",conference,49,25,4,4,0.00177
+187,ACM Conference on Recommender Systems (RecSys),conference,48,44,4,2,0.00163
+188,Knowledge Discovery and Data Mining,conference,47,45,2,2,0.0016
+189,Proceedings of the VLDB Endowment,conference,46,45,2,2,0.00155
+190,CEUR Workshop Proceedings,conference,44,41,2,2,0.00167
+191,Entropy,journal,44,39,2,2,0.00147
+192,Cities,journal,44,42,3,2,0.00149
+193,Foundations and Trends® in Information Retrieval,journal,43,42,2,2,0.00157
+194,Clinical Natural Language Processing Workshop (ClinicalNLP),conference,42,42,1,1,0.00134
+195,The Sustainable development goals report,book series,42,42,1,1,0.00134
+196,AI,journal,42,42,1,1,0.00134
+197,Frontiers of Computer Science,journal,42,42,1,1,0.00134
+198,Behavioral Ecology and Sociobiology,journal,42,42,1,1,0.00134
+199,Algorithms,journal,42,42,1,1,0.00134
+200,Health Information Management Journal,journal,42,42,1,1,0.00134
+201,Medicina,journal,42,42,1,1,0.00134
+202,Radiology Artificial Intelligence,journal,42,42,1,1,0.00134
+203,PLOS Digital Health,journal,42,42,1,1,0.00134
+204,NEJM AI,journal,42,42,2,1,0.00134
+205,Radiology,journal,42,42,1,1,0.00134
+206,Integrative Medicine Research,journal,42,42,1,1,0.00134
+207,Informatics and Health,journal,42,42,1,1,0.00134
+208,JMIR AI,journal,42,42,1,1,0.00134
+209,International Conference on Computing and Artificial Intelligence (ICCAI),conference,42,42,1,1,0.00134
+210,Machine Learning and Knowledge Extraction,journal,42,42,1,1,0.00134
+211,Journal of Cranio-Maxillofacial Surgery,journal,42,42,1,1,0.00134
+212,Meta-Radiology,journal,42,42,1,1,0.00134
+213,AI Magazine,journal,41,39,2,2,0.0015
+214,Sociological Methods & Research,journal,41,41,1,1,0.00126
+215,Renewable Energy,journal,41,41,1,1,0.00126
+216,Wireless Personal Communications,journal,41,41,1,1,0.00126
+217,网络与信息安全学报,journal,41,41,1,1,0.00126
+218,Cerebral Cortex,journal,41,41,1,1,0.00126
+219,Shuju fenxi yu zhishi faxian,journal,41,41,2,2,0.00126
+220,"International Conference on Semantics, Knowledge and Grid (SKG)",conference,41,41,1,1,0.00126
+221,Reviews of Modern Physics,journal,41,41,1,1,0.00126
+222,Journal of Computational and Cognitive Engineering,journal,41,41,1,1,0.00126
+223,Applied Mechanics and Materials,journal,41,41,2,1,0.00126
+224,IEEE International Conference on Computer Sciences and Information Technologies (CSIT),conference,41,41,1,1,0.00126
+225,"International Conference on Algorithms, Image Processing, and Deep Learning (AIPDL)",conference,41,41,1,1,0.00126
+226,Babylonian Journal of Machine Learning,journal,41,41,1,1,0.00126
+227,Applied Ontology,journal,41,41,1,1,0.00126
+228,Behavior Research Methods,journal,41,41,1,1,0.00126
+229,International Journal of Data Warehousing and Mining,journal,41,41,1,1,0.00126
+230,International Conference on Optics and Machine Vision (ICOMV),conference,41,41,1,1,0.00126
+231,"International Conference on Computer, Control, Informatics and its Applications",conference,41,41,1,1,0.00126
+232,Neural Processing Letters,journal,40,40,1,1,0.00127
+233,Landslides,journal,40,40,8,1,0.00127
+234,International Journal of Disaster Risk Reduction,journal,40,40,2,1,0.00127
+235,Journal of Hydroinformatics,journal,40,40,1,1,0.00127
+236,Information Systems Frontiers,journal,40,40,1,1,0.00127
+237,IEEE Transactions on Neural Networks and Learning Systems,journal,40,40,1,1,0.00127
+238,The VLDB Journal,journal,40,40,1,1,0.00128
+239,International Congress on Image and Signal Processing (CISP),conference,40,40,1,1,0.00127
+240,Journal of Network and Computer Applications,journal,40,40,1,1,0.00127
+241,Geomatics Natural Hazards and Risk,journal,40,40,1,1,0.00127
+242,Frontiers of Engineering Management,journal,40,40,1,1,0.00127
+243,Engineering Geology,journal,40,40,6,1,0.00127
+244,KNOWLEDGE ORGANIZATION,journal,40,40,1,1,0.00127
+245,CATENA,journal,40,40,2,1,0.00127
+246,Journal of the Geological Society of India,journal,40,40,1,1,0.00127
+247,Explorations in Economic History,journal,40,40,1,1,0.00128
+248,Spatial Information Research,journal,40,40,1,1,0.00127
+249,Stochastic Environmental Research and Risk Assessment,journal,40,40,1,1,0.00127
+250,SpringerPlus,journal,40,40,1,1,0.00127
+251,AI & Society,journal,40,40,1,1,0.00128
+252,Environment and Planning A Economy and Space,journal,40,40,1,1,0.00128
+253,Canadian Geographies / Géographies canadiennes,journal,40,40,1,1,0.00128
+254,ACM SIGMOD International Conference on Management of Data (SIGMOD),conference,40,40,1,1,0.00128
+255,Geomorphology,journal,40,40,2,1,0.00127
+256,Earth-Science Reviews,journal,40,40,2,1,0.00127
+257,Journal of Geovisualization and Spatial Analysis,journal,40,40,3,1,0.00128
+258,Nature Sustainability,journal,40,40,1,1,0.00128
+259,Parallel Computing,journal,40,40,1,1,0.00128
+260,IEEE International Conference on Data Engineering (ICDE),conference,40,40,1,1,0.00128
+261,Geography Compass,journal,40,40,1,1,0.00128
+262,International Journal on Recent and Innovation Trends in Computing and Communication,journal,40,40,1,1,0.00128
+263,Information Retrieval,journal,40,40,1,1,0.00128
+264,Advances in intelligent systems and computing,book series,39,39,1,1,0.00127
+265,CERN Document Server (European Organization for Nuclear Research),repository,39,39,1,1,0.00127
+266,BSI Standards,other,39,39,1,1,0.00127
+267,Technovation,journal,39,39,1,1,0.00126
+268,Journal of Infrastructure Intelligence and Resilience,journal,39,39,2,1,0.00126
+269,Data-Centric Engineering,journal,39,39,1,1,0.00126
+270,Minds and Machines,journal,39,39,1,1,0.00127
+271,PolyPublie (École Polytechnique de Montréal),repository,39,39,1,1,0.00127
+272,Computers & Geosciences,journal,39,39,1,1,0.00127
+273,CiiT international journal of fuzzy systems,journal,39,39,1,1,0.00127
+274,Journal of Spatial Science,journal,39,39,1,1,0.00127
+275,Robotics and Computer-Integrated Manufacturing,journal,39,39,1,1,0.00126
+276,Results in Engineering,journal,39,39,1,1,0.00126
+277,Modern Supply Chain Research and Applications,journal,39,39,1,1,0.00126
+278,Sustainable Cities and Society Advances,journal,39,39,1,1,0.00126
+279,Machines,journal,39,39,1,1,0.00126
+280,Kybernetes,journal,39,39,1,1,0.00126
+281,IOP Conference Series Materials Science and Engineering,conference,39,39,1,1,0.00126
+282,Journal of Industrial Information Integration,journal,39,39,2,1,0.00126
+283,Journal of Information Technology in Construction,journal,39,39,3,1,0.00126
+284,Information and Software Technology,journal,39,39,1,1,0.00126
+285,International Conference on Machine Learning and Applications,conference,39,39,1,1,0.00126
+286,BMC Nursing,journal,39,39,1,1,0.00126
+287,Frontiers in Education,journal,39,39,1,1,0.00126
+288,Advanced Engineering Informatics,journal,39,39,2,1,0.00126
+289,Journal of Intelligent Manufacturing,journal,39,39,1,1,0.00126
+290,The Science of The Total Environment,journal,39,39,1,1,0.00126
+291,Academica Global Journal of Computer Science and Technology Studies,journal,39,39,1,1,0.00126
+292,Energy Conversion and Management X,journal,39,39,1,1,0.00126
+293,Digital Engineering,journal,39,39,1,1,0.00126
+294,Developments in the Built Environment,journal,39,39,1,1,0.00126
+295,Data Science Journal,journal,39,39,1,1,0.00127
+296,IEEE Intelligent Systems,journal,39,39,1,1,0.00127
+297,The HKU Scholars Hub (University of Hong Kong),repository,39,39,1,1,0.00127
+298,Proceedings of the,journal,39,39,1,1,0.00127
+299,International Conference on Communication and Electronics Systems (ICCES),conference,39,39,1,1,0.00127
+300,"IEEE Information Technology, Networking, Electronic and Automation Control Conference (ITNEC)",conference,39,39,1,1,0.00127
+301,Geoforum Perspektiv,journal,39,39,1,1,0.00127
+302,Computers,journal,39,39,1,1,0.00126
+303,Earth Science Informatics,journal,39,39,1,1,0.00127
+304,IEEE Transactions on Big Data,journal,37,36,2,2,0.0014
+305,Tourism Management,journal,35,35,1,1,0.00122
+306,Zenodo (CERN European Organization for Nuclear Research),repository,35,35,1,1,0.00122
+307,Proceedings of the International AAAI Conference on Web and Social Media,conference,35,35,1,1,0.00122
+308,ACM Conference on Computer Supported Cooperative Work (CSCW),conference,35,35,3,1,0.00122
+309,IFIP Networking Conference (IFIP Networking),conference,35,35,1,1,0.00122
+310,IEEE Transactions on Computational Social Systems,journal,35,35,1,1,0.00122
+311,Proceedings,conference,35,35,1,1,0.00122
+312,ORBi (University of Liège),repository,35,35,1,1,0.00122
+313,ACM Conference on Economics and Computation (EC),conference,35,35,1,1,0.00122
+314,IEEE Communications Magazine,journal,35,35,1,1,0.00122
+315,ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp),conference,35,35,1,1,0.00122
+316,International Journal of Quality & Reliability Management,journal,35,35,1,1,0.00122
+317,"Advances in Social Science, Education and Humanities Research",conference,35,35,1,1,0.00122
+318,CHI Conference on Human Factors in Computing Systems,conference,35,35,1,1,0.00122
+319,Data Science and Engineering,journal,35,35,1,1,0.00122
+320,TeesRep (Teesside University),repository,35,35,1,1,0.00122
+321,Journal of Services Marketing,journal,35,35,1,1,0.00122
+322,Neural Computation,journal,35,35,1,1,0.00122
+323,Sage eBooks,ebook platform,35,35,1,1,0.00122
+324,Heliyon,journal,33,33,2,2,0.00145
+325,Ecosystem Services,journal,32,32,1,1,0.00108
+326,Revista Española de Cardiología (English Edition),journal,32,32,1,1,0.00112
+327,Yearbook of Medical Informatics,journal,32,32,1,1,0.00112
+328,Respiratory Care,journal,32,32,1,1,0.00112
+329,JRSM Short Reports,journal,32,32,1,1,0.00112
+330,Journal of Biomedical Discovery and Collaboration,journal,32,32,1,1,0.00112
+331,The Lancet,journal,32,32,1,1,0.00112
+332,"International Conference on Electrical, Computer and Energy Technologies (ICECET)",conference,32,32,1,1,0.00112
+333,International Workshop on Health Text Mining and Information Analysis (LOUHI),conference,32,32,1,1,0.00112
+334,Scientific Data,journal,32,32,1,1,0.00112
+335,Journal of Machine Learning Research,journal,32,32,2,2,0.00167
+336,First Monday,journal,32,32,1,1,0.00108
+337,Economic Geography,journal,32,32,1,1,0.00108
+338,Frontiers in Digital Humanities,journal,32,32,1,1,0.00112
+339,Remote Sensing Applications Society and Environment,journal,32,32,1,1,0.00108
+340,Progress in Human Geography,journal,32,32,1,1,0.00108
+341,Nature Methods,journal,32,32,1,1,0.00108
+342,Ecological Indicators,journal,32,32,1,1,0.00108
+343,International Journal of Humanities and Arts Computing,journal,32,32,1,1,0.00108
+344,African Journal of Food Agriculture Nutrition and Development,journal,32,32,1,1,0.00112
+345,D-Lib Magazine,journal,32,32,1,1,0.00112
+346,Annals of Epidemiology,journal,32,32,1,1,0.00112
+347,Frontiers in Ecology and the Environment,journal,32,32,1,1,0.00108
+348,Transportation Research Part D Transport and Environment,journal,31,31,1,1,0.00107
+349,ACM Transactions on Spatial Algorithms and Systems,journal,31,31,1,1,0.00107
+350,Remote Sensing Letters,journal,31,31,1,1,0.00107
+351,Applied Soft Computing,journal,31,31,1,1,0.00106
+352,Discover Computing,journal,31,31,1,1,0.00106
+353,ACM International Conference on Multimedia in Asia (MMAsia),conference,31,31,1,1,0.00106
+354,Rare & Special e-Zone (The Hong Kong University of Science and Technology),repository,31,31,1,1,0.00106
+355,International Conference on Electronic Information Technology and Computer Engineering (EITCE),conference,31,31,1,1,0.00103
+356,International Journal of Remote Sensing,journal,31,31,1,1,0.00107
+357,The Geojournal library,book series,31,31,1,1,0.00107
+358,IEEE Transactions on Intelligent Transportation Systems,journal,31,31,1,1,0.00107
+359,Journal of Land Use Science,journal,31,31,1,1,0.00107
+360,Journal of Computational and Applied Mathematics,journal,31,31,1,1,0.00107
+361,Journal of Advanced Transportation,journal,31,31,1,1,0.00107
+362,Interspeech (USB),conference,31,31,1,1,0.00107
+363,Symmetry,journal,31,31,1,1,0.00103
+364,Annals of the Association of American Geographers,journal,31,31,1,1,0.00107
+365,Computational Visual Media,journal,31,31,1,1,0.00103
+366,IAPR Workshop on Pattern Recognition in Remote Sensing (PRRS),conference,31,31,1,1,0.00103
+367,Environment and Planning B Planning and Design,journal,31,31,2,1,0.00107
+368,ACM SIGKDD International Workshop on Urban Computing (UrbComp),conference,31,31,1,1,0.00107
+369,International Conference on Multimedia Retrieval,conference,31,31,1,1,0.00106
+370,"International Conference on Computer, Information and Telecommunication Systems",conference,31,31,1,1,0.00106
+371,IEEE Winter Conference on Applications of Computer Vision,conference,31,31,1,1,0.00106
+372,ACM Transactions on Intelligent Systems and Technology,journal,31,31,1,1,0.00107
+373,IEEE Transactions on Circuits and Systems for Video Technology,journal,31,31,1,1,0.00106
+374,Geological Journal,journal,31,31,1,1,0.00106
+375,Multimedia Systems,journal,31,31,1,1,0.00106
+376,IEEE Transactions on Cybernetics,journal,31,31,1,1,0.00103
+377,Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP),conference,30,29,2,2,0.00148
+378,Computers in Industry,journal,30,30,1,1,0.00118
+379,Artificial Intelligence in Medicine,journal,30,30,1,1,0.00118
+380,Arabian Journal for Science and Engineering,journal,30,30,1,1,0.00118
+381,Apress eBooks,ebook platform,30,30,1,1,0.00118
+382,PFG – Journal of Photogrammetry Remote Sensing and Geoinformation Science,journal,30,27,3,2,0.00114
+383,Urban Studies,journal,30,30,3,1,0.00118
+384,Science and Information Conference,conference,30,30,1,1,0.00118
+385,Natural Hazards,journal,30,30,1,1,0.00118
+386,Jurnal Teknik Informatika C I T Medicom,journal,30,30,1,1,0.00118
+387,Journal of Information Technology Research,journal,30,30,1,1,0.00118
+388,Journal of Automated Reasoning,journal,30,30,1,1,0.00118
+389,CRC Press eBooks,ebook platform,30,27,2,2,0.00114
+390,Computer and Information Science,journal,30,30,1,1,0.00118
+391,International Journal of Human-Computer Studies,journal,30,30,1,1,0.00118
+392,Environment and Planning B Urban Analytics and City Science,journal,30,27,2,2,0.00114
+393,IEEE International Conference on Software Engineering and Service Science (ICSESS),conference,30,30,1,1,0.00118
+394,IEEE Ecuador Technical Chapters Meeting (ETCM),conference,30,30,1,1,0.00118
+395,International Journal of Computer Integrated Manufacturing,journal,30,30,1,1,0.00118
+396,International Conference on Geoinformatics,conference,30,30,1,1,0.00118
+397,Geocarto International,journal,30,30,1,1,0.00118
+398,Habitat International,journal,30,30,1,1,0.00118
+399,Journal of Web Semantics,journal,29,29,1,1,0.00112
+400,Learning and analytics in intelligent systems,book series,29,29,2,1,0.00112
+401,Multimedia Information Retrieval,conference,29,29,1,1,0.00112
+402,Open Research Europe,journal,29,29,1,1,0.00112
+403,Prentice Hall PTR eBooks,ebook platform,29,29,1,1,0.00112
+404,Semantic Web,journal,29,29,1,1,0.00112
+405,The Electronic Library,journal,29,29,1,1,0.00112
+406,Workshop on Geographic Information Retrieval (GIR),conference,29,29,2,1,0.00103
+407,Highlights of Sustainability,journal,29,29,1,1,0.00112
+408,"White Rose Research Online (University of Leeds, The University of Sheffield, University of York)",repository,29,29,1,1,0.00103
+409,TUbilio (Technical University of Darmstadt),repository,29,29,1,1,0.00103
+410,"International Conference on Electrical, Electronics, and Optimization Techniques",conference,29,29,1,1,0.00103
+411,Discourse Processes,journal,29,29,1,1,0.00103
+412,Location and the Web,conference,29,29,1,1,0.00103
+413,Electronic Markets,journal,29,29,1,1,0.00112
+414,Symposium on Discrete Algorithms,conference,29,29,1,1,0.00103
+415,Spatial Cognition and Computation,journal,29,29,1,1,0.00103
+416,SIAM International Conference on Data Mining,conference,29,29,1,1,0.00103
+417,International Journal of Tourism Research,journal,29,29,1,1,0.00112
+418,International Conference on Semantic Systems,conference,29,29,1,1,0.00112
+419,"International Conference on Information, Intelligence, Systems & Applications (IISA)",conference,29,29,1,1,0.00112
+420,IEEE International Conference on Application of Information and Communication Technologies (AICT),conference,29,29,1,1,0.00112
+421,International Workshop on Semantic and Social Media Adaptation and Personalization (SMAP),conference,29,29,1,1,0.00112
+422,Journal of Open Innovation Technology Market and Complexity,journal,29,29,1,1,0.00112
+423,International Symposium on Open Collaboration,conference,29,29,1,1,0.00112
+424,Cyber Security in Networking Conference (CSNet),conference,27,27,1,1,0.00106
+425,International Conference on Advances in Science and Technology (ICAST),conference,27,27,1,1,0.00106
+426,International Conference on Cyber and IT Service Management (CITSM),conference,27,27,1,1,0.00106
+427,International Conference on Computer Engineering and Application (ICCEA),conference,27,27,1,1,0.00106
+428,International Conference on Computational Science and Computational Intelligence (CSCI),conference,27,27,1,1,0.00106
+429,International Conference on Next Generation Computing and Information Systems (ICNGCIS),conference,27,27,1,1,0.00106
+430,"International Conference on Advances in Computing, Communication and Control (ICAC3)",conference,27,27,1,1,0.00106
+431,International Conference for Emerging Technology (INCET),conference,27,27,1,1,0.00106
+432,"International Asia Conference on Informatics in Control, Automation and Robotics",conference,27,27,1,1,0.00106
+433,International Seminar on Application for Technology of Information and Communication (iSemantic),conference,27,27,1,1,0.00106
+434,The Computer Journal,journal,27,27,1,1,0.00106
+435,Journal of Urban Management,journal,27,27,1,1,0.00106
+436,International Symposium on Intelligent Information Technology and Security Informatics,conference,27,27,1,1,0.00106
+437,International Journal of Interactive Communication Systems and Technologies,journal,27,27,1,1,0.00106
+438,International Conference on Trends in Electronics and Informatics (ICOEI),conference,27,27,1,1,0.00106
+439,International Conference on Emerging Trends in Networks and Computer Communications (ETNCC),conference,27,27,1,1,0.00106
+440,"Asilomar Conference on Signals, Systems and Computers (ACSSC)",conference,26,15,2,2,0.00111
+441,IEEE Signal Processing Letters,journal,26,15,2,2,0.00111
+442,International Conference on Sensor-Cloud and Edge Computing System (SCECS),conference,26,15,2,2,0.00111
+443,International Conference on NexGen Networks and Cybernetics (IC2NC),conference,26,15,2,2,0.00111
+444,International Conference on Network and Service Management (CNSM),conference,26,15,2,2,0.00111
+445,IEEE International Conference on Edge Computing and Communications (EDGE),conference,26,15,3,2,0.00111
+446,IEEE Consumer Communications and Networking Conference,conference,26,15,2,2,0.00111
+447,Expert Systems,journal,23,16,2,2,0.0009
+448,Cartography and Geographic Information Science,journal,22,22,1,1,0.00083
+449,Science China Information Sciences,journal,22,22,1,1,0.00082
+450,ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies (COMPASS),conference,22,22,1,1,0.00082
+451,Proceedings - International Conference on Image Processing,conference,22,22,1,1,0.00082
+452,Transactions on machine learning research,journal,22,22,2,1,0.00082
+453,Knowledge-Based Systems,journal,22,22,1,1,0.00083
+454,Journal of Geographical Systems,journal,22,22,1,1,0.00083
+455,IEEE International Conference on Recent Trends in Information Systems,conference,22,22,1,1,0.00083
+456,Acta Geodaetica et Cartographica Sinica,journal,22,22,1,1,0.00083
+457,REGION,journal,21,21,2,1,0.00105
+458,Regional Studies,journal,21,21,1,1,0.00105
+459,Review of Financial Studies,journal,21,21,1,1,0.00105
+460,Research Policy,journal,21,21,1,1,0.00105
+461,Journal of Peace Research,journal,21,21,1,1,0.00105
+462,Journal of Economic Literature,journal,21,21,1,1,0.00105
+463,Public Opinion Quarterly,journal,21,21,1,1,0.00105
+464,Political Science Research and Methods,journal,21,21,1,1,0.00105
+465,International Journal of Forecasting,journal,21,21,1,1,0.00103
+466,Frontiers in Public Health,journal,21,21,1,1,0.00103
+467,Journal of Virology,journal,21,21,1,1,0.00103
+468,New England Journal of Medicine,journal,21,21,2,1,0.00103
+469,PLoS Pathogens,journal,21,21,1,1,0.00103
+470,PLoS Medicine,journal,21,21,1,1,0.00103
+471,Princeton University Press eBooks,ebook platform,21,21,1,1,0.00103
+472,Emerging Health Threats Journal,journal,21,21,1,1,0.00103
+473,Clinical Infectious Diseases,journal,21,21,1,1,0.00103
+474,BMC Infectious Diseases,journal,21,21,1,1,0.00103
+475,BMC Public Health,journal,21,21,1,1,0.00103
+476,Data & Policy,journal,21,21,1,1,0.00105
+477,The Journal of Politics,journal,21,21,1,1,0.00105
+478,The Quarterly Journal of Economics,journal,21,21,1,1,0.00105
+479,Spatial Economic Analysis,journal,21,21,1,1,0.00105
+480,World Health Organization eBooks,ebook platform,21,21,1,1,0.00103
+481,The Journal of Infectious Diseases,journal,21,21,1,1,0.00103
+482,The Lancet Infectious Diseases,journal,21,21,1,1,0.00103
+483,Tropical Medicine and Health,journal,21,21,1,1,0.00103
+484,The American Statistician,journal,21,21,1,1,0.00103
+485,Technological Forecasting and Social Change,journal,21,21,3,1,0.00105
+486,Communication Research,journal,21,21,1,1,0.00105
+487,Joint Conference on Lexical and Computational Semantics,conference,21,21,1,1,0.00105
+488,Geotechnologies and the environment,book series,17,17,1,1,0.00072
+489,Open Geospatial Data Software and Standards,journal,17,17,1,1,0.00072
+490,IEEE International Conference on Computer Vision Workshops,conference,16,16,3,1,0.00066
+491,CaltechAUTHORS (California Institute of Technology),repository,16,16,1,1,0.00066
+492,Future Internet,journal,15,15,1,1,0.00088
+493,Artificial Intelligence for Business (AIxB),conference,15,15,1,1,0.00088
+494,Az Eszterházy Károly Tanárképző Főiskola tudományos közleményei. Tanulmányok a matematikai tudományok köréből/Az Eszterházy Károly Főiskola tudományos közleményei. Tanulmányok a matematikai tudományok köréből/Annales mathematicae et informaticae,journal,15,15,1,1,0.00088
+495,Frontiers in Robotics and AI,journal,15,15,1,1,0.00088
+496,Climate Services,journal,15,15,1,1,0.00085
+497,Future Generation Computer Systems,journal,15,15,1,1,0.00088
+498,IEEE International Conference on Semantic Computing (ICSC),conference,15,15,1,1,0.00088
+499,IEEE International Automated Vehicle Validation Conference (IAVVC),conference,15,15,1,1,0.00088
+500,ACM Transactions on Management Information Systems,journal,15,15,1,1,0.00088
+501,International Journal on Natural Language Computing,journal,15,15,1,1,0.00085
+502,Interdisciplinary Journal of Civil Engineering,journal,15,15,1,1,0.00085
+503,Environment Development and Sustainability,journal,15,15,1,1,0.00085
+504,South African Journal of Geomatics,journal,15,15,1,1,0.00085
+505,International Journal of Asian Business and Information Management,journal,15,15,1,1,0.00085
+506,SOIL,journal,15,15,1,1,0.00085
+507,Natural hazards and earth system sciences,journal,15,15,1,1,0.00085
+508,Qeios,journal,15,15,1,1,0.00085
+509,Robotics,journal,15,15,1,1,0.00088
+510,ROBOMECH Journal,journal,15,15,1,1,0.00088
+511,bit-Tech,journal,14,14,1,1,0.00102
+512,International Conference on Computation System and Information Technology for Sustainable Solutions (CSITSS),conference,14,14,1,1,0.00102
+513,IEEE/ACM Transactions on Audio Speech and Language Processing,journal,14,14,1,1,0.00102
+514,IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI),conference,14,14,1,1,0.00102
+515,"International Conference on Electrical, Electronics, Communication, Computer and Optimization Techniques (ICEECCOT)",conference,14,14,1,1,0.00102
+516,"International Conference on Advances in Computer Technology, Information Science and Communications (CTISC)",conference,14,14,1,1,0.00102
+517,International Conference on Sensors and Related Networks (SENNET),conference,14,14,1,1,0.00102
+518,"International Conference on System, Computation, Automation and Networking (ICSCAN)",conference,14,14,1,1,0.00102
+519,Jurnal Informatika,journal,14,14,1,1,0.00102
+520,International Conference on Inventive Computing and Informatics (ICICI),conference,14,14,1,1,0.00102
+521,International Symposium on Electronics and Telecommunications (ISETC),conference,14,14,1,1,0.00102
+522,Journal of Nuclear Energy Science & Power Generation Technology,journal,14,14,1,1,0.00102
+523,Advances in psychology,book series,13,13,1,1,0.00066
+524,IEEE International Smart Cities Conference (ISC2),conference,13,13,1,1,0.00066
+525,IEEE India Conference,conference,13,13,1,1,0.00066
+526,IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM),conference,13,13,1,1,0.00066
+527,Research portal (Tilburg University),repository,13,13,1,1,0.00066
+528,Asian Journal Of Social Psychology,journal,13,13,1,1,0.00066
+529,"IEEE SmartWorld, Ubiquitous Intelligence & Computing, Advanced & Trusted Computing, Scalable Computing & Communications, Cloud & Big Data Computing, Internet of People and Smart City Innovation (SmartWorld/SCALCOM/UIC/ATC/CBDCom/IOP/SCI)",conference,13,13,1,1,0.00066
+530,"IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGrid)",conference,13,13,1,1,0.00066
+531,International Conference on Electronic Systems and Intelligent Computing (ICESIC),conference,13,13,1,1,0.00069
+532,User Modeling and User-Adapted Interaction,journal,13,13,1,1,0.00062
+533,Geomatica,journal,13,13,1,1,0.00066
+534,Workshop on Representation Learning for NLP (RepL4NLP),conference,12,12,1,1,0.00063
+535,Australasian Computer Science Week Multiconference (ACSW),conference,12,12,1,1,0.00063
+536,Neural Computing and Applications,journal,12,12,1,1,0.00063
+537,Applied Intelligence,journal,12,12,1,1,0.00063
+538,Network Security,journal,11,11,1,1,0.00086
+539,Crime Law and Social Change,journal,11,11,1,1,0.00086
+540,Journal of Documentation,journal,11,11,1,1,0.00086
+541,Minds at UW (University of Wisconsin),repository,11,11,1,1,0.00069
+542,Cambridge University Press eBooks,ebook platform,11,11,1,1,0.00069
+543,Bell System Technical Journal,journal,11,11,1,1,0.00069
+544,Biometrics Bulletin,journal,11,11,1,1,0.00069
+545,New Phytologist,journal,11,11,1,1,0.00069
+546,IGI Global eBooks,ebook platform,11,11,1,1,0.00069
+547,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",book series,11,11,1,1,0.00086
+548,International Conference on Computational Linguistics,conference,11,11,1,1,0.00086
+549,Proceedings of the Association for Information Science and Technology,journal,11,11,1,1,0.00086
+550,Computers & Security,journal,11,11,1,1,0.00086
+551,University of California Press eBooks,ebook platform,11,11,1,1,0.00086
+552,World Tourism Organization (UNWTO) eBooks,ebook platform,8,8,1,1,0.00087
+553,Discover Sustainability,journal,8,8,1,1,0.00087
+554,MethodsX,journal,8,8,1,1,0.00087
+555,Society for Industrial and Applied Mathematics eBooks,ebook platform,8,8,1,1,0.00055
+556,Journal Of Vacation Marketing,journal,8,8,1,1,0.00087
+557,The R Journal,journal,8,8,1,1,0.00087
+558,Urban Informatics,journal,8,8,1,1,0.00055
+559,Journal of Innovation & Knowledge,journal,8,8,1,1,0.00087
+560,Sustainability Science,journal,8,8,1,1,0.00087
+561,Management Science,journal,8,8,1,1,0.00055
+562,International Conference on Artificial Intelligence and Statistics,conference,8,8,1,1,0.00055
+563,IEEE International Systems Conference (SysCon),conference,7,7,2,1,0.00051
+564,Annual Review of Computer Science,journal,7,7,1,1,0.00051
+565,"ACM Conference on Fairness, Accountability, and Transparency (FAccT)",conference,7,7,1,1,0.00051
+566,Journal of Aerospace Information Systems,journal,6,6,1,1,0.0005
+567,Data in Brief,journal,6,6,1,1,0.0005
+568,Forestry An International Journal of Forest Research,journal,6,6,1,1,0.0005
+569,Library Hi Tech,journal,5,5,1,1,0.00064
+570,Synthesis lectures on human language technologies,book series,5,5,1,1,0.00052
+571,Frontiers in Psychology,journal,5,5,1,1,0.00052
+572,International Journal of Spa and Wellness,journal,5,5,1,1,0.00052
+573,IEEE Mediterranean and Middle-East Geoscience and Remote Sensing Symposium (M2GARSS),conference,5,5,1,1,0.00037
+574,Library & Information Science Research,journal,5,5,1,1,0.00064
+575,Computers in Human Behavior,journal,5,5,2,1,0.00064
+576,British Journal of Educational Technology,journal,5,5,1,1,0.00064
+577,Computer Science and Information Technologies (CSIT),conference,4,4,1,1,0.00054
+578,Nature Biotechnology,journal,4,4,1,1,0.00054
+579,International Conference on Computer Supported Cooperative Work in Design (CSCWD),conference,4,4,1,1,0.00054
+580,The MIT Press eBooks,ebook platform,2,2,1,1,0.00031

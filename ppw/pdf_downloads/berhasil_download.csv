@@ -1,13 +1,14 @@
 ﻿no,title,doi,file
-4,Globalizing BERT-based transformer architectures for long document summarization,10.18653/v1/2021.eacl-main.154,0004_2021_Globalizing_BERT-based_transformer_architectures_for_long_do.pdf
-5,Investigating Text Shortening Strategy in BERT: Truncation vs Summarization,10.1109/icacsis53237.2021.9631364,0005_2021_Investigating_Text_Shortening_Strategy_in_BERT_Truncation_vs.pdf
-8,Argument Extraction for Key Point Generation Using MMR-Based Methods,10.1109/access.2021.3097976,0008_2021_Argument_Extraction_for_Key_Point_Generation_Using_MMR-Based.pdf
-21,Comparative Study on Automated Reference Summary Generation using BERT Models and ROUGE Score Assessment,10.59796/jcst.v14n2.2024.26,0021_2024_Comparative_Study_on_Automated_Reference_Summary_Generation_.pdf
-23,"Advanced News Archiving System with Machine Learning-Driven Web Scraping and AI-Powered Summarization Using T5, Pegasus, BERT and BART Architectures",10.52756/ijerr.2024.v46.017,0023_2024_Advanced_News_Archiving_System_with_Machine_Learning-Driven_.pdf
-33,"Hybrid Transformer-Based Resume Parsing and Job Matching Using TextRank, SBERT, and DeBERTa",10.14445/23488549/ijece-v12i9p105,0033_2025_Hybrid_Transformer-Based_Resume_Parsing_and_Job_Matching_Usi.pdf
-34,PyBibX – a Python library for bibliometric and scientometric analysis powered with artificial intelligence tools,10.1108/dta-08-2023-0461,0034_2025_PyBibX_–_a_Python_library_for_bibliometric_and_scientometric.pdf
-36,Perspective-Based Microblog Summarization †,10.3390/info16040285,0036_2025_Perspective-Based_Microblog_Summarization_†.pdf
-40,Ontology-based prompt tuning for news article summarization,10.3389/frai.2025.1520144,0040_2025_Ontology-based_prompt_tuning_for_news_article_summarization.pdf
-51,TSQA: Integrating Text Summarization and Question Answering to Improve Information Retrieval from Documents Using Retrieval-Augmented Generation,10.3390/info17040372,0051_2026_TSQA_Integrating_Text_Summarization_and_Question_Answering_t.pdf
-60,Controllable abstractive summarization with arbitrary textual context,10.1017/nlp.2025.10009,0060_2026_Controllable_abstractive_summarization_with_arbitrary_textua.pdf
-66,Evolving optimal text clusters: A novel GA-driven framework for dynamic ensemble fusion of multi-model contextual embeddings,10.1371/journal.pone.0353506,0066_2026_Evolving_optimal_text_clusters_A_novel_GA-driven_framework_f.pdf
+1,Block2vec: An approach for identifying urban functional regions by integrating sentence embedding model and points of interest,10.3390/ijgi10050339,0001_2021_Block2vec_An_approach_for_identifying_urban_functional_regio.pdf
+2,DeepPredict: A zone preference prediction system for online lodging platforms,10.23919/jsc.2021.0004,0002_2021_DeepPredict_A_zone_preference_prediction_system_for_online_l.pdf
+4,Approaches for the Clustering of Geographic Metadata and the Automatic Detection of Quasi-Spatial Dataset Series,10.3390/ijgi11020087,0004_2022_Approaches_for_the_Clustering_of_Geographic_Metadata_and_the.pdf
+5,A System for Aligning Geographical Entities from Large Heterogeneous Sources,10.3390/ijgi11020096,0005_2022_A_System_for_Aligning_Geographical_Entities_from_Large_Heter.pdf
+10,BirdSAT: Cross-View Contrastive Masked Autoencoders for Bird Species Classification and Mapping,10.1109/wacv57701.2024.00698,0010_2024_BirdSAT_Cross-View_Contrastive_Masked_Autoencoders_for_Bird_.pdf
+16,A geolocated dataset of German news articles,10.1038/s41597-025-05422-w,0016_2025_A_geolocated_dataset_of_German_news_articles.pdf
+18,A Geometric Attribute Collaborative Method in Multi-Scale Polygonal Entity Matching Scenario: Integrating Sentence-BERT and Three-Branch Attention Network,10.3390/ijgi14110435,0018_2025_A_Geometric_Attribute_Collaborative_Method_in_Multi-Scale_Po.pdf
+19,Advanced User Interaction with Urban Digital Twins using Large Language Models,10.5194/isprs-annals-x-g-2025-469-2025,0019_2025_Advanced_User_Interaction_with_Urban_Digital_Twins_using_Lar.pdf
+25,VocScholar: An AI-Powered Vocational Research Discovery Engine with Semantic Relevance Scoring and Dynamic Taxonomy Mapping,10.56294/saludcyt20252050,0025_2025_VocScholar_An_AI-Powered_Vocational_Research_Discovery_Engin.pdf
+32,Risk-Aware LLM Agents for Geospatial Data Retrieval: Design and Preliminary Adversarial Evaluation,10.5194/isprs-archives-xlix-b3-2026-1419-2026,0032_2026_Risk-Aware_LLM_Agents_for_Geospatial_Data_Retrieval_Design_a.pdf
+33,From Wikidata to Smart Tourism: A Reproducible Pipeline Based on AI and Fuzzy Logic for Interpretable Multi-Category Classification of Points of Interest,10.3390/math14122227,0033_2026_From_Wikidata_to_Smart_Tourism_A_Reproducible_Pipeline_Based.pdf
+36,OpenEarthAgent: A Unified Framework for Tool-Augmented Geospatial Agents,10.1007/978-3-032-37574-2_10,0036_2026_OpenEarthAgent_A_Unified_Framework_for_Tool-Augmented_Geospa.pdf
+47,A Semantic Similarity Model for Geographic Terminologies Using Ontological Features and BP Neural Networks,10.3390/app16021105,0047_2026_A_Semantic_Similarity_Model_for_Geographic_Terminologies_Usi.pdf
