@@ -1,0 +1,1167 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Crawling Paper Akademik &#8212; Pencarian dan Penambangan Web</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'crawling_slr';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Analisis Ko-Sitasi Jurnal" href="analisis_kositasi_slr.html" />
+    <link rel="prev" title="Proyek UAS" href="crawling_pagerank.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/profil.jpg" class="logo__image only-light" alt="Pencarian dan Penambangan Web - Home"/>
+    <img src="_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="Pencarian dan Penambangan Web - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pengantarwebmining.html"><strong>PENGANTAR WEB MINING</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="crawlingdata.html"><strong>CRAWLING DATA</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="preprocessing.html"><strong>PREPROCESSING</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="klasifikasi.html"><strong>KLASIFIKASI</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="graf.html"><strong>GRAF</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="crawling_pagerank.html"><strong>Proyek UAS</strong></a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>Crawling Paper Akademik</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="analisis_kositasi_slr.html"><strong>Analisis Ko-Sitasi Jurnal</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="textrank.html">TextRank Ekstraksi &amp; Graf Antar-Kalimat Dokumen Berita (Detik.com)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fcrawling_slr.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/crawling_slr.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Crawling Paper Akademik</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Crawling Paper Akademik</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf">Crawling Paper Akademik (Scopus, ScienceDirect, WoS) &amp; Download PDF</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deskripsi-tugas">📌 Deskripsi Tugas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persiapan-environment-import-modul">1. Persiapan Environment &amp; Import Modul</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konfigurasi-api-key-database">2. Konfigurasi API Key &amp; Database</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kata-kunci-baru-penyesuaian-kueri-pencarian">3. Kata Kunci Baru &amp; Penyesuaian Kueri Pencarian</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksekusi-crawling-metadata">4. Eksekusi Crawling Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-eksplorasi-data-hasil-crawling">5. Analisis &amp; Eksplorasi Data Hasil Crawling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-seluruh-file-pdf-pembagian-tugas-mahasiswa">6. Download Seluruh File PDF &amp; Pembagian Tugas Mahasiswa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rekapitulasi-artikel-yang-tidak-dapat-didownload">7. Rekapitulasi Artikel yang Tidak Dapat Didownload</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="crawling-paper-akademik">
+<h1><strong>Crawling Paper Akademik</strong><a class="headerlink" href="#crawling-paper-akademik" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf">
+<h1>Crawling Paper Akademik (Scopus, ScienceDirect, WoS) &amp; Download PDF<a class="headerlink" href="#crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf" title="Link to this heading">#</a></h1>
+<p><strong>Matakuliah:</strong> Pencarian dan Penambangan Web (PPW)<br />
+<strong>Topik:</strong> Sistem Pencarian Lokasi Berbasis Bahasa Alami pada Google Maps Menggunakan Sentence-BERT dengan Integrasi Vektor Spasial dan Citra Satelit (2021–2026)</p>
+<hr class="docutils" />
+<section id="deskripsi-tugas">
+<h2>📌 Deskripsi Tugas<a class="headerlink" href="#deskripsi-tugas" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Melakukan crawling metadata artikel ilmiah dari <strong>Scopus</strong>, <strong>ScienceDirect</strong>, dan <strong>Web of Science (WoS)</strong> menggunakan API resmi.</p></li>
+<li><p>Menggunakan kata kunci baru dari file <code class="docutils literal notranslate"><span class="pre">Kata</span> <span class="pre">Kunci</span> <span class="pre">baru.txt</span></code>.</p></li>
+<li><p>Menggabungkan data, melakukan deduplikasi, dan melengkapi abstrak (OpenAlex / Semantic Scholar).</p></li>
+<li><p>Melakukan download seluruh file PDF artikel open-access.</p></li>
+<li><p>Mencatat daftar referensi yang tidak dapat didownload (closed-access / berbayar).</p></li>
+</ol>
+</section>
+<section id="persiapan-environment-import-modul">
+<h2>1. Persiapan Environment &amp; Import Modul<a class="headerlink" href="#persiapan-environment-import-modul" title="Link to this heading">#</a></h2>
+<p>Memastikan pustaka yang dibutuhkan (<code class="docutils literal notranslate"><span class="pre">requests</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>) telah terpasang.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Pastikan direktori kerja berada di folder repo ppw</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Current Working Directory:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pandas Version:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Current Working Directory: D:\PPW\ppw
+Pandas Version: 2.3.2
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="konfigurasi-api-key-database">
+<h2>2. Konfigurasi API Key &amp; Database<a class="headerlink" href="#konfigurasi-api-key-database" title="Link to this heading">#</a></h2>
+<p>Masukkan API Key Elsevier yang sudah didapatkan. Key Elsevier dapat digunakan untuk <strong>Scopus</strong> dan <strong>ScienceDirect</strong> sekaligus.</p>
+<blockquote>
+<div><p><strong>Catatan:</strong> Sesuai arahan, jika API Key Web of Science (WoS) belum disetujui, variabel <code class="docutils literal notranslate"><span class="pre">WOS_API_KEY</span></code> dapat dikosongkan dan database WoS akan dilewati secara otomatis.</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Masukkan API Key Anda di sini</span>
+<span class="n">SCOPUS_API_KEY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SCOPUS_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+<span class="n">WOS_API_KEY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"WOS_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>     <span class="c1"># Kosongkan jika belum memiliki API Key WoS</span>
+<span class="n">EMAIL_USER</span> <span class="o">=</span> <span class="s2">"anggerramdhan073@gmail.com"</span>     
+
+<span class="c1"># Set environment variables untuk modul crawling</span>
+<span class="k">if</span> <span class="n">SCOPUS_API_KEY</span><span class="p">:</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SCOPUS_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">SCOPUS_API_KEY</span>
+<span class="k">if</span> <span class="n">WOS_API_KEY</span><span class="p">:</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WOS_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">WOS_API_KEY</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Status Konfigurasi:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"- Elsevier Key :"</span><span class="p">,</span> <span class="s2">"Tersedia"</span> <span class="k">if</span> <span class="n">SCOPUS_API_KEY</span> <span class="k">else</span> <span class="s2">"Belum diisi"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"- WoS Key      :"</span><span class="p">,</span> <span class="s2">"Tersedia"</span> <span class="k">if</span> <span class="n">WOS_API_KEY</span> <span class="k">else</span> <span class="s2">"Dilewati / Kosong"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"- Email        :"</span><span class="p">,</span> <span class="n">EMAIL_USER</span> <span class="k">if</span> <span class="n">EMAIL_USER</span> <span class="k">else</span> <span class="s2">"Belum diisi"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Status Konfigurasi:
+- Elsevier Key : Tersedia
+- WoS Key      : Tersedia
+- Email        : anggerramdhan073@gmail.com
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="kata-kunci-baru-penyesuaian-kueri-pencarian">
+<h2>3. Kata Kunci Baru &amp; Penyesuaian Kueri Pencarian<a class="headerlink" href="#kata-kunci-baru-penyesuaian-kueri-pencarian" title="Link to this heading">#</a></h2>
+<p>Kata kunci baru yang digunakan berasal dari <code class="docutils literal notranslate"><span class="pre">Kata</span> <span class="pre">Kunci</span> <span class="pre">baru.txt</span></code> untuk topik <strong>Sistem Pencarian Lokasi Berbasis Bahasa Alami pada Google Maps Menggunakan Sentence-BERT dengan Integrasi Vektor Spasial dan Citra Satelit (2021–2026)</strong>:</p>
+<ul class="simple">
+<li><p><strong>Model / Bahasa Alami</strong>: <code class="docutils literal notranslate"><span class="pre">Sentence-BERT</span></code>, <code class="docutils literal notranslate"><span class="pre">SBERT</span></code>, <code class="docutils literal notranslate"><span class="pre">sentence</span> <span class="pre">transformer*</span></code>, <code class="docutils literal notranslate"><span class="pre">sentence</span> <span class="pre">embedding*</span></code>, <code class="docutils literal notranslate"><span class="pre">BERT</span></code>, <code class="docutils literal notranslate"><span class="pre">natural</span> <span class="pre">language</span> <span class="pre">query</span></code>, <code class="docutils literal notranslate"><span class="pre">semantic</span> <span class="pre">search</span></code></p></li>
+<li><p><strong>Lokasi / Peta / Spasial</strong>: <code class="docutils literal notranslate"><span class="pre">Google</span> <span class="pre">Maps</span></code>, <code class="docutils literal notranslate"><span class="pre">OpenStreetMap</span></code>, <code class="docutils literal notranslate"><span class="pre">location</span> <span class="pre">search</span></code>, <code class="docutils literal notranslate"><span class="pre">point</span> <span class="pre">of</span> <span class="pre">interest</span></code>, <code class="docutils literal notranslate"><span class="pre">geocoding</span></code>, <code class="docutils literal notranslate"><span class="pre">geoparsing</span></code>, <code class="docutils literal notranslate"><span class="pre">geographic</span> <span class="pre">information</span> <span class="pre">retrieval</span></code>, <code class="docutils literal notranslate"><span class="pre">geospatial</span></code>, <code class="docutils literal notranslate"><span class="pre">GIS</span></code>, <code class="docutils literal notranslate"><span class="pre">spatial</span> <span class="pre">embedding*</span></code>, <code class="docutils literal notranslate"><span class="pre">vector</span> <span class="pre">search</span></code></p></li>
+<li><p><strong>Citra Satelit / Cross-Modal</strong>: <code class="docutils literal notranslate"><span class="pre">satellite</span> <span class="pre">imagery</span></code>, <code class="docutils literal notranslate"><span class="pre">satellite</span> <span class="pre">image*</span></code>, <code class="docutils literal notranslate"><span class="pre">text-image</span> <span class="pre">retrieval</span></code>, <code class="docutils literal notranslate"><span class="pre">cross-modal</span> <span class="pre">retrieval</span></code>, <code class="docutils literal notranslate"><span class="pre">geolocation</span></code></p></li>
+</ul>
+<p>File <code class="docutils literal notranslate"><span class="pre">kueri_baru.py</span></code> telah disusun untuk memformat kata kunci tersebut sesuai sintaks masing-masing database (Scopus query, WoS query, dan ScienceDirect payload).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">kueri_baru</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rentang Tahun:"</span><span class="p">,</span> <span class="n">kueri_baru</span><span class="o">.</span><span class="n">TAHUN_MULAI</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">kueri_baru</span><span class="o">.</span><span class="n">TAHUN_AKHIR</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- Kueri Scopus ---</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">kueri_baru</span><span class="o">.</span><span class="n">SCOPUS</span><span class="p">[:</span><span class="mi">300</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- Kueri ScienceDirect ---</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">kueri_baru</span><span class="o">.</span><span class="n">SCIENCEDIRECT</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Rentang Tahun: 2021 - 2026
+
+--- Kueri Scopus ---
+ TITLE-ABS-KEY((("Sentence-BERT" OR "SBERT" OR "Sentence BERT" OR "sentence transformer*" OR "sentence embedding*") AND ("Google Maps" OR "OpenStreetMap" OR "location search" OR "point of interest" OR "geocoding" OR "geoparsing" OR "geographic information retrieval" OR "geospatial" OR "GIS" OR "satel ...
+
+--- Kueri ScienceDirect ---
+ [
+  {
+    "title": "\"Sentence-BERT\" OR \"SBERT\" OR \"location search\" OR \"geospatial\" OR \"Google Maps\" OR \"satellite imagery\" OR \"GIS\"",
+    "qs": "(\"Sentence-BERT\" OR \"SBERT\" OR \"natural language\" OR \"semantic search\") AND (\"spatial\" OR \"location\" OR \"satellite\")"
+  }
+]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="eksekusi-crawling-metadata">
+<h2>4. Eksekusi Crawling Metadata<a class="headerlink" href="#eksekusi-crawling-metadata" title="Link to this heading">#</a></h2>
+<p>Menjalankan fungsi crawling dari modul <code class="docutils literal notranslate"><span class="pre">slr_fetch.py</span></code>. Modul ini akan:</p>
+<ol class="arabic simple">
+<li><p>Mengambil metadata artikel dari Scopus &amp; ScienceDirect (dan WoS jika ada key).</p></li>
+<li><p>Menghapus duplikasi artikel berdasarkan DOI dan normalisasi judul.</p></li>
+<li><p>Melengkapi abstrak secara otomatis menggunakan API OpenAlex dan Semantic Scholar.</p></li>
+<li><p>Menyimpan data ke folder <code class="docutils literal notranslate"><span class="pre">hasil_slr/</span></code>.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Memilih database yang aktif</span>
+<span class="n">active_sources</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"scopus"</span><span class="p">,</span> <span class="s2">"sciencedirect"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">WOS_API_KEY</span><span class="p">:</span>
+    <span class="n">active_sources</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"wos"</span><span class="p">)</span>
+
+<span class="n">cmd_crawling</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"python slr_fetch.py --sources </span><span class="si">{</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">active_sources</span><span class="p">)</span><span class="si">}</span><span class="s2"> --config kueri_baru.py --out hasil_slr"</span>
+<span class="k">if</span> <span class="n">EMAIL_USER</span><span class="p">:</span>
+    <span class="n">cmd_crawling</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" --email </span><span class="si">{</span><span class="n">EMAIL_USER</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Perintah yang dijalankan:"</span><span class="p">,</span> <span class="n">cmd_crawling</span><span class="p">)</span>
+<span class="c1"># Eksekusi via shell</span>
+<span class="o">!{</span>cmd_crawling<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Perintah yang dijalankan: python slr_fetch.py --sources scopus sciencedirect wos --config kueri_baru.py --out hasil_slr --email anggerramdhan073@gmail.com
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[20:29:27] Kueri dibaca dari kueri_baru.py
+[20:29:27] Scopus 2021: 3 hasil
+[20:29:27] Scopus 2022: 3 hasil
+[20:29:27] Scopus 2023: 3 hasil
+[20:29:27] Scopus 2024: 6 hasil
+[20:29:27] Scopus 2025: 11 hasil
+[20:29:27] Scopus 2026: 24 hasil
+[20:29:27] WoS 2021: 1 hasil
+[20:29:27] WoS 2022: 1 hasil
+[20:29:27] WoS 2023: 0 hasil
+[20:29:27] WoS 2024: 3 hasil
+[20:29:27] WoS 2025: 6 hasil
+[20:29:27] WoS 2026: 9 hasil
+[20:29:31] ScienceDirect GAGAL: ScienceDirect 2021: akses ditolak (HTTP 401). Periksa API key / hak akses.
+Respons: {"service-error":{"status":{"statusCode":"AUTHORIZATION_ERROR","statusText":"The requestor is not authorized to access the requested view or fields of the resource"}}}
+[20:29:31] Gabungan: 63 rekaman -&gt; 52 unik (11 duplikat dihapus)
+[20:29:31] OpenAlex: mencari abstrak untuk 48 rekaman...
+[20:29:31] OpenAlex: 40 abstrak ditemukan
+[20:29:31] Semantic Scholar: mencari abstrak untuk 8 rekaman...
+[20:29:31] Semantic Scholar: 1 abstrak ditemukan
+[20:29:31] SELESAI
+[20:29:31]   Rekaman unik         : 52
+[20:29:31]   Dengan abstrak       : 41 (79%)
+[20:29:31]   Tanpa abstrak        : 11 -&gt; lihat abstrak_kosong.csv (buka link DOI)
+[20:29:31]   File untuk Rayyan    : hasil_slr\hasil_rayyan.ris
+[20:29:31]   Angka untuk PRISMA   : hasil_slr\log_pencarian.csv
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="analisis-eksplorasi-data-hasil-crawling">
+<h2>5. Analisis &amp; Eksplorasi Data Hasil Crawling<a class="headerlink" href="#analisis-eksplorasi-data-hasil-crawling" title="Link to this heading">#</a></h2>
+<p>Membaca file <code class="docutils literal notranslate"><span class="pre">hasil_gabungan.csv</span></code> dan <code class="docutils literal notranslate"><span class="pre">log_pencarian.csv</span></code> untuk melihat ringkasan hasil.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">csv_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"hasil_slr/hasil_gabungan.csv"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">csv_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total artikel unik yang berhasil dikumpulkan: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)[[</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"authors"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"journal"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"doi"</span><span class="p">]])</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"File hasil_gabungan.csv belum ada. Jalankan cell eksekusi crawling terlebih dahulu."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total artikel unik yang berhasil dikumpulkan: 52
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>title</th>
+      <th>authors</th>
+      <th>year</th>
+      <th>journal</th>
+      <th>source</th>
+      <th>doi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Block2vec: An approach for identifying urban f...</td>
+      <td>Sun, ZH; Jiao, HZ; Wu, H; Peng, ZH; Liu, LB</td>
+      <td>2021</td>
+      <td>ISPRS International Journal of Geo Information</td>
+      <td>Scopus; WoS</td>
+      <td>10.3390/ijgi10050339</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>DeepPredict: A zone preference prediction syst...</td>
+      <td>Ma Y.</td>
+      <td>2021</td>
+      <td>Journal of Social Computing</td>
+      <td>Scopus</td>
+      <td>10.23919/jsc.2021.0004</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>NCU-IISR/AS-GIS: Results of various pre-traine...</td>
+      <td>Zhang Y.</td>
+      <td>2021</td>
+      <td>Ceur Workshop Proceedings</td>
+      <td>Scopus</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Approaches for the Clustering of Geographic Me...</td>
+      <td>Lacasta, J; Lopez-Pellicer, FJ; Zarazaga-Soria...</td>
+      <td>2022</td>
+      <td>ISPRS International Journal of Geo Information</td>
+      <td>Scopus; WoS</td>
+      <td>10.3390/ijgi11020087</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>A System for Aligning Geographical Entities fr...</td>
+      <td>Melo A.</td>
+      <td>2022</td>
+      <td>ISPRS International Journal of Geo Information</td>
+      <td>Scopus</td>
+      <td>10.3390/ijgi11020096</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualisasi tren publikasi per tahun</span>
+<span class="k">if</span> <span class="n">csv_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df_year</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+    <span class="n">df_year</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"royalblue"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribusi Publikasi Berdasarkan Tahun (2021-2026)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Tahun"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Jumlah Artikel"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/5789a0438c44b66b4f097512f0aeb08612307ce1865feb8c59e3851af455c92d.png" src="_images/5789a0438c44b66b4f097512f0aeb08612307ce1865feb8c59e3851af455c92d.png" />
+</div>
+</div>
+</section>
+<section id="download-seluruh-file-pdf-pembagian-tugas-mahasiswa">
+<h2>6. Download Seluruh File PDF &amp; Pembagian Tugas Mahasiswa<a class="headerlink" href="#download-seluruh-file-pdf-pembagian-tugas-mahasiswa" title="Link to this heading">#</a></h2>
+<p>Proses download dilakukan menggunakan API <strong>Unpaywall</strong> dan <strong>Semantic Scholar</strong> untuk mengambil artikel open-access secara legal dan gratis.</p>
+<blockquote>
+<div><p><strong>Catatan:</strong> Sesuai instruksi dosen, proses download PDF dapat dibagi per mahasiswa berdasarkan rentang nomor indeks artikel (menggunakan opsi <code class="docutils literal notranslate"><span class="pre">--start</span></code> dan <code class="docutils literal notranslate"><span class="pre">--end</span></code>).</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tentukan rentang artikel untuk mahasiswa yang bertugas</span>
+<span class="n">START_INDEX</span> <span class="o">=</span> <span class="mi">1</span>   <span class="c1"># Nomor awal artikel</span>
+<span class="n">END_INDEX</span> <span class="o">=</span> <span class="mi">0</span>     <span class="c1"># Nomor akhir artikel (0 = download seluruhnya)</span>
+
+<span class="n">cmd_download</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"python download_pdf.py --input hasil_slr/hasil_gabungan.csv --start </span><span class="si">{</span><span class="n">START_INDEX</span><span class="si">}</span><span class="s2"> --end </span><span class="si">{</span><span class="n">END_INDEX</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">if</span> <span class="n">EMAIL_USER</span><span class="p">:</span>
+    <span class="n">cmd_download</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" --email </span><span class="si">{</span><span class="n">EMAIL_USER</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Perintah Download:"</span><span class="p">,</span> <span class="n">cmd_download</span><span class="p">)</span>
+<span class="o">!{</span>cmd_download<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Perintah Download: python download_pdf.py --input hasil_slr/hasil_gabungan.csv --start 1 --end 0 --email anggerramdhan073@gmail.com
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total rekaman: 52
+Memproses rekaman #1 s/d #52 (52 artikel)
+  [1/52] SUDAH ADA: 0001_2021_Block2vec_An_approach_for_identifying_urban_functional_regio.pdf
+  [2/52] SUDAH ADA: 0002_2021_DeepPredict_A_zone_preference_prediction_system_for_online_l.pdf
+  [3/52] SKIP (tanpa DOI): NCU-IISR/AS-GIS: Results of various pre-trained biomedical l...
+  [4/52] SUDAH ADA: 0004_2022_Approaches_for_the_Clustering_of_Geographic_Metadata_and_the.pdf
+  [5/52] SUDAH ADA: 0005_2022_A_System_for_Aligning_Geographical_Entities_from_Large_Heter.pdf
+  [6/52] SKIP (tanpa DOI): NCU-IISR/AS-GIS: Using BERTScore and Snippet Score to Improv...
+  [7/52] Mencari PDF: A Relation Extraction Method for GIS Defect Text Based on Se...
+    ✗ GAGAL download (file bukan PDF): 10.3233/atde230314
+  [8/52] Mencari PDF: SeLo v2: Toward for Higher and Faster Semantic Localization...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/lgrs.2023.3288632
+  [9/52] Mencari PDF: Bridging the Gap: Enhancing Geospatial Analysis with Natural...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-031-48642-5_24
+  [10/52] SUDAH ADA: 0010_2024_BirdSAT_Cross-View_Contrastive_Masked_Autoencoders_for_Bird_.pdf
+  [11/52] Mencari PDF: Integrating Multisubspace Joint Learning with Multilevel Gui...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/tgrs.2024.3369042
+  [12/52] Mencari PDF: An ontology-based web decision support system to find entert...
+    ✗ GAGAL download (file bukan PDF): 10.1080/10095020.2022.2161954
+  [13/52] SKIP (tanpa DOI): Do Sentence Transformers Learn Quasi-Geospatial Concepts fro...
+  [14/52] Mencari PDF: Advancing Recommendations in Event-based Social Networks wit...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/indicon63790.2024.10958284
+  [15/52] SKIP (tanpa DOI): Semantic Routing via Autoregressive Modeling...
+  [16/52] SUDAH ADA: 0016_2025_A_geolocated_dataset_of_German_news_articles.pdf
+  [17/52] Mencari PDF: Embedding-Based Multilingual Semantic Search for Geo-Textual...
+    ✗ GAGAL download (file bukan PDF): 10.1007/s41651-025-00232-5
+  [18/52] Mencari PDF: A Geometric Attribute Collaborative Method in Multi-Scale Po...
+    ✓ BERHASIL (Unpaywall, 2861 KB): 0018_2025_A_Geometric_Attribute_Collaborative_Method_in_Multi-Scale_Po.pdf
+  [19/52] SUDAH ADA: 0019_2025_Advanced_User_Interaction_with_Urban_Digital_Twins_using_Lar.pdf
+  [20/52] Mencari PDF: Generative AI-Driven Spatial Data Extraction in OpenStreetMa...
+    ✗ GAGAL download (file bukan PDF): 10.52939/ijg.v21i6.4233
+  [21/52] Mencari PDF: Training a geographic entity recognizer on biomedical abstra...
+    ✗ GAGAL download (file bukan PDF): 10.1145/3677389.3702515
+  [22/52] Mencari PDF: Semantically Enhanced Satellite Image Querying: A Knowledge ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/conecct65861.2025.11306764
+  [23/52] Mencari PDF: Automated High Fidelity Urban Zone Classification using Text...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icerect65215.2025.11379759
+  [24/52] Mencari PDF: Operationalizing Common Crawl News: AI-enabled Data Pipeline...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/syscon64521.2025.11014869
+  [25/52] SUDAH ADA: 0025_2025_VocScholar_An_AI-Powered_Vocational_Research_Discovery_Engin.pdf
+  [26/52] Mencari PDF: A Route Planning Approach with RAG-based LLM and FAISS for R...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/roboticcc68732.2025.00016
+  [27/52] Mencari PDF: EpiGIS pro: an AI-powered geospatial intelligence platform f...
+    ✗ GAGAL download (file bukan PDF): 10.1186/s12942-026-00479-1
+  [28/52] Mencari PDF: Multi-Agent Retrieval-Augmented Architecture for Territorial...
+    ✗ GAGAL download (file bukan PDF): 10.3390/make8110393
+  [29/52] Mencari PDF: Semantic enrichment and automatic completion of regional geo...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/s41324-026-00710-y
+  [30/52] Mencari PDF: Much of Geospatial Web Search Is Beyond Traditional GIS...
+    ✗ TIDAK TERSEDIA (closed access): 10.4230/lipics.cosit.2026.10
+  [31/52] Mencari PDF: Recent Advances in Remote Sensing Image-Text Retrieval Drive...
+    ✗ TIDAK TERSEDIA (closed access): 10.11999/jeit260189
+  [32/52] SUDAH ADA: 0032_2026_Risk-Aware_LLM_Agents_for_Geospatial_Data_Retrieval_Design_a.pdf
+  [33/52] SUDAH ADA: 0033_2026_From_Wikidata_to_Smart_Tourism_A_Reproducible_Pipeline_Based.pdf
+  [34/52] Mencari PDF: Visual Question Answering with Satellite Images...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-032-04222-4_39
+  [35/52] Mencari PDF: Edge-Guided Dynamic Context Memory for Sustainable Cross-Mod...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icici68773.2026.11581037
+  [36/52] SUDAH ADA: 0036_2026_OpenEarthAgent_A_Unified_Framework_for_Tool-Augmented_Geospa.pdf
+  [37/52] Mencari PDF: Dynamic Memory-Augmented Retrieval Framework for Sustainable...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icirca69024.2026.11570344
+  [38/52] Mencari PDF: Semantic-Guided Visual Representation Construction for Remot...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/tgrs.2026.3750367
+  [39/52] Mencari PDF: Adaptive Cross-Modal Remote Sensing Retrieval for SDG-Orient...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icici68773.2026.11580741
+  [40/52] Mencari PDF: Edge-Aware Cross-Modal Learning for SDG-Driven Environmental...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iccmc69250.2026.11625001
+  [41/52] Mencari PDF: Sentiment Analysis of Travel Reviews in Kyoto Using LLMs...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-981-95-3459-3_20
+  [42/52] Mencari PDF: From public discourse to place semantics: modeling semantic ...
+    ✗ GAGAL download (file bukan PDF): 10.1080/13658816.2025.2560108
+  [43/52] Mencari PDF: AI-Driven Mobile Infrastructure Systems: Conversational Dema...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/iccubea69821.2026.11701920
+  [44/52] Mencari PDF: Prototype-Guided SDG-Aware Topic Discovery from Multilingual...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/ic3ina72033.2026.11714646
+  [45/52] Mencari PDF: Urban Greens - A Personalized, Decision Support System for S...
+    ✗ TIDAK TERSEDIA (closed access): 10.1007/978-3-032-26908-9_44
+  [46/52] Mencari PDF: A GIS-Enabled Decision Support Platform for Global R&amp;D Fundi...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/igarss60577.2026.11731082
+  [47/52] SUDAH ADA: 0047_2026_A_Semantic_Similarity_Model_for_Geographic_Terminologies_Usi.pdf
+  [48/52] Mencari PDF: Engineering a 2.5D Urban Twin: Semantic GeoAI Discovery and ...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/fet68771.2026.11601399
+  [49/52] Mencari PDF: An NLP-driven analytical pipeline for exploring Digital Twin...
+    ✗ GAGAL download (file bukan PDF): 10.1108/ecam-05-2026-0963
+  [50/52] Mencari PDF: AI-Driven UFDR Intelligence Analysis: An Agent-Based Multi-P...
+    ✗ TIDAK TERSEDIA (closed access): 10.1109/icicds70526.2026.11604888
+  [51/52] Mencari PDF: LHAKG: a knowledge graph construction framework for landslid...
+    ✗ GAGAL download (file bukan PDF): 10.1080/17538947.2025.2577292
+  [52/52] Mencari PDF: Synergies of Geospatial and Digital Technologies for Sustain...
+    ✗ GAGAL download (file bukan PDF): 10.1002/sd.71350
+
+============================================================
+RINGKASAN DOWNLOAD PDF
+============================================================
+  Total diproses    : 52
+  Berhasil download : 13
+  Gagal download    : 39
+  File PDF di       : D:\PPW\ppw\pdf_downloads
+  Daftar berhasil   : pdf_downloads\berhasil_download.csv
+  Daftar gagal      : pdf_downloads\gagal_download.csv
+============================================================
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="rekapitulasi-artikel-yang-tidak-dapat-didownload">
+<h2>7. Rekapitulasi Artikel yang Tidak Dapat Didownload<a class="headerlink" href="#rekapitulasi-artikel-yang-tidak-dapat-didownload" title="Link to this heading">#</a></h2>
+<p>Artikel yang berbayar (closed access) atau tidak memiliki tautan PDF gratis akan dicatat ke dalam <code class="docutils literal notranslate"><span class="pre">gagal_download.csv</span></code> beserta tautan DOI-nya agar dapat diunduh manual melalui repositori kampus atau perpustakaan.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gagal_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pdf_downloads/gagal_download.csv"</span><span class="p">)</span>
+<span class="n">berhasil_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pdf_downloads/berhasil_download.csv"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">berhasil_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df_berhasil</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">berhasil_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Total PDF Berhasil Diunduh: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_berhasil</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">gagal_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">df_gagal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">gagal_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ Total PDF Gagal Diunduh (Closed Access): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_gagal</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Daftar Referensi yang Tidak Dapat Didownload Otomatis:"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">df_gagal</span><span class="p">[[</span><span class="s2">"no"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"alasan"</span><span class="p">,</span> <span class="s2">"link"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Daftar gagal_download.csv belum tersedia. Jalankan proses download terlebih dahulu."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✓ Total PDF Berhasil Diunduh: 13
+✗ Total PDF Gagal Diunduh (Closed Access): 39
+
+Daftar Referensi yang Tidak Dapat Didownload Otomatis:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>no</th>
+      <th>title</th>
+      <th>year</th>
+      <th>source</th>
+      <th>alasan</th>
+      <th>link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>3</td>
+      <td>NCU-IISR/AS-GIS: Results of various pre-traine...</td>
+      <td>2021</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>6</td>
+      <td>NCU-IISR/AS-GIS: Using BERTScore and Snippet S...</td>
+      <td>2022</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7</td>
+      <td>A Relation Extraction Method for GIS Defect Te...</td>
+      <td>2023</td>
+      <td>Scopus</td>
+      <td>File bukan PDF (Unpaywall)</td>
+      <td>https://doi.org/10.3233/atde230314</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>8</td>
+      <td>SeLo v2: Toward for Higher and Faster Semantic...</td>
+      <td>2023</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/lgrs.2023.3288632</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>9</td>
+      <td>Bridging the Gap: Enhancing Geospatial Analysi...</td>
+      <td>2023</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1007/978-3-031-48642-5_24</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>11</td>
+      <td>Integrating Multisubspace Joint Learning with ...</td>
+      <td>2024</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/tgrs.2024.3369042</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>12</td>
+      <td>An ontology-based web decision support system ...</td>
+      <td>2024</td>
+      <td>Scopus</td>
+      <td>File bukan PDF (Unpaywall)</td>
+      <td>https://doi.org/10.1080/10095020.2022.2161954</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>13</td>
+      <td>Do Sentence Transformers Learn Quasi-Geospatia...</td>
+      <td>2024</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>14</td>
+      <td>Advancing Recommendations in Event-based Socia...</td>
+      <td>2024</td>
+      <td>Scopus</td>
+      <td>Tidak ada PDF open-access</td>
+      <td>https://doi.org/10.1109/indicon63790.2024.1095...</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>15</td>
+      <td>Semantic Routing via Autoregressive Modeling</td>
+      <td>2024</td>
+      <td>Scopus</td>
+      <td>Tidak ada DOI</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="crawling_pagerank.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>Proyek UAS</strong></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="analisis_kositasi_slr.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>Analisis Ko-Sitasi Jurnal</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Crawling Paper Akademik</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#crawling-paper-akademik-scopus-sciencedirect-wos-download-pdf">Crawling Paper Akademik (Scopus, ScienceDirect, WoS) &amp; Download PDF</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deskripsi-tugas">📌 Deskripsi Tugas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persiapan-environment-import-modul">1. Persiapan Environment &amp; Import Modul</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konfigurasi-api-key-database">2. Konfigurasi API Key &amp; Database</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kata-kunci-baru-penyesuaian-kueri-pencarian">3. Kata Kunci Baru &amp; Penyesuaian Kueri Pencarian</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksekusi-crawling-metadata">4. Eksekusi Crawling Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-eksplorasi-data-hasil-crawling">5. Analisis &amp; Eksplorasi Data Hasil Crawling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-seluruh-file-pdf-pembagian-tugas-mahasiswa">6. Download Seluruh File PDF &amp; Pembagian Tugas Mahasiswa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rekapitulasi-artikel-yang-tidak-dapat-didownload">7. Rekapitulasi Artikel yang Tidak Dapat Didownload</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Angger Maulana Effendi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
