@@ -20,5 +20,11 @@ page_pagerank = st.Page(
     icon="🕸️",
 )
 
-pg = st.navigation({"Project PPW": [page_kositasi, page_pagerank]})
+page_textrank = st.Page(
+    "app_textrank.py",
+    title="TextRank Berita Detik.com",
+    icon="📰",
+)
+
+pg = st.navigation({"Project PPW": [page_kositasi, page_pagerank, page_textrank]})
 pg.run()

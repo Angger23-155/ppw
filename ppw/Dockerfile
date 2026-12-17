@@ -8,8 +8,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py app_kositasi.py app_pagerank.py slr_analyzer.py crawler.py pagerank.py visualizer.py ./
-COPY nodes_pagerank.csv edges_pagerank.csv ./
+COPY app.py app_kositasi.py app_pagerank.py app_textrank.py slr_analyzer.py crawler.py pagerank.py visualizer.py textrank_analyzer.py ./
+COPY nodes_pagerank.csv edges_pagerank.csv data_berita_sport_finance.csv ./
 COPY hasil_slr ./hasil_slr
 COPY pdf_downloads ./pdf_downloads
 

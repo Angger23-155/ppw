@@ -30,6 +30,10 @@ Folder utama yang menyimpan seluruh notebook perkuliahan, dataset hasil eksperim
   2. **🕸️ Web Crawling & Analisis Algoritma PageRank (`ppw/app_pagerank.py`, `ppw/crawler.py`, `ppw/pagerank.py`, `ppw/visualizer.py`)**  
      * Crawling tautan hyperlink (`<a href>`) secara rekursif dengan normalisasi URL.
      * Perhitungan **PageRank** *Power Iteration* mandiri (termasuk penanganan *dangling nodes*), uji konvergensi L1-norm, validasi terhadap `NetworkX`, dan graf jaringan interaktif **Vis.js**.
+  3. **📰 TextRank Ekstraksi & Graf Antar-Kalimat Berita Detik.com (`ppw/app_textrank.py`, `ppw/textrank_analyzer.py`, `ppw/textrank.ipynb`)**  
+     * Menggunakan 200 artikel berita Detik.com (`data_berita_sport_finance.csv`).
+     * Pemecahan kalimat dokumen, representasi **Sentence Embedding** (TF-IDF + LSA 50 dimensi), perhitungan matriks **Cosine Similarity**, dan filterisasi graf antar-kalimat (**skor similarity `< 0.5` dihilangkan**).
+     * Perhitungan skor **TextRank** (*Weighted PageRank*), ringkasan ekstraktif Top-K, serta graf kalimat interaktif **Vis.js**.
 
 * **Arsip Aplikasi Klasifikasi Berita UTS (`ppw/app_uts_klasifikasi.py`):**  
   Aplikasi klasifikasi artikel berita (Sport vs Finance) menggunakan model Naive Bayes dengan fitur TF-IDF dan Skip-gram (`model_tfidf_nb.pkl`, `model_skipgram_nb.pkl`).
@@ -60,8 +64,10 @@ Berisi struktur project dasar **Scrapy** untuk latihan web scraping terstruktur 
     ├── app.py                       # Router Multi-Page Streamlit utama
     ├── app_kositasi.py              # Halaman Analisis Ko-Sitasi Jurnal & SLR
     ├── app_pagerank.py              # Halaman Web Crawling & PageRank
+    ├── app_textrank.py              # Halaman TextRank Ekstraksi & Graf Kalimat Berita
     ├── app_uts_klasifikasi.py       # Arsip aplikasi klasifikasi berita UTS
     ├── slr_analyzer.py              # Modul ekstraksi PDF, graf bibliometrik, Louvain & Vis.js
+    ├── textrank_analyzer.py         # Modul pemecahan kalimat, LSA embedding, Cosine Similarity & TextRank
     ├── crawler.py                   # Modul crawler hyperlink website
     ├── pagerank.py                  # Modul algoritma PageRank Power Iteration
     ├── visualizer.py                # Generator graf Vis.js untuk PageRank
